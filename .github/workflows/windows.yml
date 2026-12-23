@@ -1,0 +1,96 @@
+name: Windows
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ENGINE_URL: https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.4/OrcaSlicer_Windows_V2.5.4_x64_portable.zip
+  ENGINE_SHA256: 8378dc73f1915dd7bb7dae8fcb6c660e6e8aa875e47cdc4ba5340d344bebcf2d
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: 6.12.1
+          arch: win64_msvc2022_64
+          modules: qtquick3d qtshadertools
+          cache: true
+
+      - name: Bauen
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+
+      - name: Engine holen und prüfen
+        shell: pwsh
+        run: |
+          Invoke-WebRequest $env:ENGINE_URL -OutFile engine.zip
+          if ((Get-FileHash engine.zip -Algorithm SHA256).Hash -ne $env:ENGINE_SHA256) { throw "Prüfsumme der Engine stimmt nicht" }
+          & 7z x engine.zip -opaket\engine -y | Out-Null
+
+      # Vier Prozesse teilen sich die Bibliothek, jedes Material wird einmal geslict.
+      - name: Tests mit echter Engine
+        shell: pwsh
+        run: |
+          $env:LAMINA_ENGINE = "$pwd\paket\engine\orca-slicer.exe"
+          $runs = 0..3 | ForEach-Object {
+            $env:LAMINA_SHARD = "$_/4"
+            Start-Process build\lamina_tests.exe -PassThru -NoNewWindow -ArgumentList "-o", "test$_.txt,txt"
+          }
+          $runs | ForEach-Object { $null = $_.Handle }
+          $runs | Wait-Process
+          Select-String -Path test?.txt -Pattern "^FAIL|^Totals" -Context 0, 2 | ForEach-Object { $_.ToString() }
+          if ($runs | Where-Object { $_.ExitCode -ne 0 }) { exit 1 }
+
+      - name: Paket zusammenstellen
+        shell: pwsh
+        run: |
+          Copy-Item build\bin\Lamina.exe paket\
+          windeployqt --release --qmldir qml paket\Lamina.exe
+          Copy-Item LICENSE, THIRD-PARTY.md, README.md paket\
+          Copy-Item assets\*-OFL.txt paket\
+
+      - name: Startet das fertige Paket?
+        shell: pwsh
+        run: |
+          $env:PATH = "C:\Windows\System32;C:\Windows"
+          $env:QSG_RHI_PREFER_SOFTWARE_RENDERER = "1"
+          $p = Start-Process paket\Lamina.exe -PassThru
+          $null = $p.Handle
+          Start-Sleep 10
+          if ($p.HasExited) { throw "Lamina beendet sich sofort, Code $($p.ExitCode)" }
+          Stop-Process $p
+
+      - name: Installer
+        shell: pwsh
+        run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Qp packaging\lamina.iss'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lamina-Setup
+          path: packaging/Output/Lamina-Setup.exe
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: Lamina-Setup }
+      - run: gh release create "$GITHUB_REF_NAME" Lamina-Setup.exe --repo "$GITHUB_REPOSITORY" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

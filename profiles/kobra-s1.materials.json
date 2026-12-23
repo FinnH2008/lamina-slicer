@@ -1,0 +1,8268 @@
+[
+ {
+  "id": "anycubic-abs",
+  "brand": "Anycubic",
+  "name": "ABS",
+  "type": "ABS",
+  "family": "ABS",
+  "class": "ABS",
+  "values": {
+   "nozzleFirst": 250.0,
+   "nozzle": 250.0,
+   "bed": 90.0,
+   "maxFlow": 15.0,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 80.0,
+   "layerTime": 3.0,
+   "retract": null,
+   "density": 1.04,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 100.0,
+   "hrc": 3.0
+  },
+  "origin": "stock",
+  "source": "Anycubic-Profil für den Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "anycubic-asa",
+  "brand": "Anycubic",
+  "name": "ASA",
+  "type": "ASA",
+  "family": "ASA",
+  "class": "ASA",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 260.0,
+   "bed": 100.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.045,
+   "fanMin": 10.0,
+   "fanMax": 60.0,
+   "layerTime": 3.0,
+   "retract": null,
+   "density": 1.04,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 100.0,
+   "hrc": 3.0
+  },
+  "origin": "stock",
+  "source": "Anycubic-Profil für den Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": false
+  }
+ },
+ {
+  "id": "anycubic-pa",
+  "brand": "Anycubic",
+  "name": "PA",
+  "type": "PA",
+  "family": "PA",
+  "class": "PA",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 260.0,
+   "bed": 100.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 40.0,
+   "layerTime": 2.0,
+   "retract": 0.6,
+   "density": 1.08,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 108.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "anycubic-pa6-cf",
+  "brand": "Anycubic",
+  "name": "PA6-CF",
+  "type": "PA6-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 260.0,
+   "bed": 110.0,
+   "maxFlow": 8.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 40.0,
+   "layerTime": 6.0,
+   "retract": 0.8,
+   "density": 1.1,
+   "low": 260.0,
+   "high": 300.0,
+   "softening": 170.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "anycubic-paht-cf",
+  "brand": "Anycubic",
+  "name": "PAHT-CF",
+  "type": "PAHT-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 260.0,
+   "bed": 100.0,
+   "maxFlow": 8.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 40.0,
+   "layerTime": 6.0,
+   "retract": 0.8,
+   "density": 1.08,
+   "low": 260.0,
+   "high": 320.0,
+   "softening": 180.0,
+   "hrc": 30.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "anycubic-pc",
+  "brand": "Anycubic",
+  "name": "PC",
+  "type": "PC",
+  "family": "PC",
+  "class": "PC",
+  "values": {
+   "nozzleFirst": 250.0,
+   "nozzle": 260.0,
+   "bed": 110.0,
+   "maxFlow": 12.0,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 60.0,
+   "layerTime": 2.0,
+   "retract": 0.6,
+   "density": 1.04,
+   "low": 250.0,
+   "high": 300.0,
+   "softening": 120.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": false
+  }
+ },
+ {
+  "id": "anycubic-pc-cf",
+  "brand": "Anycubic",
+  "name": "PC-CF",
+  "type": "PC-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 260.0,
+   "bed": 110.0,
+   "maxFlow": 8.0,
+   "ratio": 0.94,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 60.0,
+   "layerTime": 2.0,
+   "retract": 0.6,
+   "density": 1.04,
+   "low": 250.0,
+   "high": 300.0,
+   "softening": 120.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "anycubic-pc-gf",
+  "brand": "Anycubic",
+  "name": "PC-GF",
+  "type": "PC-GF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 260.0,
+   "bed": 110.0,
+   "maxFlow": 8.0,
+   "ratio": 0.94,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 60.0,
+   "layerTime": 2.0,
+   "retract": 0.6,
+   "density": 1.04,
+   "low": 250.0,
+   "high": 300.0,
+   "softening": 120.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "anycubic-peba",
+  "brand": "Anycubic",
+  "name": "PEBA",
+  "type": "PEBA",
+  "family": "OTHER",
+  "class": "OTHER",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 55.0,
+   "maxFlow": 5.0,
+   "ratio": 1.0,
+   "pa": 0.04,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 1.6,
+   "density": 1.08,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 100.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "ok",
+  "notes": [],
+  "dry": null
+ },
+ {
+  "id": "anycubic-pet-cf",
+  "brand": "Anycubic",
+  "name": "PET-CF",
+  "type": "PET-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 280.0,
+   "nozzle": 280.0,
+   "bed": 80.0,
+   "maxFlow": 8.0,
+   "ratio": 0.98,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 30.0,
+   "layerTime": 6.0,
+   "retract": 0.8,
+   "density": 1.24,
+   "low": 260.0,
+   "high": 300.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "anycubic-petg",
+  "brand": "Anycubic",
+  "name": "PETG",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 250.0,
+   "nozzle": 250.0,
+   "bed": 70.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 30.0,
+   "fanMax": 90.0,
+   "layerTime": 12.0,
+   "retract": 1.5,
+   "density": 1.27,
+   "low": 220.0,
+   "high": 260.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "stock",
+  "source": "Anycubic-Profil für den Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "anycubic-petg-cf",
+  "brand": "Anycubic",
+  "name": "PETG-CF",
+  "type": "PETG-CF",
+  "family": "PETG",
+  "class": "PETG-CF",
+  "values": {
+   "nozzleFirst": 250.0,
+   "nozzle": 250.0,
+   "bed": 75.0,
+   "maxFlow": 5.0,
+   "ratio": 0.98,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 60.0,
+   "layerTime": 6.0,
+   "retract": 0.4,
+   "density": 1.24,
+   "low": 220.0,
+   "high": 270.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "anycubic-pla",
+  "brand": "Anycubic",
+  "name": "PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 215.0,
+   "nozzle": 205.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 55.0,
+   "hrc": 3.0
+  },
+  "origin": "stock",
+  "source": "Anycubic-Profil für den Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "anycubic-pla-glow",
+  "brand": "Anycubic",
+  "name": "PLA Glow",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 210.0,
+   "nozzle": 190.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.03,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "anycubic-pla-high-speed",
+  "brand": "Anycubic",
+  "name": "PLA High Speed",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-HS",
+  "values": {
+   "nozzleFirst": 215.0,
+   "nozzle": 205.0,
+   "bed": 55.0,
+   "maxFlow": 18.0,
+   "ratio": 0.96,
+   "pa": 0.036,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": 0.8,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "stock",
+  "source": "Anycubic-Profil für den Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "anycubic-pla-matte",
+  "brand": "Anycubic",
+  "name": "PLA Matte",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 215.0,
+   "nozzle": 205.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.032,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.6,
+   "density": 1.31,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 51.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "anycubic-pla-silk",
+  "brand": "Anycubic",
+  "name": "PLA Silk",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-SILK",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.036,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.8,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "stock",
+  "source": "Anycubic-Profil für den Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "anycubic-pla-translucent",
+  "brand": "Anycubic",
+  "name": "PLA Translucent",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 220.0,
+   "bed": 60.0,
+   "maxFlow": 14.0,
+   "ratio": 0.96,
+   "pa": 0.034,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 55.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "anycubic-pla-plus",
+  "brand": "Anycubic",
+  "name": "PLA+",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 215.0,
+   "nozzle": 210.0,
+   "bed": 55.0,
+   "maxFlow": 15.0,
+   "ratio": 0.96,
+   "pa": 0.04,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.8,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "stock",
+  "source": "Anycubic-Profil für den Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "anycubic-pla-cf",
+  "brand": "Anycubic",
+  "name": "PLA-CF",
+  "type": "PLA-CF",
+  "family": "PLA",
+  "class": "PLA-CF",
+  "values": {
+   "nozzleFirst": 235.0,
+   "nozzle": 225.0,
+   "bed": 55.0,
+   "maxFlow": 15.0,
+   "ratio": 0.94,
+   "pa": 0.03,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": 0.4,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "anycubic-pva",
+  "brand": "Anycubic",
+  "name": "PVA",
+  "type": "PVA",
+  "family": "PVA",
+  "class": "PVA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 6.0,
+   "ratio": 0.95,
+   "pa": 0.05,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.6,
+   "density": 1.37,
+   "low": 210.0,
+   "high": 250.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "anycubic-tpu",
+  "brand": "Anycubic",
+  "name": "TPU",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU",
+  "values": {
+   "nozzleFirst": 215.0,
+   "nozzle": 205.0,
+   "bed": 55.0,
+   "maxFlow": 3.2,
+   "ratio": 1.0,
+   "pa": 0.02,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "stock",
+  "source": "Anycubic-Profil für den Kobra S1",
+  "level": "care",
+  "notes": [
+   "Nicht durch die ACE führen. Spule direkt am Drucker einspannen.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "anycubic-tpu-95a",
+  "brand": "Anycubic",
+  "name": "TPU 95A",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU",
+  "values": {
+   "nozzleFirst": 215.0,
+   "nozzle": 205.0,
+   "bed": 35.0,
+   "maxFlow": 3.2,
+   "ratio": 1.0,
+   "pa": 0.02,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 1.0,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 51.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "care",
+  "notes": [
+   "Nicht durch die ACE führen. Spule direkt am Drucker einspannen.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "anycubic-tpu-for-ace",
+  "brand": "Anycubic",
+  "name": "TPU for ACE",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU-ACE",
+  "values": {
+   "nozzleFirst": 215.0,
+   "nozzle": 205.0,
+   "bed": 35.0,
+   "maxFlow": 10.0,
+   "ratio": 0.98,
+   "pa": 0.05,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.6,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "sister",
+  "source": "Anycubic-Profil für den Kobra S1 Max",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-abs",
+  "brand": "Bambu Lab",
+  "name": "ABS",
+  "type": "ABS",
+  "family": "ABS",
+  "class": "ABS",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 270.0,
+   "bed": 90.0,
+   "maxFlow": 15,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 80.0,
+   "layerTime": 3.0,
+   "retract": null,
+   "density": 1.04,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 100.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 28.6 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-abs-gf",
+  "brand": "Bambu Lab",
+  "name": "ABS-GF",
+  "type": "ABS-GF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 270.0,
+   "bed": 90.0,
+   "maxFlow": 8,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 30.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.08,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 100.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 12 auf 8 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-asa",
+  "brand": "Bambu Lab",
+  "name": "ASA",
+  "type": "ASA",
+  "family": "ASA",
+  "class": "ASA",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 270.0,
+   "bed": 100.0,
+   "maxFlow": 12,
+   "ratio": 0.98,
+   "pa": 0.045,
+   "fanMin": 10.0,
+   "fanMax": 35.0,
+   "layerTime": 12.0,
+   "retract": null,
+   "density": 1.05,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 100.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-asa-aero",
+  "brand": "Bambu Lab",
+  "name": "ASA-Aero",
+  "type": "ASA-AERO",
+  "family": "ASA",
+  "class": "ASA",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 270.0,
+   "bed": 90.0,
+   "maxFlow": 12.0,
+   "ratio": 0.52,
+   "pa": 0.045,
+   "fanMin": 30.0,
+   "fanMax": 50.0,
+   "layerTime": 5.0,
+   "retract": 1.5,
+   "density": 0.99,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 100.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Schäumt auf. Flussfaktor unbedingt mit einem Testwürfel kalibrieren.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-asa-cf",
+  "brand": "Bambu Lab",
+  "name": "ASA-CF",
+  "type": "ASA-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 275.0,
+   "nozzle": 275.0,
+   "bed": 100.0,
+   "maxFlow": 8,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 25.0,
+   "layerTime": 12.0,
+   "retract": null,
+   "density": 1.02,
+   "low": 250.0,
+   "high": 280.0,
+   "softening": 108.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 8 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-pa-cf",
+  "brand": "Bambu Lab",
+  "name": "PA-CF",
+  "type": "PA-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 280.0,
+   "nozzle": 280.0,
+   "bed": 100.0,
+   "maxFlow": 8.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 0.0,
+   "fanMax": 60.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.09,
+   "low": 260.0,
+   "high": 300.0,
+   "softening": 170.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-pa6-cf",
+  "brand": "Bambu Lab",
+  "name": "PA6-CF",
+  "type": "PA6-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 275.0,
+   "nozzle": 275.0,
+   "bed": 100.0,
+   "maxFlow": 8.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 30.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.1,
+   "low": 260.0,
+   "high": 300.0,
+   "softening": 170.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-pa6-gf",
+  "brand": "Bambu Lab",
+  "name": "PA6-GF",
+  "type": "PA-GF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 290.0,
+   "nozzle": 290.0,
+   "bed": 100.0,
+   "maxFlow": 8.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 30.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.14,
+   "low": 260.0,
+   "high": 300.0,
+   "softening": 180.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-paht-cf",
+  "brand": "Bambu Lab",
+  "name": "PAHT-CF",
+  "type": "PA-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 290.0,
+   "nozzle": 290.0,
+   "bed": 100.0,
+   "maxFlow": 8.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 30.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.06,
+   "low": 260.0,
+   "high": 300.0,
+   "softening": 180.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-pc",
+  "brand": "Bambu Lab",
+  "name": "PC",
+  "type": "PC",
+  "family": "PC",
+  "class": "PC",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 280.0,
+   "bed": 110.0,
+   "maxFlow": 12,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 60.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.185,
+   "low": 260.0,
+   "high": 290.0,
+   "softening": 120.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-pc-fr",
+  "brand": "Bambu Lab",
+  "name": "PC FR",
+  "type": "PC",
+  "family": "PC",
+  "class": "PC",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 280.0,
+   "bed": 110.0,
+   "maxFlow": 12,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 60.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.19,
+   "low": 260.0,
+   "high": 290.0,
+   "softening": 120.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-pet-cf",
+  "brand": "Bambu Lab",
+  "name": "PET-CF",
+  "type": "PET-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 270.0,
+   "bed": 100.0,
+   "maxFlow": 8.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 30.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.29,
+   "low": 260.0,
+   "high": 290.0,
+   "softening": 185.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-petg-basic",
+  "brand": "Bambu Lab",
+  "name": "PETG Basic",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 255.0,
+   "nozzle": 255.0,
+   "bed": 70.0,
+   "maxFlow": 8.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 10.0,
+   "fanMax": 40.0,
+   "layerTime": 12.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 230.0,
+   "high": 270.0,
+   "softening": 60.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-petg-hf",
+  "brand": "Bambu Lab",
+  "name": "PETG HF",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 245.0,
+   "bed": 70.0,
+   "maxFlow": 12,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 10.0,
+   "fanMax": 40.0,
+   "layerTime": 12.0,
+   "retract": null,
+   "density": 1.28,
+   "low": 230.0,
+   "high": 270.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 21 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-petg-matte",
+  "brand": "Bambu Lab",
+  "name": "PETG Matte",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 255.0,
+   "nozzle": 255.0,
+   "bed": 70.0,
+   "maxFlow": 8.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 10.0,
+   "fanMax": 40.0,
+   "layerTime": 12.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 230.0,
+   "high": 270.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-petg-translucent",
+  "brand": "Bambu Lab",
+  "name": "PETG Translucent",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 250.0,
+   "nozzle": 245.0,
+   "bed": 70.0,
+   "maxFlow": 6.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 10.0,
+   "fanMax": 30.0,
+   "layerTime": 12.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 230.0,
+   "high": 270.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-petg-cf",
+  "brand": "Bambu Lab",
+  "name": "PETG-CF",
+  "type": "PETG-CF",
+  "family": "PETG",
+  "class": "PETG-CF",
+  "values": {
+   "nozzleFirst": 255.0,
+   "nozzle": 255.0,
+   "bed": 70.0,
+   "maxFlow": 5,
+   "ratio": 0.98,
+   "pa": 0.04,
+   "fanMin": 0.0,
+   "fanMax": 30.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 240.0,
+   "high": 270.0,
+   "softening": 70.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 14 auf 5 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-aero",
+  "brand": "Bambu Lab",
+  "name": "PLA Aero",
+  "type": "PLA-AERO",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 6.0,
+   "ratio": 0.6,
+   "pa": 0.035,
+   "fanMin": 30.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.21,
+   "low": 210.0,
+   "high": 260.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Schäumt auf. Flussfaktor unbedingt mit einem Testwürfel kalibrieren.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-basic",
+  "brand": "Bambu Lab",
+  "name": "PLA Basic",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.26,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 21 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-dynamic",
+  "brand": "Bambu Lab",
+  "name": "PLA Dynamic",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.26,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-galaxy",
+  "brand": "Bambu Lab",
+  "name": "PLA Galaxy",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.19,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 21 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-glow",
+  "brand": "Bambu Lab",
+  "name": "PLA Glow",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.26,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 18 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-lite",
+  "brand": "Bambu Lab",
+  "name": "PLA Lite",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 210.0,
+   "nozzle": 210.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.4,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-marble",
+  "brand": "Bambu Lab",
+  "name": "PLA Marble",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.22,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-matte",
+  "brand": "Bambu Lab",
+  "name": "PLA Matte",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.32,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-metal",
+  "brand": "Bambu Lab",
+  "name": "PLA Metal",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-pure",
+  "brand": "Bambu Lab",
+  "name": "PLA Pure",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 220.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-silk",
+  "brand": "Bambu Lab",
+  "name": "PLA Silk",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-SILK",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.036,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.32,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-silk-plus",
+  "brand": "Bambu Lab",
+  "name": "PLA Silk+",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-SILK",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.036,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-sparkle",
+  "brand": "Bambu Lab",
+  "name": "PLA Sparkle",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.26,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-tough",
+  "brand": "Bambu Lab",
+  "name": "PLA Tough",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.26,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-tough-plus",
+  "brand": "Bambu Lab",
+  "name": "PLA Tough+",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 245.0,
+   "nozzle": 245.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.21,
+   "low": 220.0,
+   "high": 250.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 21 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-translucent",
+  "brand": "Bambu Lab",
+  "name": "PLA Translucent",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.22,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-wood",
+  "brand": "Bambu Lab",
+  "name": "PLA Wood",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.21,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-pla-cf",
+  "brand": "Bambu Lab",
+  "name": "PLA-CF",
+  "type": "PLA-CF",
+  "family": "PLA",
+  "class": "PLA-CF",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.94,
+   "pa": 0.03,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.22,
+   "low": 210.0,
+   "high": 250.0,
+   "softening": 45.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-ppa-cf",
+  "brand": "Bambu Lab",
+  "name": "PPA-CF",
+  "type": "PPA-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 290.0,
+   "nozzle": 290.0,
+   "bed": 100.0,
+   "maxFlow": 8.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 30.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.17,
+   "low": 280.0,
+   "high": 320.0,
+   "softening": 210.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-pps-cf",
+  "brand": "Bambu Lab",
+  "name": "PPS-CF",
+  "type": "PPS-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 320.0,
+   "nozzle": 320.0,
+   "bed": 110.0,
+   "maxFlow": 6.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 0.0,
+   "fanMax": 30.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.26,
+   "low": 310.0,
+   "high": 340.0,
+   "softening": 220.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-pva",
+  "brand": "Bambu Lab",
+  "name": "PVA",
+  "type": "PVA",
+  "family": "PVA",
+  "class": "PVA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 6.0,
+   "ratio": 0.95,
+   "pa": 0.05,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 7.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 210.0,
+   "high": 250.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-support-for-abs",
+  "brand": "Bambu Lab",
+  "name": "Support for ABS",
+  "type": "ABS",
+  "family": "ABS",
+  "class": "ABS",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 270.0,
+   "bed": 90.0,
+   "maxFlow": 6.0,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 30.0,
+   "layerTime": 12.0,
+   "retract": null,
+   "density": 1.16,
+   "low": 240.0,
+   "high": 270.0,
+   "softening": 90.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-support-for-pa-pet",
+  "brand": "Bambu Lab",
+  "name": "Support For PA/PET",
+  "type": "PA",
+  "family": "PA",
+  "class": "PA",
+  "values": {
+   "nozzleFirst": 280.0,
+   "nozzle": 280.0,
+   "bed": 100.0,
+   "maxFlow": 8.0,
+   "ratio": 0.98,
+   "pa": 0.04,
+   "fanMin": 0.0,
+   "fanMax": 60.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.22,
+   "low": 260.0,
+   "high": 300.0,
+   "softening": 108.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-support-for-pla",
+  "brand": "Bambu Lab",
+  "name": "Support For PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.3,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-support-for-pla-petg",
+  "brand": "Bambu Lab",
+  "name": "Support For PLA/PETG",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 210.0,
+   "nozzle": 210.0,
+   "bed": 60.0,
+   "maxFlow": 6.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 20.0,
+   "fanMax": 30.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.19,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-support-g",
+  "brand": "Bambu Lab",
+  "name": "Support G",
+  "type": "PA",
+  "family": "PA",
+  "class": "PA",
+  "values": {
+   "nozzleFirst": 280.0,
+   "nozzle": 280.0,
+   "bed": 100.0,
+   "maxFlow": 8.0,
+   "ratio": 0.98,
+   "pa": 0.04,
+   "fanMin": 0.0,
+   "fanMax": 60.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.22,
+   "low": 260.0,
+   "high": 300.0,
+   "softening": 108.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "bambu-lab-support-w",
+  "brand": "Bambu Lab",
+  "name": "Support W",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.3,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-tpu-85a",
+  "brand": "Bambu Lab",
+  "name": "TPU 85A",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU",
+  "values": {
+   "nozzleFirst": 225.0,
+   "nozzle": 225.0,
+   "bed": 35.0,
+   "maxFlow": 2.2,
+   "ratio": 1.0,
+   "pa": 0.02,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 20.0,
+   "retract": 0.4,
+   "density": 1.18,
+   "low": 200.0,
+   "high": 240.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Nicht durch die ACE führen. Spule direkt am Drucker einspannen.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-tpu-90a",
+  "brand": "Bambu Lab",
+  "name": "TPU 90A",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU",
+  "values": {
+   "nozzleFirst": 225.0,
+   "nozzle": 225.0,
+   "bed": 35.0,
+   "maxFlow": 2.8,
+   "ratio": 1.0,
+   "pa": 0.02,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 14.0,
+   "retract": 0.4,
+   "density": 1.24,
+   "low": 200.0,
+   "high": 240.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Nicht durch die ACE führen. Spule direkt am Drucker einspannen.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-tpu-95a",
+  "brand": "Bambu Lab",
+  "name": "TPU 95A",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 35.0,
+   "maxFlow": 3.2,
+   "ratio": 1.0,
+   "pa": 0.02,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.4,
+   "density": 1.22,
+   "low": 200.0,
+   "high": 250.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 15 auf 3.2 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Nicht durch die ACE führen. Spule direkt am Drucker einspannen.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-tpu-95a-hf",
+  "brand": "Bambu Lab",
+  "name": "TPU 95A HF",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 35.0,
+   "maxFlow": 3.2,
+   "ratio": 1.0,
+   "pa": 0.02,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 2.0,
+   "density": 1.22,
+   "low": 200.0,
+   "high": 250.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 12 auf 3.2 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Nicht durch die ACE führen. Spule direkt am Drucker einspannen.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "bambu-lab-tpu-for-ams",
+  "brand": "Bambu Lab",
+  "name": "TPU for AMS",
+  "type": "TPU-AMS",
+  "family": "TPU",
+  "class": "TPU-ACE",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 35.0,
+   "maxFlow": 10,
+   "ratio": 0.98,
+   "pa": 0.05,
+   "fanMin": 20.0,
+   "fanMax": 50.0,
+   "layerTime": 10.0,
+   "retract": 2.0,
+   "density": 1.26,
+   "low": 220.0,
+   "high": 240.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen von Bambu Lab, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 10 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "generic-abs",
+  "brand": "Generic",
+  "name": "ABS",
+  "type": "ABS",
+  "family": "ABS",
+  "class": "ABS",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 260.0,
+   "bed": 100.0,
+   "maxFlow": 12.0,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 80.0,
+   "layerTime": 3.0,
+   "retract": null,
+   "density": 1.04,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 110.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "generic-asa",
+  "brand": "Generic",
+  "name": "ASA",
+  "type": "ASA",
+  "family": "ASA",
+  "class": "ASA",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 260.0,
+   "bed": 100.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.045,
+   "fanMin": 10.0,
+   "fanMax": 80.0,
+   "layerTime": 3.0,
+   "retract": null,
+   "density": 1.04,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 110.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": false
+  }
+ },
+ {
+  "id": "generic-bvoh",
+  "brand": "Generic",
+  "name": "BVOH",
+  "type": "BVOH",
+  "family": "PVA",
+  "class": "PVA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 6,
+   "ratio": 0.95,
+   "pa": 0.05,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.13,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 8 auf 6 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "generic-cope",
+  "brand": "Generic",
+  "name": "CoPE",
+  "type": "CoPE",
+  "family": "OTHER",
+  "class": "OTHER",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 8,
+   "ratio": 0.97,
+   "pa": 0.04,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.29,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 8 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor."
+  ],
+  "dry": null
+ },
+ {
+  "id": "generic-eva",
+  "brand": "Generic",
+  "name": "EVA",
+  "type": "EVA",
+  "family": "OTHER",
+  "class": "OTHER",
+  "values": {
+   "nozzleFirst": 200.0,
+   "nozzle": 200.0,
+   "bed": 60.0,
+   "maxFlow": 8,
+   "ratio": 0.97,
+   "pa": 0.04,
+   "fanMin": 35.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 0.95,
+   "low": 190,
+   "high": 240,
+   "softening": 100.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 12 auf 8 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor."
+  ],
+  "dry": null
+ },
+ {
+  "id": "generic-hips",
+  "brand": "Generic",
+  "name": "HIPS",
+  "type": "HIPS",
+  "family": "OTHER",
+  "class": "OTHER",
+  "values": {
+   "nozzleFirst": 240.0,
+   "nozzle": 240.0,
+   "bed": 90.0,
+   "maxFlow": 8.0,
+   "ratio": 0.97,
+   "pa": 0.04,
+   "fanMin": 0.0,
+   "fanMax": 60.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.06,
+   "low": 220.0,
+   "high": 270.0,
+   "softening": 100.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [],
+  "dry": null
+ },
+ {
+  "id": "generic-pa",
+  "brand": "Generic",
+  "name": "PA",
+  "type": "PA",
+  "family": "PA",
+  "class": "PA",
+  "values": {
+   "nozzleFirst": 280.0,
+   "nozzle": 280.0,
+   "bed": 100.0,
+   "maxFlow": 8.0,
+   "ratio": 0.98,
+   "pa": 0.04,
+   "fanMin": 0.0,
+   "fanMax": 60.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.04,
+   "low": 260.0,
+   "high": 300.0,
+   "softening": 108.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "generic-pa-cf",
+  "brand": "Generic",
+  "name": "PA-CF",
+  "type": "PA-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 280.0,
+   "nozzle": 280.0,
+   "bed": 100.0,
+   "maxFlow": 8.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 0.0,
+   "fanMax": 60.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.04,
+   "low": 260.0,
+   "high": 300.0,
+   "softening": 108.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "generic-pc",
+  "brand": "Generic",
+  "name": "PC",
+  "type": "PC",
+  "family": "PC",
+  "class": "PC",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 280.0,
+   "bed": 110.0,
+   "maxFlow": 12.0,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 60.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.04,
+   "low": 260.0,
+   "high": 290.0,
+   "softening": 120.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": false
+  }
+ },
+ {
+  "id": "generic-pctg",
+  "brand": "Generic",
+  "name": "PCTG",
+  "type": "PCTG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 255.0,
+   "nozzle": 255.0,
+   "bed": 80.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 20.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 220.0,
+   "high": 260.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "generic-pe",
+  "brand": "Generic",
+  "name": "PE",
+  "type": "PE",
+  "family": "OTHER",
+  "class": "OTHER",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 8,
+   "ratio": 0.97,
+   "pa": 0.04,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 12 auf 8 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor."
+  ],
+  "dry": null
+ },
+ {
+  "id": "generic-pe-cf",
+  "brand": "Generic",
+  "name": "PE-CF",
+  "type": "PE-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 8,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 12 auf 8 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "generic-petg",
+  "brand": "Generic",
+  "name": "PETG",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 255.0,
+   "nozzle": 255.0,
+   "bed": 80.0,
+   "maxFlow": 10.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 20.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 220.0,
+   "high": 260.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "generic-petg-hf",
+  "brand": "Generic",
+  "name": "PETG HF",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 255.0,
+   "nozzle": 255.0,
+   "bed": 80.0,
+   "maxFlow": 12,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 20.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 220.0,
+   "high": 260.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 20 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "generic-petg-cf",
+  "brand": "Generic",
+  "name": "PETG-CF",
+  "type": "PETG-CF",
+  "family": "PETG",
+  "class": "PETG-CF",
+  "values": {
+   "nozzleFirst": 255.0,
+   "nozzle": 255.0,
+   "bed": 80.0,
+   "maxFlow": 5,
+   "ratio": 0.98,
+   "pa": 0.04,
+   "fanMin": 5.0,
+   "fanMax": 40.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 220.0,
+   "high": 260.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 11.5 auf 5 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "generic-pha",
+  "brand": "Generic",
+  "name": "PHA",
+  "type": "PHA",
+  "family": "OTHER",
+  "class": "OTHER",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 6.0,
+   "ratio": 0.97,
+   "pa": 0.04,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 120.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [],
+  "dry": null
+ },
+ {
+  "id": "generic-pla",
+  "brand": "Generic",
+  "name": "PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "generic-pla-high-speed",
+  "brand": "Generic",
+  "name": "PLA High Speed",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-HS",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 18.0,
+   "ratio": 0.96,
+   "pa": 0.036,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "generic-pla-matte",
+  "brand": "Generic",
+  "name": "PLA Matte",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 11.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": 0.8,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "generic-pla-silk",
+  "brand": "Generic",
+  "name": "PLA Silk",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-SILK",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 7.5,
+   "ratio": 0.96,
+   "pa": 0.036,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.5,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "generic-pla-cf",
+  "brand": "Generic",
+  "name": "PLA-CF",
+  "type": "PLA-CF",
+  "family": "PLA",
+  "class": "PLA-CF",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.94,
+   "pa": 0.03,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "generic-pp",
+  "brand": "Generic",
+  "name": "PP",
+  "type": "PP",
+  "family": "OTHER",
+  "class": "OTHER",
+  "values": {
+   "nozzleFirst": 235.0,
+   "nozzle": 235.0,
+   "bed": 55.0,
+   "maxFlow": 8,
+   "ratio": 0.97,
+   "pa": 0.04,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 0.93,
+   "low": 220.0,
+   "high": 250.0,
+   "softening": 110.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 12 auf 8 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor."
+  ],
+  "dry": null
+ },
+ {
+  "id": "generic-pp-cf",
+  "brand": "Generic",
+  "name": "PP-CF",
+  "type": "PP-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 235.0,
+   "nozzle": 235.0,
+   "bed": 55.0,
+   "maxFlow": 6.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.01,
+   "low": 220.0,
+   "high": 250.0,
+   "softening": 110.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "generic-pp-gf",
+  "brand": "Generic",
+  "name": "PP-GF",
+  "type": "PP-GF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 235.0,
+   "nozzle": 235.0,
+   "bed": 55.0,
+   "maxFlow": 6.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.05,
+   "low": 220.0,
+   "high": 250.0,
+   "softening": 110.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "generic-ppa-cf",
+  "brand": "Generic",
+  "name": "PPA-CF",
+  "type": "PPA-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 290.0,
+   "nozzle": 290.0,
+   "bed": 100.0,
+   "maxFlow": 6.5,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 35.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.17,
+   "low": 280.0,
+   "high": 320.0,
+   "softening": 210.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "generic-ppa-gf",
+  "brand": "Generic",
+  "name": "PPA-GF",
+  "type": "PPA-GF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 290.0,
+   "nozzle": 290.0,
+   "bed": 100.0,
+   "maxFlow": 6.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 30.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.17,
+   "low": 280.0,
+   "high": 320.0,
+   "softening": 210.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "generic-pva",
+  "brand": "Generic",
+  "name": "PVA",
+  "type": "PVA",
+  "family": "PVA",
+  "class": "PVA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 4.0,
+   "ratio": 0.95,
+   "pa": 0.05,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "generic-sbs",
+  "brand": "Generic",
+  "name": "SBS",
+  "type": "SBS",
+  "family": "OTHER",
+  "class": "OTHER",
+  "values": {
+   "nozzleFirst": 235.0,
+   "nozzle": 235.0,
+   "bed": 70.0,
+   "maxFlow": 8,
+   "ratio": 0.97,
+   "pa": 0.04,
+   "fanMin": 0.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.02,
+   "low": 215.0,
+   "high": 250.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 12 auf 8 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor."
+  ],
+  "dry": null
+ },
+ {
+  "id": "generic-tpu",
+  "brand": "Generic",
+  "name": "TPU",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU",
+  "values": {
+   "nozzleFirst": 240.0,
+   "nozzle": 240.0,
+   "bed": 35.0,
+   "maxFlow": 3.2,
+   "ratio": 1.0,
+   "pa": 0.02,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.4,
+   "density": 1.24,
+   "low": 200.0,
+   "high": 250.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Nicht durch die ACE führen. Spule direkt am Drucker einspannen.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-fiberon-pa12-cf",
+  "brand": "Polymaker",
+  "name": "Fiberon PA12-CF",
+  "type": "PA-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 300.0,
+   "nozzle": 300.0,
+   "bed": 40.0,
+   "maxFlow": 8,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 0.0,
+   "fanMax": 100.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.06,
+   "low": 260.0,
+   "high": 300.0,
+   "softening": 131.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 14 auf 8 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "polymaker-fiberon-pa6-cf",
+  "brand": "Polymaker",
+  "name": "Fiberon PA6-CF",
+  "type": "PA6-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 300.0,
+   "nozzle": 300.0,
+   "bed": 40.0,
+   "maxFlow": 8,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 0.0,
+   "fanMax": 100.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.17,
+   "low": 280.0,
+   "high": 300.0,
+   "softening": 215.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 12 auf 8 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "polymaker-fiberon-pa6-gf",
+  "brand": "Polymaker",
+  "name": "Fiberon PA6-GF",
+  "type": "PA-GF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 300.0,
+   "nozzle": 300.0,
+   "bed": 40.0,
+   "maxFlow": 8,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 0.0,
+   "fanMax": 100.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.2,
+   "low": 280.0,
+   "high": 300.0,
+   "softening": 191.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 12 auf 8 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "polymaker-fiberon-pa612-cf",
+  "brand": "Polymaker",
+  "name": "Fiberon PA612-CF",
+  "type": "PA",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 280.0,
+   "nozzle": 280.0,
+   "bed": 100.0,
+   "maxFlow": 8.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 30.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.06,
+   "low": 260.0,
+   "high": 300.0,
+   "softening": 180.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "polymaker-fiberon-pet-cf",
+  "brand": "Polymaker",
+  "name": "Fiberon PET-CF",
+  "type": "PET-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 300.0,
+   "nozzle": 300.0,
+   "bed": 70.0,
+   "maxFlow": 8,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 0.0,
+   "fanMax": 100.0,
+   "layerTime": 5.0,
+   "retract": null,
+   "density": 1.34,
+   "low": 270.0,
+   "high": 300.0,
+   "softening": 147.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 12 auf 8 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "polymaker-fiberon-petg-esd",
+  "brand": "Polymaker",
+  "name": "Fiberon PETG-ESD",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 290.0,
+   "nozzle": 290.0,
+   "bed": 60.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 0.0,
+   "fanMax": 100.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 250.0,
+   "high": 290.0,
+   "softening": 76.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-fiberon-petg-rcf",
+  "brand": "Polymaker",
+  "name": "Fiberon PETG-rCF",
+  "type": "PETG-CF",
+  "family": "PETG",
+  "class": "PETG-CF",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 270.0,
+   "bed": 70.0,
+   "maxFlow": 5,
+   "ratio": 0.98,
+   "pa": 0.04,
+   "fanMin": 0.0,
+   "fanMax": 100.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.3,
+   "low": 240.0,
+   "high": 270.0,
+   "softening": 70.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 12 auf 5 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-ht-pla",
+  "brand": "Polymaker",
+  "name": "HT-PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 65.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.28,
+   "low": 210.0,
+   "high": 230.0,
+   "softening": 60.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-ht-pla-gf",
+  "brand": "Polymaker",
+  "name": "HT-PLA-GF",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-CF",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 65.0,
+   "maxFlow": 12,
+   "ratio": 0.94,
+   "pa": 0.03,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.34,
+   "low": 210.0,
+   "high": 230.0,
+   "softening": 60.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-cope",
+  "brand": "Polymaker",
+  "name": "Panchroma CoPE",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.29,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 58.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.32,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 58.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla-celestial",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA Celestial",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.17,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 61.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla-galaxy",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA Galaxy",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.17,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 61.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla-glow",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA Glow",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.17,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 61.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla-luminous",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA Luminous",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.17,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 61.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla-marble",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA Marble",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.31,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 61.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla-matte",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA Matte",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.31,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 61.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla-metallic",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA Metallic",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.17,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 61.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla-neon",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA Neon",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.17,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 61.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla-satin",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA Satin",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 59.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla-silk",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA Silk",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-SILK",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.036,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.31,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 58.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla-starlight",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA Starlight",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.17,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 61.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla-temp-shift",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA Temp Shift",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.17,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 61.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla-translucent",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA Translucent",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.17,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 61.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-panchroma-pla-uv-shift",
+  "brand": "Polymaker",
+  "name": "Panchroma PLA UV Shift",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.17,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 61.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-pla-pro",
+  "brand": "Polymaker",
+  "name": "PLA Pro",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.23,
+   "low": 210.0,
+   "high": 230.0,
+   "softening": 55.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-polylite-abs",
+  "brand": "Polymaker",
+  "name": "PolyLite ABS",
+  "type": "ABS",
+  "family": "ABS",
+  "class": "ABS",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 260.0,
+   "bed": 100.0,
+   "maxFlow": 12.0,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 80.0,
+   "layerTime": 3.0,
+   "retract": null,
+   "density": 1.03,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 110.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-polylite-asa",
+  "brand": "Polymaker",
+  "name": "PolyLite ASA",
+  "type": "ASA",
+  "family": "ASA",
+  "class": "ASA",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 260.0,
+   "bed": 100.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.045,
+   "fanMin": 10.0,
+   "fanMax": 80.0,
+   "layerTime": 3.0,
+   "retract": null,
+   "density": 1.02,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 110.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": false
+  }
+ },
+ {
+  "id": "polymaker-polylite-dual-pla",
+  "brand": "Polymaker",
+  "name": "PolyLite Dual PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-polylite-petg",
+  "brand": "Polymaker",
+  "name": "PolyLite PETG",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 255.0,
+   "nozzle": 255.0,
+   "bed": 70.0,
+   "maxFlow": 11.5,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 40.0,
+   "fanMax": 90.0,
+   "layerTime": 12.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 220.0,
+   "high": 270.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-polylite-pla",
+  "brand": "Polymaker",
+  "name": "PolyLite PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-polylite-pla-pro",
+  "brand": "Polymaker",
+  "name": "PolyLite PLA Pro",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.22,
+   "low": 190.0,
+   "high": 220.0,
+   "softening": 62.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-polyterra-dual-pla",
+  "brand": "Polymaker",
+  "name": "PolyTerra Dual PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.31,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "polymaker-polyterra-pla",
+  "brand": "Polymaker",
+  "name": "PolyTerra PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.31,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 22 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "esun-epla-lw",
+  "brand": "eSUN",
+  "name": "ePLA-LW",
+  "type": "PLA-AERO",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 243.0,
+   "nozzle": 243.0,
+   "bed": 55.0,
+   "maxFlow": 6.0,
+   "ratio": 0.48,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.2,
+   "low": 190.0,
+   "high": 270.0,
+   "softening": 53.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Schäumt auf. Flussfaktor unbedingt mit einem Testwürfel kalibrieren.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "esun-petg",
+  "brand": "eSUN",
+  "name": "PETG",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 240.0,
+   "nozzle": 240.0,
+   "bed": 65.0,
+   "maxFlow": 10.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 30.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 230.0,
+   "high": 250.0,
+   "softening": 64.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "esun-pla-plus",
+  "brand": "eSUN",
+  "name": "PLA+",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "esun-pla-basic",
+  "brand": "eSUN",
+  "name": "PLA-Basic",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "esun-pla-marble",
+  "brand": "eSUN",
+  "name": "PLA-Marble",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 8.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "esun-pla-matte",
+  "brand": "eSUN",
+  "name": "PLA-Matte",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 8.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.32,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "sunlu-petg",
+  "brand": "SUNLU",
+  "name": "PETG",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 250.0,
+   "nozzle": 245.0,
+   "bed": 60.0,
+   "maxFlow": 12,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 10.0,
+   "fanMax": 30.0,
+   "layerTime": 12.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 230.0,
+   "high": 280.0,
+   "softening": 68.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 14 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "sunlu-pla-marble",
+  "brand": "SUNLU",
+  "name": "PLA Marble",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "sunlu-pla-matte",
+  "brand": "SUNLU",
+  "name": "PLA Matte",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.3,
+   "low": 205.0,
+   "high": 245.0,
+   "softening": 54.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "sunlu-pla-plus",
+  "brand": "SUNLU",
+  "name": "PLA+",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.23,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 54.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "sunlu-pla-plus-2-0",
+  "brand": "SUNLU",
+  "name": "PLA+ 2.0",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.21,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 54.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "sunlu-silk-pla-plus",
+  "brand": "SUNLU",
+  "name": "Silk PLA+",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-SILK",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.036,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 54.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "sunlu-wood-pla",
+  "brand": "SUNLU",
+  "name": "Wood PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": 4.0,
+   "density": 1.1,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 54.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-abs",
+  "brand": "Elegoo",
+  "name": "ABS",
+  "type": "ABS",
+  "family": "ABS",
+  "class": "ABS",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 270.0,
+   "bed": 90.0,
+   "maxFlow": 15,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 40.0,
+   "layerTime": 3.0,
+   "retract": null,
+   "density": 1.1,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 100.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-asa",
+  "brand": "Elegoo",
+  "name": "ASA",
+  "type": "ASA",
+  "family": "ASA",
+  "class": "ASA",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 270.0,
+   "bed": 90.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.045,
+   "fanMin": 10.0,
+   "fanMax": 80.0,
+   "layerTime": 3.0,
+   "retract": null,
+   "density": 1.1,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 100.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": false
+  }
+ },
+ {
+  "id": "elegoo-asa-cf",
+  "brand": "Elegoo",
+  "name": "ASA-CF",
+  "type": "ASA",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 270.0,
+   "bed": 100.0,
+   "maxFlow": 8,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 30.0,
+   "layerTime": 3.0,
+   "retract": null,
+   "density": 1.1,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 100.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 8 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "elegoo-paht-cf",
+  "brand": "Elegoo",
+  "name": "PAHT-CF",
+  "type": "PA",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 290.0,
+   "nozzle": 290.0,
+   "bed": 100.0,
+   "maxFlow": 6.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 30.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 260.0,
+   "high": 290.0,
+   "softening": 45.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "elegoo-pc",
+  "brand": "Elegoo",
+  "name": "PC",
+  "type": "PC",
+  "family": "PC",
+  "class": "PC",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 270.0,
+   "bed": 110.0,
+   "maxFlow": 12,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 35.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 250.0,
+   "high": 270.0,
+   "softening": 120.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": false
+  }
+ },
+ {
+  "id": "elegoo-pc-fr",
+  "brand": "Elegoo",
+  "name": "PC-FR",
+  "type": "PC",
+  "family": "PC",
+  "class": "PC",
+  "values": {
+   "nozzleFirst": 280.0,
+   "nozzle": 280.0,
+   "bed": 110.0,
+   "maxFlow": 12,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 40.0,
+   "layerTime": 10.0,
+   "retract": null,
+   "density": 1.1,
+   "low": 260.0,
+   "high": 290.0,
+   "softening": 120.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": false
+  }
+ },
+ {
+  "id": "elegoo-pet-cf",
+  "brand": "Elegoo",
+  "name": "PET-CF",
+  "type": "PET-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 270.0,
+   "bed": 100.0,
+   "maxFlow": 8.0,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 10.0,
+   "fanMax": 40.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 260.0,
+   "high": 290.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "elegoo-petg",
+  "brand": "Elegoo",
+  "name": "PETG",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 250.0,
+   "nozzle": 250.0,
+   "bed": 70.0,
+   "maxFlow": 11.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 10.0,
+   "fanMax": 40.0,
+   "layerTime": 12.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 230.0,
+   "high": 270.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-petg-hf",
+  "brand": "Elegoo",
+  "name": "PETG HF",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 240.0,
+   "nozzle": 240.0,
+   "bed": 70.0,
+   "maxFlow": 12,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 30.0,
+   "fanMax": 50.0,
+   "layerTime": 12.0,
+   "retract": null,
+   "density": 1.26,
+   "low": 230.0,
+   "high": 250.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-petg-pro",
+  "brand": "Elegoo",
+  "name": "PETG PRO",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 240.0,
+   "nozzle": 240.0,
+   "bed": 70.0,
+   "maxFlow": 5.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 10.0,
+   "fanMax": 40.0,
+   "layerTime": 12.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 230.0,
+   "high": 270.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-petg-translucent",
+  "brand": "Elegoo",
+  "name": "PETG Translucent",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 255.0,
+   "nozzle": 255.0,
+   "bed": 70.0,
+   "maxFlow": 10.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 10.0,
+   "fanMax": 35.0,
+   "layerTime": 12.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 230.0,
+   "high": 270.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-petg-cf",
+  "brand": "Elegoo",
+  "name": "PETG-CF",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG-CF",
+  "values": {
+   "nozzleFirst": 250.0,
+   "nozzle": 250.0,
+   "bed": 70.0,
+   "maxFlow": 5,
+   "ratio": 0.98,
+   "pa": 0.04,
+   "fanMin": 5.0,
+   "fanMax": 40.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.26,
+   "low": 240.0,
+   "high": 270.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 12 auf 5 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-petg-gf",
+  "brand": "Elegoo",
+  "name": "PETG-GF",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG-CF",
+  "values": {
+   "nozzleFirst": 250.0,
+   "nozzle": 250.0,
+   "bed": 70.0,
+   "maxFlow": 5,
+   "ratio": 0.98,
+   "pa": 0.04,
+   "fanMin": 5.0,
+   "fanMax": 40.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.26,
+   "low": 240.0,
+   "high": 270.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 10 auf 5 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-pla",
+  "brand": "Elegoo",
+  "name": "PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 210.0,
+   "nozzle": 210.0,
+   "bed": 60.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 50.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 21 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-pla-basic",
+  "brand": "Elegoo",
+  "name": "PLA Basic",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 60.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 50.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 230.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 21 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-pla-galaxy",
+  "brand": "Elegoo",
+  "name": "PLA Galaxy",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 60.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 80.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 220.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-pla-glow",
+  "brand": "Elegoo",
+  "name": "PLA Glow",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 60.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 230.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-pla-marble",
+  "brand": "Elegoo",
+  "name": "PLA Marble",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 60.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 80.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 220.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-pla-matte",
+  "brand": "Elegoo",
+  "name": "PLA Matte",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 65.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 60.0,
+   "fanMax": 80.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-pla-pro",
+  "brand": "Elegoo",
+  "name": "PLA PRO",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 60.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 50.0,
+   "fanMax": 100.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 20 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-pla-silk",
+  "brand": "Elegoo",
+  "name": "PLA Silk",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-SILK",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 65.0,
+   "maxFlow": 12,
+   "ratio": 0.96,
+   "pa": 0.036,
+   "fanMin": 60.0,
+   "fanMax": 80.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.32,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-pla-sparkle",
+  "brand": "Elegoo",
+  "name": "PLA Sparkle",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 60.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 80.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 220.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-pla-translucent2",
+  "brand": "Elegoo",
+  "name": "PLA Translucent2",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 60.0,
+   "maxFlow": 15.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.4,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-pla-wood",
+  "brand": "Elegoo",
+  "name": "PLA Wood",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 60.0,
+   "maxFlow": 10.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 80.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 200.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-pla-plus",
+  "brand": "Elegoo",
+  "name": "PLA+",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 60.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 50.0,
+   "fanMax": 100.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 20 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-pla-cf",
+  "brand": "Elegoo",
+  "name": "PLA-CF",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-CF",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 65.0,
+   "maxFlow": 12,
+   "ratio": 0.94,
+   "pa": 0.03,
+   "fanMin": 60.0,
+   "fanMax": 80.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.21,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 40.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 16 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-rapid-petg",
+  "brand": "Elegoo",
+  "name": "Rapid PETG",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 250.0,
+   "nozzle": 250.0,
+   "bed": 70.0,
+   "maxFlow": 12,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 30.0,
+   "fanMax": 80.0,
+   "layerTime": 12.0,
+   "retract": null,
+   "density": 1.26,
+   "low": 230.0,
+   "high": 270.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-rapid-pla-plus",
+  "brand": "Elegoo",
+  "name": "Rapid PLA+",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-HS",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 60.0,
+   "maxFlow": 18,
+   "ratio": 0.96,
+   "pa": 0.036,
+   "fanMin": 60.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.25,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 21 auf 18 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-rapid-tpu-95a",
+  "brand": "Elegoo",
+  "name": "Rapid TPU 95A",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 35.0,
+   "maxFlow": 3.2,
+   "ratio": 1.0,
+   "pa": 0.02,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.4,
+   "density": 1.21,
+   "low": 200.0,
+   "high": 230.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 12 auf 3.2 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Nicht durch die ACE führen. Spule direkt am Drucker einspannen.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "elegoo-tpu-95a",
+  "brand": "Elegoo",
+  "name": "TPU 95A",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU",
+  "values": {
+   "nozzleFirst": 225.0,
+   "nozzle": 225.0,
+   "bed": 35.0,
+   "maxFlow": 3.2,
+   "ratio": 1.0,
+   "pa": 0.02,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.4,
+   "density": 1.21,
+   "low": 200.0,
+   "high": 250.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Nicht durch die ACE führen. Spule direkt am Drucker einspannen.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "overture-abs-basic",
+  "brand": "Overture",
+  "name": "ABS Basic",
+  "type": "ABS",
+  "family": "ABS",
+  "class": "ABS",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 260.0,
+   "bed": 90.0,
+   "maxFlow": 15,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 50.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.15,
+   "low": 245.0,
+   "high": 265.0,
+   "softening": 103.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "overture-air-pla",
+  "brand": "Overture",
+  "name": "Air PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 0.82,
+   "low": 190.0,
+   "high": 220.0,
+   "softening": 64.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "overture-asa",
+  "brand": "Overture",
+  "name": "ASA",
+  "type": "ASA",
+  "family": "ASA",
+  "class": "ASA",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 270.0,
+   "bed": 100.0,
+   "maxFlow": 8.0,
+   "ratio": 0.98,
+   "pa": 0.045,
+   "fanMin": 10.0,
+   "fanMax": 60.0,
+   "layerTime": 2.0,
+   "retract": null,
+   "density": 1.14,
+   "low": 240.0,
+   "high": 270.0,
+   "softening": 106.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": false
+  }
+ },
+ {
+  "id": "overture-easy-pla",
+  "brand": "Overture",
+  "name": "Easy PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.2,
+   "low": 190.0,
+   "high": 220.0,
+   "softening": 66.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "overture-matte-pla",
+  "brand": "Overture",
+  "name": "Matte PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.22,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "overture-pla",
+  "brand": "Overture",
+  "name": "PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 6.0,
+   "retract": null,
+   "density": 1.2,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "overture-pla-pro",
+  "brand": "Overture",
+  "name": "PLA Pro",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 190.0,
+   "high": 220.0,
+   "softening": 64.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "overture-rock-pla",
+  "brand": "Overture",
+  "name": "Rock PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.3,
+   "low": 190.0,
+   "high": 230.0,
+   "softening": 63.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "overture-silk-pla",
+  "brand": "Overture",
+  "name": "Silk PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-SILK",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 12,
+   "ratio": 0.96,
+   "pa": 0.036,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.19,
+   "low": 200.0,
+   "high": 220.0,
+   "softening": 58.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "overture-super-pla-plus",
+  "brand": "Overture",
+  "name": "Super PLA+",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 55.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.21,
+   "low": 190.0,
+   "high": 230.0,
+   "softening": 63.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 16 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "overture-tpu",
+  "brand": "Overture",
+  "name": "TPU",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 35.0,
+   "maxFlow": 3.2,
+   "ratio": 1.0,
+   "pa": 0.02,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 15.0,
+   "retract": 0.4,
+   "density": 1.18,
+   "low": 210.0,
+   "high": 230.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 8 auf 3.2 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Nicht durch die ACE führen. Spule direkt am Drucker einspannen.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "3d-fuel-pet-cf",
+  "brand": "3D-Fuel",
+  "name": "PET CF",
+  "type": "PET-CF",
+  "family": "PA",
+  "class": "FIBER",
+  "values": {
+   "nozzleFirst": 255.0,
+   "nozzle": 255.0,
+   "bed": 80.0,
+   "maxFlow": 8,
+   "ratio": 0.96,
+   "pa": 0.025,
+   "fanMin": 20.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 220.0,
+   "high": 260.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 10 auf 8 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 12,
+   "sourced": false
+  }
+ },
+ {
+  "id": "3d-fuel-pro-pctg",
+  "brand": "3D-Fuel",
+  "name": "Pro PCTG",
+  "type": "PCTG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 270.0,
+   "bed": 80.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 0.0,
+   "fanMax": 50.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.23,
+   "low": 250.0,
+   "high": 290.0,
+   "softening": 185.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "3d-fuel-pro-pctg-esd",
+  "brand": "3D-Fuel",
+  "name": "Pro PCTG ESD",
+  "type": "PCTG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 270.0,
+   "bed": 80.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 0.0,
+   "fanMax": 50.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.23,
+   "low": 250.0,
+   "high": 290.0,
+   "softening": 185.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "3d-fuel-pro-pctg-matte",
+  "brand": "3D-Fuel",
+  "name": "Pro PCTG Matte",
+  "type": "PCTG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 260.0,
+   "bed": 60.0,
+   "maxFlow": 10.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 0.0,
+   "fanMax": 40.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.23,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 185.0,
+   "hrc": 60.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "3d-fuel-pro-pctg-refuel",
+  "brand": "3D-Fuel",
+  "name": "Pro PCTG Refuel",
+  "type": "PCTG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 270.0,
+   "bed": 80.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 0.0,
+   "fanMax": 50.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.23,
+   "low": 250.0,
+   "high": 290.0,
+   "softening": 185.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "3d-fuel-pro-pctg-cf",
+  "brand": "3D-Fuel",
+  "name": "Pro PCTG-CF",
+  "type": "PCTG-CF",
+  "family": "PETG",
+  "class": "PETG-CF",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 270.0,
+   "bed": 70.0,
+   "maxFlow": 5,
+   "ratio": 0.98,
+   "pa": 0.04,
+   "fanMin": 0.0,
+   "fanMax": 40.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.23,
+   "low": 250.0,
+   "high": 280.0,
+   "softening": 185.0,
+   "hrc": 60.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 10 auf 5 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "3d-fuel-pro-pctg-gf",
+  "brand": "3D-Fuel",
+  "name": "Pro PCTG-GF",
+  "type": "PCTG-GF",
+  "family": "PETG",
+  "class": "PETG-CF",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 260.0,
+   "bed": 60.0,
+   "maxFlow": 5,
+   "ratio": 0.98,
+   "pa": 0.04,
+   "fanMin": 0.0,
+   "fanMax": 40.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.23,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 185.0,
+   "hrc": 60.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 10 auf 5 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Abrasiv: nur mit gehärteter Düse drucken.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "3d-fuel-pro-petg",
+  "brand": "3D-Fuel",
+  "name": "Pro PETG",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 255.0,
+   "nozzle": 255.0,
+   "bed": 80.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 10.0,
+   "fanMax": 80.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.23,
+   "low": 230.0,
+   "high": 260.0,
+   "softening": 185.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "3d-fuel-pro-petg-refuel",
+  "brand": "3D-Fuel",
+  "name": "Pro PETG Refuel",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 255.0,
+   "nozzle": 255.0,
+   "bed": 80.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 10.0,
+   "fanMax": 80.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.23,
+   "low": 230.0,
+   "high": 260.0,
+   "softening": 185.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "3d-fuel-standard-pla",
+  "brand": "3D-Fuel",
+  "name": "Standard PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 70.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 10.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.23,
+   "low": 230.0,
+   "high": 250.0,
+   "softening": 185.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "3d-fuel-standard-pla-refuel",
+  "brand": "3D-Fuel",
+  "name": "Standard PLA Refuel",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 230.0,
+   "bed": 70.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 10.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.23,
+   "low": 230.0,
+   "high": 250.0,
+   "softening": 185.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "3d-fuel-tough-pro-pla",
+  "brand": "3D-Fuel",
+  "name": "Tough Pro PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 240.0,
+   "nozzle": 240.0,
+   "bed": 70.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 10.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.26,
+   "low": 220.0,
+   "high": 250.0,
+   "softening": 185.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "3d-fuel-tough-pro-refuel",
+  "brand": "3D-Fuel",
+  "name": "Tough Pro Refuel",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 240.0,
+   "nozzle": 240.0,
+   "bed": 70.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 10.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.26,
+   "low": 220.0,
+   "high": 250.0,
+   "softening": 185.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-abs",
+  "brand": "Eolas Prints",
+  "name": "ABS",
+  "type": "ABS",
+  "family": "ABS",
+  "class": "ABS",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 255.0,
+   "bed": 100.0,
+   "maxFlow": 15,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 80.0,
+   "layerTime": 3.0,
+   "retract": null,
+   "density": 1.04,
+   "low": 240.0,
+   "high": 270.0,
+   "softening": 110.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-asa",
+  "brand": "Eolas Prints",
+  "name": "ASA",
+  "type": "ASA",
+  "family": "ASA",
+  "class": "ASA",
+  "values": {
+   "nozzleFirst": 270.0,
+   "nozzle": 260.0,
+   "bed": 100.0,
+   "maxFlow": 12,
+   "ratio": 0.98,
+   "pa": 0.045,
+   "fanMin": 10.0,
+   "fanMax": 80.0,
+   "layerTime": 3.0,
+   "retract": null,
+   "density": 1.07,
+   "low": 245.0,
+   "high": 275.0,
+   "softening": 110.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 18 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": false
+  }
+ },
+ {
+  "id": "eolas-prints-petg",
+  "brand": "Eolas Prints",
+  "name": "PETG",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 245.0,
+   "nozzle": 240.0,
+   "bed": 80.0,
+   "maxFlow": 12,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 20.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 230.0,
+   "high": 260.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 15 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-petg-transition",
+  "brand": "Eolas Prints",
+  "name": "PETG Transition",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 245.0,
+   "nozzle": 240.0,
+   "bed": 80.0,
+   "maxFlow": 12,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 20.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 230.0,
+   "high": 260.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 15 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-petg-uv-resistant",
+  "brand": "Eolas Prints",
+  "name": "PETG UV Resistant",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 250.0,
+   "nozzle": 245.0,
+   "bed": 80.0,
+   "maxFlow": 12,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 20.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 235.0,
+   "high": 265.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 15 auf 12 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-pla-antibacterial",
+  "brand": "Eolas Prints",
+  "name": "PLA Antibacterial",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 216.0,
+   "bed": 60.0,
+   "maxFlow": 15.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 195.0,
+   "high": 230.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-pla-high-speed",
+  "brand": "Eolas Prints",
+  "name": "PLA High Speed",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-HS",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 220.0,
+   "bed": 60.0,
+   "maxFlow": 17.8,
+   "ratio": 0.96,
+   "pa": 0.036,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 210.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-pla-ingeo-850",
+  "brand": "Eolas Prints",
+  "name": "PLA INGEO 850",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 215.0,
+   "nozzle": 210.0,
+   "bed": 60.0,
+   "maxFlow": 15.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 230.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-pla-ingeo-870",
+  "brand": "Eolas Prints",
+  "name": "PLA INGEO 870",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 225.0,
+   "nozzle": 220.0,
+   "bed": 60.0,
+   "maxFlow": 15.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.22,
+   "low": 200.0,
+   "high": 235.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-pla-matte",
+  "brand": "Eolas Prints",
+  "name": "PLA Matte",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 215.0,
+   "bed": 60.0,
+   "maxFlow": 15.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 200.0,
+   "high": 230.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-pla-neon",
+  "brand": "Eolas Prints",
+  "name": "PLA Neon",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 215.0,
+   "nozzle": 210.0,
+   "bed": 60.0,
+   "maxFlow": 10.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 200.0,
+   "high": 230.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-pla-premium",
+  "brand": "Eolas Prints",
+  "name": "PLA Premium",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 215.0,
+   "nozzle": 210.0,
+   "bed": 60.0,
+   "maxFlow": 15.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 230.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-pla-silk",
+  "brand": "Eolas Prints",
+  "name": "PLA Silk",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA-SILK",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 215.0,
+   "bed": 60.0,
+   "maxFlow": 8.0,
+   "ratio": 0.96,
+   "pa": 0.036,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 205.0,
+   "high": 235.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-pla-transition",
+  "brand": "Eolas Prints",
+  "name": "PLA Transition",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 215.0,
+   "nozzle": 210.0,
+   "bed": 60.0,
+   "maxFlow": 15.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 200.0,
+   "high": 230.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-tpu-d60-uv-resistant",
+  "brand": "Eolas Prints",
+  "name": "TPU D60 UV Resistant",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU",
+  "values": {
+   "nozzleFirst": 230.0,
+   "nozzle": 225.0,
+   "bed": 55.0,
+   "maxFlow": 3.2,
+   "ratio": 1.0,
+   "pa": 0.02,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.4,
+   "density": 1.16,
+   "low": 215.0,
+   "high": 245.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 8 auf 3.2 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Nicht durch die ACE führen. Spule direkt am Drucker einspannen.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-tpu-flex-93a",
+  "brand": "Eolas Prints",
+  "name": "TPU Flex 93A",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU",
+  "values": {
+   "nozzleFirst": 225.0,
+   "nozzle": 220.0,
+   "bed": 50.0,
+   "maxFlow": 3.2,
+   "ratio": 1.0,
+   "pa": 0.02,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.4,
+   "density": 1.21,
+   "low": 210.0,
+   "high": 240.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 6 auf 3.2 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Nicht durch die ACE führen. Spule direkt am Drucker einspannen.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-tpu-flex-d53",
+  "brand": "Eolas Prints",
+  "name": "TPU Flex D53",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU",
+  "values": {
+   "nozzleFirst": 225.0,
+   "nozzle": 220.0,
+   "bed": 45.0,
+   "maxFlow": 3.2,
+   "ratio": 1.0,
+   "pa": 0.02,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.4,
+   "density": 1.17,
+   "low": 205.0,
+   "high": 235.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 8 auf 3.2 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Nicht durch die ACE führen. Spule direkt am Drucker einspannen.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "eolas-prints-tpu-transition",
+  "brand": "Eolas Prints",
+  "name": "TPU Transition",
+  "type": "TPU",
+  "family": "TPU",
+  "class": "TPU",
+  "values": {
+   "nozzleFirst": 225.0,
+   "nozzle": 220.0,
+   "bed": 50.0,
+   "maxFlow": 3.2,
+   "ratio": 1.0,
+   "pa": 0.02,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": 0.4,
+   "density": 1.21,
+   "low": 210.0,
+   "high": 240.0,
+   "softening": 30.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "care",
+  "notes": [
+   "Durchfluss von 5 auf 3.2 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Nicht durch die ACE führen. Spule direkt am Drucker einspannen.",
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 70,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "jayo-petg",
+  "brand": "JAYO",
+  "name": "PETG",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 245.0,
+   "nozzle": 245.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 60.0,
+   "fanMax": 100.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.27,
+   "low": 240.0,
+   "high": 260.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "jayo-pla",
+  "brand": "JAYO",
+  "name": "PLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 215.0,
+   "nozzle": 215.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 60.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": 1.0,
+   "density": 1.23,
+   "low": 190.0,
+   "high": 240.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "jayo-pla-classic",
+  "brand": "JAYO",
+  "name": "PLA Classic",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 210.0,
+   "nozzle": 210.0,
+   "bed": 55.0,
+   "maxFlow": 12.0,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 60.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": 1.0,
+   "density": 1.36,
+   "low": 200.0,
+   "high": 260.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "recycling-fabrik-rabs",
+  "brand": "Recycling Fabrik",
+  "name": "rABS",
+  "type": "ABS",
+  "family": "ABS",
+  "class": "ABS",
+  "values": {
+   "nozzleFirst": 260.0,
+   "nozzle": 260.0,
+   "bed": 90.0,
+   "maxFlow": 15.0,
+   "ratio": 0.95,
+   "pa": 0.04,
+   "fanMin": 10.0,
+   "fanMax": 80.0,
+   "layerTime": 3.0,
+   "retract": null,
+   "density": 1.04,
+   "low": 240.0,
+   "high": 280.0,
+   "softening": 110.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 80,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "recycling-fabrik-rpetg",
+  "brand": "Recycling Fabrik",
+  "name": "rPETG",
+  "type": "PETG",
+  "family": "PETG",
+  "class": "PETG",
+  "values": {
+   "nozzleFirst": 245.0,
+   "nozzle": 255.0,
+   "bed": 70.0,
+   "maxFlow": 12.0,
+   "ratio": 0.96,
+   "pa": 0.056,
+   "fanMin": 10.0,
+   "fanMax": 40.0,
+   "layerTime": 8.0,
+   "retract": null,
+   "density": 1.275,
+   "low": 230.0,
+   "high": 260.0,
+   "softening": 70.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Die erste ACE Pro trocknet nur bis 55 °C. Vorher extern trocknen."
+  ],
+  "dry": {
+   "temp": 65,
+   "hours": 8,
+   "sourced": true
+  }
+ },
+ {
+  "id": "recycling-fabrik-rpla",
+  "brand": "Recycling Fabrik",
+  "name": "rPLA",
+  "type": "PLA",
+  "family": "PLA",
+  "class": "PLA",
+  "values": {
+   "nozzleFirst": 220.0,
+   "nozzle": 230.0,
+   "bed": 60.0,
+   "maxFlow": 15,
+   "ratio": 0.98,
+   "pa": 0.035,
+   "fanMin": 100.0,
+   "fanMax": 100.0,
+   "layerTime": 4.0,
+   "retract": null,
+   "density": 1.24,
+   "low": 190.0,
+   "high": 245.0,
+   "softening": 45.0,
+   "hrc": 3.0
+  },
+  "origin": "derived",
+  "source": "Temperaturen aus der Orca-Filamentbibliothek, Grenzwerte vom Kobra S1",
+  "level": "ok",
+  "notes": [
+   "Durchfluss von 20 auf 15 mm³/s begrenzt, mehr sieht das Druckerprofil für diese Materialklasse nicht vor.",
+   "Bei langen Drucken Deckel abnehmen, sonst wird PLA im warmen Bauraum weich."
+  ],
+  "dry": {
+   "temp": 50,
+   "hours": 8,
+   "sourced": true
+  }
+ }
+]

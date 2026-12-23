@@ -1,0 +1,4 @@
+build*/
+engine/
+__pycache__/
+*.user

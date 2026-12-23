@@ -1,0 +1,63 @@
+{
+ "engine": "2.5.4",
+ "printers": [
+  {
+   "id": "kobra-s1",
+   "name": "Anycubic Kobra S1 Combo",
+   "short": "Kobra S1",
+   "vendor": "Anycubic",
+   "bed": [
+    250,
+    250
+   ],
+   "height": 250,
+   "nozzle": 0.4,
+   "kinematics": "corexy",
+   "enclosed": true,
+   "bowden": false,
+   "slots": 4,
+   "maxNozzle": 320,
+   "maxBed": 120,
+   "link": "moonraker",
+   "fileExt": "gcode",
+   "limitsSource": "Hotend 320 °C laut Anycubic-Shop, Bett 120 °C laut Testbericht",
+   "layers": [
+    0.08,
+    0.12,
+    0.16,
+    0.2,
+    0.24,
+    0.28
+   ]
+  },
+  {
+   "id": "prusa-mini",
+   "name": "Prusa MINI+",
+   "short": "MINI+",
+   "vendor": "Prusa",
+   "bed": [
+    180,
+    180
+   ],
+   "height": 180,
+   "nozzle": 0.4,
+   "kinematics": "cantilever",
+   "enclosed": false,
+   "bowden": true,
+   "slots": 1,
+   "maxNozzle": 280,
+   "maxBed": 100,
+   "link": "prusalink",
+   "fileExt": "gcode",
+   "limitsSource": "Düse 280 °C, Bett 100 °C laut Prusa-Produktseite",
+   "layers": [
+    0.08,
+    0.12,
+    0.16,
+    0.2,
+    0.24,
+    0.28
+   ]
+  }
+ ]
+}

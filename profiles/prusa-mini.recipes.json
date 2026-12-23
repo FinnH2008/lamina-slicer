@@ -1,0 +1,251 @@
+{
+ "anchors": {
+  "speed": {
+   "outer_wall_speed": 140,
+   "inner_wall_speed": 140,
+   "sparse_infill_speed": 140,
+   "internal_solid_infill_speed": 140,
+   "top_surface_speed": 80,
+   "gap_infill_speed": 80,
+   "outer_wall_acceleration": 2000,
+   "inner_wall_acceleration": 2500,
+   "top_surface_acceleration": 1000,
+   "default_acceleration": 2000,
+   "wall_loops": 2,
+   "top_shell_layers": 4,
+   "bottom_shell_layers": 3,
+   "sparse_infill_density": 10
+  },
+  "beauty": {
+   "outer_wall_speed": 40,
+   "inner_wall_speed": 70,
+   "sparse_infill_speed": 110,
+   "internal_solid_infill_speed": 110,
+   "top_surface_speed": 60,
+   "gap_infill_speed": 50,
+   "outer_wall_acceleration": 1200,
+   "inner_wall_acceleration": 1800,
+   "top_surface_acceleration": 800,
+   "default_acceleration": 2000,
+   "wall_loops": 3,
+   "top_shell_layers": 6,
+   "bottom_shell_layers": 4,
+   "sparse_infill_density": 12
+  },
+  "strength": {
+   "outer_wall_speed": 45,
+   "inner_wall_speed": 80,
+   "sparse_infill_speed": 100,
+   "internal_solid_infill_speed": 110,
+   "top_surface_speed": 80,
+   "gap_infill_speed": 60,
+   "outer_wall_acceleration": 1500,
+   "inner_wall_acceleration": 2000,
+   "top_surface_acceleration": 1000,
+   "default_acceleration": 2000,
+   "wall_loops": 5,
+   "top_shell_layers": 6,
+   "bottom_shell_layers": 5,
+   "sparse_infill_density": 35
+  }
+ },
+ "recipes": [
+  {
+   "id": "alltag",
+   "name": "Alltag",
+   "line": "Der ausgewogene Start für fast alles.",
+   "mix": [
+    0.4,
+    0.4,
+    0.2
+   ],
+   "layer": 0.2,
+   "fixed": {}
+  },
+  {
+   "id": "schnell",
+   "name": "Schneller Entwurf",
+   "line": "Passt es? In kurzer Zeit wissen.",
+   "mix": [
+    1,
+    0,
+    0
+   ],
+   "layer": 0.28,
+   "fixed": {}
+  },
+  {
+   "id": "flott",
+   "name": "Flott und ordentlich",
+   "line": "Tempo, ohne dass man es sofort sieht.",
+   "mix": [
+    0.75,
+    0.25,
+    0
+   ],
+   "layer": 0.24,
+   "fixed": {}
+  },
+  {
+   "id": "schaustueck",
+   "name": "Schaustück",
+   "line": "Ruhige Flächen, unauffällige Naht.",
+   "mix": [
+    0,
+    1,
+    0
+   ],
+   "layer": 0.16,
+   "fixed": {
+    "seam_slope_type": "external",
+    "seam_slope_conditional": "1",
+    "slowdown_for_curled_perimeters": "1"
+   }
+  },
+  {
+   "id": "miniatur",
+   "name": "Miniatur",
+   "line": "Feine Schichten für Gesichter und Falten.",
+   "mix": [
+    0,
+    1,
+    0
+   ],
+   "layer": 0.08,
+   "fixed": {
+    "wall_generator": "arachne",
+    "support_type": "tree(auto)",
+    "slowdown_for_curled_perimeters": "1"
+   }
+  },
+  {
+   "id": "fein",
+   "name": "Feine Details",
+   "line": "Schrift, Logos und kleine Radien.",
+   "mix": [
+    0.1,
+    0.9,
+    0
+   ],
+   "layer": 0.12,
+   "fixed": {
+    "wall_generator": "arachne"
+   }
+  },
+  {
+   "id": "funktion",
+   "name": "Funktionsteil",
+   "line": "Halter, Haken, Werkzeug. Hält was aus.",
+   "mix": [
+    0,
+    0.15,
+    0.85
+   ],
+   "layer": 0.2,
+   "fixed": {
+    "sparse_infill_pattern": "gyroid"
+   }
+  },
+  {
+   "id": "panzer",
+   "name": "Maximal belastbar",
+   "line": "Viel Wand, viel Material, wenig Eile.",
+   "mix": [
+    0,
+    0,
+    1
+   ],
+   "layer": 0.24,
+   "fixed": {
+    "sparse_infill_pattern": "gyroid",
+    "wall_loops": "6",
+    "sparse_infill_density": "45%"
+   }
+  },
+  {
+   "id": "passgenau",
+   "name": "Passgenau",
+   "line": "Gewinde, Deckel und Steckverbindungen.",
+   "mix": [
+    0,
+    0.6,
+    0.4
+   ],
+   "layer": 0.16,
+   "fixed": {
+    "xy_hole_compensation": "0.05"
+   }
+  },
+  {
+   "id": "vase",
+   "name": "Vase",
+   "line": "Eine einzige Spirale ohne Naht.",
+   "mix": [
+    0.1,
+    0.9,
+    0
+   ],
+   "layer": 0.2,
+   "fixed": {
+    "spiral_mode": "1",
+    "wall_loops": "1",
+    "top_shell_layers": "0",
+    "sparse_infill_density": "0%",
+    "enable_support": "0",
+    "detect_thin_wall": "0",
+    "timelapse_type": "0"
+   }
+  },
+  {
+   "id": "gross",
+   "name": "Großes Teil",
+   "line": "Breiter Rand gegen hochziehende Ecken.",
+   "mix": [
+    0.5,
+    0.2,
+    0.3
+   ],
+   "layer": 0.24,
+   "fixed": {
+    "brim_type": "outer_only",
+    "brim_width": "8",
+    "initial_layer_speed": "30"
+   }
+  },
+  {
+   "id": "leise",
+   "name": "Leise",
+   "line": "Sanfte Bewegungen für nachts nebenan.",
+   "mix": [
+    0.1,
+    0.7,
+    0.2
+   ],
+   "layer": 0.2,
+   "fixed": {
+    "travel_speed": "150",
+    "travel_acceleration": "1250",
+    "default_acceleration": "1250",
+    "sparse_infill_acceleration": "1250",
+    "internal_solid_infill_acceleration": "1250",
+    "inner_wall_acceleration": "1200",
+    "outer_wall_acceleration": "1000"
+   }
+  },
+  {
+   "id": "lithophanie",
+   "name": "Lithophanie",
+   "line": "Voll gefüllt, damit Licht das Bild macht.",
+   "mix": [
+    0,
+    1,
+    0
+   ],
+   "layer": 0.12,
+   "fixed": {
+    "sparse_infill_density": "100%",
+    "wall_loops": "8"
+   }
+  }
+ ]
+}
