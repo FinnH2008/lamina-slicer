@@ -1,6 +1,7 @@
 #pragma once
 #include "Scene.h"
 #include "core/Engine.h"
+#include "core/Updater.h"
 #include "core/Uploader.h"
 #include <QFutureWatcher>
 #include <QQmlEngine>
@@ -31,6 +32,10 @@ class App : public QObject
     Q_PROPERTY(ToolpathGeometry *toolpath READ toolpath NOTIFY sliceChanged)
     Q_PROPERTY(bool expert READ expert WRITE setExpert NOTIFY prefsChanged)
     Q_PROPERTY(bool calm READ calm WRITE setCalm NOTIFY prefsChanged)
+    Q_PROPERTY(bool canUpdate READ canUpdate CONSTANT) // nur die installierte Windows-Version
+    Q_PROPERTY(bool autoUpdate READ autoUpdate WRITE setAutoUpdate NOTIFY prefsChanged)
+    Q_PROPERTY(QString updateReady READ updateReady NOTIFY updateChanged)
+    Q_PROPERTY(QString version READ version CONSTANT)
     Q_PROPERTY(QStringList recent READ recent NOTIFY recentChanged)
     Q_PROPERTY(bool sending READ sending NOTIFY sendingChanged)
     Q_PROPERTY(double sendProgress READ sendProgress NOTIFY sendingChanged)
@@ -57,12 +62,20 @@ public:
     void setExpert(bool on);
     bool calm() const { return m_calm; }
     void setCalm(bool on);
+    bool canUpdate() const;
+    bool autoUpdate() const { return m_autoUpdate; }
+    void setAutoUpdate(bool on);
+    QString updateReady() const { return m_updater.readyVersion(); }
+    QString version() const { return LAMINA_VERSION; }
+    // Beim Beenden aufrufen: installiert, falls geladen und erlaubt.
+    void installUpdate();
     QStringList recent() const { return m_recent; }
     bool sending() const { return m_sending; }
     double sendProgress() const { return m_progress; }
 
     Q_INVOKABLE void open(const QList<QUrl> &urls);
     Q_INVOKABLE void openSample();
+    Q_INVOKABLE void restartForUpdate();
     Q_INVOKABLE void setPrinter(const QString &id);
     Q_INVOKABLE void setSlotMaterial(int slot, const QString &materialId);
     Q_INVOKABLE void setSlotColor(int slot, const QColor &color);
@@ -103,6 +116,7 @@ signals:
     void recipeChanged();
     void sliceChanged();
     void prefsChanged();
+    void updateChanged();
     void recentChanged();
     void sendingChanged();
     void toast(const QString &text, bool good);
@@ -125,6 +139,9 @@ private:
     Scene m_scene;
     Engine m_engine;
     Uploader m_uploader;
+    Updater m_updater;
+    QTimer m_updateTimer;
+    bool m_autoUpdate = true, m_restart = false;
     QString m_printerId, m_recipeId, m_title;
     RecipeState m_recipe;
     QVector<Slot> m_slots;

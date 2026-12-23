@@ -86,10 +86,16 @@ Item {
         }
     }
 
-    Toggle {
+    Row {
         anchors { left: parent.left; leftMargin: 64; bottom: parent.bottom; bottomMargin: 30 }
-        text: "Ruhige Oberfläche ohne Animationen"
-        checked: App.calm
-        onToggled: App.calm = checked
+        spacing: 34
+        Toggle { text: "Ruhige Oberfläche ohne Animationen"; checked: App.calm; onToggled: App.calm = checked }
+        Toggle { visible: App.canUpdate; text: "Updates automatisch installieren"; checked: App.autoUpdate; onToggled: App.autoUpdate = checked }
+    }
+    Row {
+        anchors { right: parent.right; rightMargin: 64; bottom: parent.bottom; bottomMargin: 24 }
+        spacing: 16
+        Label { anchors.verticalCenter: parent.verticalCenter; text: App.updateReady ? "Lamina " + App.updateReady + " ist bereit" : "Version " + App.version }
+        Pill { visible: App.updateReady !== ""; text: "Jetzt neu starten"; onClicked: App.restartForUpdate() }
     }
 }

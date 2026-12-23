@@ -1,4 +1,5 @@
 #include "core/Engine.h"
+#include "core/Updater.h"
 #include "core/Uploader.h"
 
 #include <QCryptographicHash>
@@ -198,6 +199,50 @@ private slots:
         QVERIFY(t.indexOf("S215") > t.indexOf(";Z:8") && t.indexOf("S215") < t.indexOf(";Z:8.6"));
         const auto pa = PostProcess::run(in, "prusa-mini", {"pa", .1, .02, 5}, {}, {});
         QVERIFY(pa.contains("M572 S0.12") && pa.contains("M572 S0.14") && pa.contains("M572 S0.16"));
+    }
+
+    void updates()
+    {
+        QCoreApplication::setApplicationVersion("0.1.0");
+        const QByteArray setup(200000, 'S');
+        const auto sha = QCryptographicHash::hash(setup, QCryptographicHash::Sha256).toHex();
+        QByteArray answer;
+        // Liefert die Release-Auskunft und die Datei.
+        QTcpServer server;
+        QVERIFY(server.listen(QHostAddress::LocalHost));
+        connect(&server, &QTcpServer::newConnection, this, [&] {
+            auto *s = server.nextPendingConnection();
+            connect(s, &QTcpSocket::readyRead, s, [&, s] {
+                const auto body = s->readAll().startsWith("GET /setup") ? setup : answer;
+                s->write("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: " + QByteArray::number(body.size()) + "\r\n\r\n" + body);
+                s->disconnectFromHost();
+            });
+        });
+        const QByteArray base = "http://127.0.0.1:" + QByteArray::number(server.serverPort());
+        const auto json = [&](const QByteArray &tag, const QByteArray &digest) {
+            return "{\"tag_name\":\"" + tag + "\",\"assets\":[{\"name\":\"Lamina-Setup.exe\",\"digest\":\"" + digest
+                + "\",\"browser_download_url\":\"" + base + "/setup\"}]}";
+        };
+        QVERIFY(Updater::parse(json("v0.1.0", "sha256:" + sha), "0.1.0").version.isEmpty());
+        QVERIFY(Updater::parse(json("v0.0.9", "sha256:" + sha), "0.1.0").version.isEmpty());
+        QVERIFY(Updater::parse(json("v0.2.0", ""), "0.1.0").version.isEmpty()); // ohne Pruefsumme nie
+        QCOMPARE(Updater::parse(json("v0.10.0", "sha256:" + sha), "0.9.0").version, QString("0.10.0"));
+
+        QTemporaryDir d;
+        Updater good(d.filePath("a"));
+        QSignalSpy ready(&good, &Updater::ready);
+        answer = json("v0.2.0", "sha256:" + sha);
+        good.check(QUrl(base + "/latest"));
+        QVERIFY(ready.wait(5000));
+        QCOMPARE(good.readyVersion(), QString("0.2.0"));
+
+        Updater bad(d.filePath("b"));
+        QSignalSpy idle(&bad, &Updater::idle);
+        answer = json("v0.2.0", "sha256:" + QByteArray(64, 'a'));
+        bad.check(QUrl(base + "/latest"));
+        QVERIFY(idle.wait(5000));
+        QVERIFY(bad.readyVersion().isEmpty() && !bad.install(false));
+        QVERIFY(!QFile::exists(d.filePath("b/Lamina-Setup.exe")));
     }
 
     void uploads()

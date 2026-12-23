@@ -1,7 +1,11 @@
+#define Version GetVersionNumbersString("..\paket\Lamina.exe")
+
 [Setup]
 AppId={{7B0E3E5C-5B7E-4C0B-9C39-6B1B0F0D51A7}
 AppName=Lamina
-AppVersion=0.1.0
+AppVersion={#Version}
+; Laeuft Lamina noch einmal offen, wartet das Update bis zum naechsten Beenden.
+AppMutex=Lamina-laeuft
 DefaultDirName={autopf}\Lamina
 PrivilegesRequired=lowest
 DisableProgramGroupPage=yes
@@ -26,3 +30,10 @@ Name: "{autodesktop}\Lamina"; Filename: "{app}\Lamina.exe"
 
 [Run]
 Filename: "{app}\Lamina.exe"; Description: "Lamina starten"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Lamina.exe"; Flags: nowait; Check: RestartWanted
+
+[Code]
+function RestartWanted: Boolean;
+begin
+  Result := ExpandConstant('{param:restart|0}') = '1';
+end;

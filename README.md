@@ -22,6 +22,12 @@ Version 0.1. Alle Profile sind aus Herstellerdaten abgeleitet und durch die Engi
 
 Den Installer `Lamina-Setup.exe` baut GitHub Actions bei jedem Push auf `main`. Du findest ihn unter „Actions“ beim letzten Lauf, bei Versionen mit Tag auch unter „Releases“. Er ist nicht signiert, Windows fragt deshalb vor dem Start nach.
 
+## Updates
+
+Die installierte Version fragt kurz nach dem Start und dann alle sechs Stunden bei GitHub nach einem neuen Release, prüft die SHA-256-Summe und installiert beim Beenden. Der Schalter dafür ist auf der Startseite. Das klappt nur, solange die Releases öffentlich sind.
+
+Neue Version: `VERSION` in `CMakeLists.txt` erhöhen und den passenden Tag pushen, zum Beispiel `v0.2.0`.
+
 ## An den Drucker senden
 
 | Drucker | Weg |

@@ -17,7 +17,8 @@ endif()
 
 add_library(lamina_core STATIC
   src/core/Library.cpp src/core/Recipe.cpp src/core/Mesh.cpp src/core/GCode.cpp
-  src/core/Engine.cpp src/core/Engine.h src/core/Uploader.cpp src/core/Uploader.h)
+  src/core/Engine.cpp src/core/Engine.h src/core/Uploader.cpp src/core/Uploader.h
+  src/core/Updater.cpp src/core/Updater.h)
 target_include_directories(lamina_core PUBLIC src)
 target_link_libraries(lamina_core PUBLIC Qt6::Core Qt6::Gui Qt6::Network PRIVATE Qt6::CorePrivate)
 
@@ -41,7 +42,8 @@ target_compile_definitions(lamina PRIVATE LAMINA_VERSION="${PROJECT_VERSION}" $<
 set_target_properties(lamina PROPERTIES WIN32_EXECUTABLE ON OUTPUT_NAME Lamina
   RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 if(WIN32)
-  target_sources(lamina PRIVATE packaging/lamina.rc)
+  configure_file(packaging/lamina.rc.in lamina.rc @ONLY)
+  target_sources(lamina PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/lamina.rc)
 endif()
 
 enable_testing()

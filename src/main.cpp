@@ -8,6 +8,9 @@
 #include <QQmlExpression>
 #include <QQuickStyle>
 #include <QQuickWindow>
+#ifdef Q_OS_WIN
+#include <windows.h>
+#endif
 
 int main(int argc, char *argv[])
 {
@@ -60,5 +63,15 @@ int main(int argc, char *argv[])
         QTimer::singleShot(at + 300, &app, &QCoreApplication::quit);
     }
 #endif
-    return app.exec();
+#ifdef Q_OS_WIN
+    // Der Installer erkennt daran, ob Lamina noch laeuft.
+    const HANDLE running = CreateMutexW(nullptr, FALSE, L"Lamina-laeuft");
+#endif
+    const int code = app.exec();
+#ifdef Q_OS_WIN
+    CloseHandle(running);
+#endif
+    if (auto *lamina = engine.singletonInstance<App *>("Lamina", "App"))
+        lamina->installUpdate();
+    return code;
 }

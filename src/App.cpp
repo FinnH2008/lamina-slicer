@@ -1,9 +1,11 @@
 #include "App.h"
 
 #include <QBuffer>
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <QRegularExpression>
 #include <QSaveFile>
+#include <QStandardPaths>
 #include <QtConcurrent>
 #include <QtMath>
 
@@ -36,12 +38,25 @@ QString material(const Library::Printer &p, const QString &wanted)
 }
 }
 
-App::App(QObject *parent) : QObject(parent), m_engine(this), m_uploader(this)
+App::App(QObject *parent) : QObject(parent), m_engine(this), m_uploader(this),
+    m_updater(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/update")
 {
     QString error;
     if (!m_library.load(":/profiles", &error))
         qFatal("Profilbibliothek: %s", qPrintable(error));
     m_expert = m_settings.value("expert", false).toBool();
+    m_autoUpdate = m_settings.value("autoUpdate", true).toBool();
+    connect(&m_updater, &Updater::ready, this, [this](const QString &v) {
+        emit updateChanged();
+        emit toast(QStringLiteral("Lamina %1 ist geladen und wird beim Beenden installiert.").arg(v), true);
+    });
+    // Kurz nach dem Start, danach alle sechs Stunden.
+    connect(&m_updateTimer, &QTimer::timeout, this, [this] {
+        m_updateTimer.setInterval(6 * 60 * 60 * 1000);
+        if (canUpdate() && m_autoUpdate)
+            m_updater.check();
+    });
+    m_updateTimer.start(5000);
     m_calm = m_settings.value("calm", false).toBool();
     for (const auto &p : m_settings.value("recent").toStringList())
         if (QFileInfo::exists(p))
@@ -621,3 +636,35 @@ void App::sendToPrinter(const QString &host, const QString &secret, bool print)
 
 void App::setExpert(bool on) { m_expert = on; m_settings.setValue("expert", on); emit prefsChanged(); }
 void App::setCalm(bool on) { m_calm = on; m_settings.setValue("calm", on); emit prefsChanged(); }
+
+// --- Updates --------------------------------------------------------------------
+bool App::canUpdate() const
+{
+#ifdef Q_OS_WIN
+    // Den Deinstaller gibt es nur nach einer echten Installation.
+    return QFileInfo::exists(QCoreApplication::applicationDirPath() + "/unins000.exe");
+#else
+    return false;
+#endif
+}
+
+void App::setAutoUpdate(bool on)
+{
+    m_autoUpdate = on;
+    m_settings.setValue("autoUpdate", on);
+    if (on)
+        m_updateTimer.start(500);
+    emit prefsChanged();
+}
+
+void App::restartForUpdate()
+{
+    m_restart = true;
+    QCoreApplication::quit();
+}
+
+void App::installUpdate()
+{
+    if (canUpdate() && (m_autoUpdate || m_restart) && !updateReady().isEmpty())
+        m_updater.install(m_restart);
+}
