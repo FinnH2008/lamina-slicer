@@ -8,21 +8,11 @@ Item {
     readonly property var pa: calib("pa")
     readonly property var flow: calib("flow")
     function calib(kind) { App.slotList; App.printer; return App.calibration(kind) }
-    function enter() { title.play() }
+    signal entered()
+    function enter() { title.play(); entered() }
     function num(t) { return parseFloat(t.replace(",", ".")) }
     function begin(kind) { App.sliceCalibration(kind); page.Window.window.go("vorschau") }
 
-    // Millimeterpapier
-    Canvas {
-        anchors.fill: parent
-        onPaint: {
-            const g = getContext("2d"); g.reset(); g.strokeStyle = "#9CCBE6"
-            for (let i = 0; i * 12 < Math.max(width, height); ++i) {
-                g.lineWidth = i % 5 ? 0.4 : 1
-                g.beginPath(); g.moveTo(i * 12, 0); g.lineTo(i * 12, height); g.moveTo(0, i * 12); g.lineTo(width, i * 12); g.stroke()
-            }
-        }
-    }
     Column {
         x: 48; y: 14; spacing: 8
         LayerText { id: title; text: "Feinschliff"; size: 66 }
@@ -31,6 +21,9 @@ Item {
 
     component Test: Card {
         id: test
+        property int order: 0
+        transform: Rise { id: up; order: test.order * 2; from: 120 }
+        Connections { target: page; function onEntered() { up.play() } }
         property string name
         property string what
         property string kind
@@ -52,7 +45,7 @@ Item {
     Row {
         x: 48; y: 176; spacing: 24
         Test {
-            name: "Temperatur"; kind: "temp"
+            name: "Temperatur"; kind: "temp"; order: 0
             what: "Acht Stufen, unten " + page.temp.start + " °C, nach oben je 5 °C kühler. Nimm die Stufe mit sauberer Brücke, wenig Fäden und fester Schichthaftung."
             art: Row {
                 anchors.centerIn: parent; spacing: 5
@@ -66,7 +59,7 @@ Item {
             }
         }
         Test {
-            name: "Pressure Advance"; kind: "pa"; possible: page.pa.possible
+            name: "Pressure Advance"; kind: "pa"; order: 1; possible: page.pa.possible
             what: page.pa.possible ? "Gleicht den Druck in der Düse an den Ecken aus. Such die Höhe, auf der die Ecken weder ausbeulen noch einfallen." : "Für dieses Material nutzt der Drucker keinen Pressure Advance."
             art: Item {
                 anchors.fill: parent
@@ -93,7 +86,7 @@ Item {
             Label { color: Theme.soft; text: "Aktuell " + Theme.de(page.pa.current, 3) }
         }
         Test {
-            name: "Flussfaktor"; kind: "flow"
+            name: "Flussfaktor"; kind: "flow"; order: 2
             what: "Druckt einen Würfel mit nur einer Wand. Miss sie mit dem Messschieber an allen vier Seiten in halber Höhe und nimm den Durchschnitt."
             art: Item {
                 anchors.fill: parent

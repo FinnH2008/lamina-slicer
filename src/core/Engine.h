@@ -7,10 +7,19 @@
 #include <QTemporaryDir>
 #include <memory>
 
+// Hoehenbereich mit eigenen Werten, auch mit eigener Farbe.
+struct Zone {
+    double from = 0, to = 0;
+    int slot = -1;                 // -1 = wie das Modell
+    QMap<QString, QString> params;
+};
+
 struct SliceObject {
     const Mesh *mesh;
     QMatrix4x4 transform; // Modell -> Druckbett, z = 0 ist die Platte
     int slot = 0;
+    QMap<QString, QString> params;
+    QVector<Zone> zones;
 };
 
 struct SliceJob {
@@ -46,5 +55,6 @@ private:
     std::unique_ptr<QTemporaryDir> m_dir;
     std::unique_ptr<QProcess> m_proc;
     SliceJob m_job;
+    QStringList m_notes; // was wir selbst weglassen mussten
     bool m_cancelled = false;
 };

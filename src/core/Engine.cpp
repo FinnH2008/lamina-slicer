@@ -1,4 +1,5 @@
 #include "Engine.h"
+#include "Shape.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -52,8 +53,22 @@ void Engine::start(const SliceJob &job)
         filaments << d + QStringLiteral("/filament%1.json").arg(i);
         ok = writeJson(filaments.last(), Recipe::filament(*job.printer, job.slots_[i]));
     }
-    QJsonArray objects;
+    QJsonArray objects, assembled; // Hoehenbereiche gelten erst nach dem Zusammenfuegen
     QString error;
+    // Mit Wechselturm muessen alle Teile dieselben Schichten haben, Bereiche stoeren dann.
+    QSet<int> colours;
+    QSet<int> heights;
+    for (const auto &o : job.objects) {
+        QVector3D lo, hi;
+        o.mesh->bounds(&lo, &hi, o.transform);
+        heights << qRound((hi.z() - lo.z()) * 100);
+        colours << o.slot;
+        for (const auto &z : o.zones)
+            if (z.slot >= 0)
+                colours << z.slot;
+    }
+    const bool blocked = colours.size() > 1 && heights.size() > 1;
+    m_notes.clear();
     for (int i = 0; ok && i < job.objects.size(); ++i) {
         const auto &o = job.objects[i];
         // Netz auf den Ursprung legen, die Lage kommt ueber pos_x/pos_y.
@@ -61,16 +76,70 @@ void Engine::start(const SliceJob &job)
         o.mesh->bounds(&lo, &hi, o.transform);
         QMatrix4x4 m;
         m.translate(-lo.x(), -lo.y(), -lo.z());
-        const QString path = d + QStringLiteral("/teil%1.stl").arg(i + 1);
-        ok = o.mesh->writeStl(path, m * o.transform, &error);
-        objects.append(QJsonObject{{"path", QDir::toNativeSeparators(path)}, {"count", 1},
-                                   {"filaments", QJsonArray{o.slot + 1}},
-                                   {"pos_x", QJsonArray{lo.x()}}, {"pos_y", QJsonArray{lo.y()}},
-                                   {"pos_z", QJsonArray{0}}, {"assemble_index", QJsonArray{i + 1}}});
+        const auto json = [](const QMap<QString, QString> &m) {
+            QJsonObject j;
+            for (auto it = m.begin(); it != m.end(); ++it)
+                j[it.key()] = it.value();
+            return j;
+        };
+        // Farbzonen werden herausgeschnitten und als ein Koerper aus mehreren Teilen uebergeben.
+        // Ueber height_ranges ginge es auch, aber dann verweigert die Engine den Wechselturm.
+        QVector<QPair<Mesh, int>> parts;
+        QJsonArray ranges;
+        Mesh rest{o.mesh->name, o.mesh->v};
+        for (auto &p : rest.v)
+            p = (m * o.transform).map(p);
+        auto zones = o.zones;
+        std::sort(zones.begin(), zones.end(), [](const Zone &a, const Zone &b) { return a.from < b.from; });
+        for (const auto &z : zones) {
+            if (z.slot >= 0 && z.slot != o.slot) {
+                if (z.from > .01) {
+                    auto h = Shape::cut(rest, {}, float(z.from));
+                    parts.append({h.lower, o.slot});
+                    rest = h.upper;
+                }
+                if (z.to < hi.z() - lo.z() - .01) {
+                    auto h = Shape::cut(rest, {}, float(z.to));
+                    parts.append({h.lower, z.slot});
+                    rest = h.upper;
+                } else {
+                    parts.append({rest, z.slot});
+                    rest.v.clear();
+                }
+            }
+            if (z.params.isEmpty())
+                continue;
+            if (blocked) {
+                m_notes = {QStringLiteral("Eigene Füllung nach Höhe geht nicht, wenn verschieden hohe Teile mehrfarbig gedruckt werden. Sie wurde weggelassen.")};
+                continue;
+            }
+            auto p = z.params;
+            // Ohne Schichthoehe verwirft die Engine den Bereich.
+            p["layer_height"] = QString::number(job.recipe.layer);
+            ranges.append(QJsonObject{{"min_z", z.from}, {"max_z", z.to}, {"range_params", json(p)}});
+        }
+        parts.append({rest, o.slot});
+        for (int k = 0; ok && k < parts.size(); ++k) {
+            if (parts[k].first.v.isEmpty())
+                continue;
+            const QString path = d + QStringLiteral("/teil%1-%2.stl").arg(i + 1).arg(k + 1);
+            ok = parts[k].first.writeStl(path, {}, &error);
+            QJsonObject part{{"path", QDir::toNativeSeparators(path)}, {"count", 1},
+                             {"filaments", QJsonArray{parts[k].second + 1}},
+                             {"pos_x", QJsonArray{lo.x()}}, {"pos_y", QJsonArray{lo.y()}},
+                             {"pos_z", QJsonArray{0}}, {"assemble_index", QJsonArray{i + 1}}};
+            if (!o.params.isEmpty())
+                part["print_params"] = json(o.params);
+            objects.append(part);
+        }
+        if (!ranges.isEmpty())
+            assembled.append(QJsonObject{{"assemble_index", i + 1}, {"height_ranges", ranges}});
     }
-    ok = ok && writeJson(d + "/platte.json", {{"plates", QJsonArray{QJsonObject{
-        {"plate_name", "Lamina"}, {"need_arrange", false},
-        {"plate_params", QJsonObject{{"curr_bed_type", "High Temp Plate"}}}, {"objects", objects}}}}});
+    QJsonObject plate{{"plate_name", "Lamina"}, {"need_arrange", false},
+                      {"plate_params", QJsonObject{{"curr_bed_type", "High Temp Plate"}}}, {"objects", objects}};
+    if (!assembled.isEmpty())
+        plate["assembled_params"] = assembled;
+    ok = ok && writeJson(d + "/platte.json", {{"plates", QJsonArray{plate}}});
     if (!ok) {
         emit failed(QStringLiteral("Zwischendateien ließen sich nicht schreiben. Ist die Festplatte voll?"), error);
         return;
@@ -136,7 +205,7 @@ void Engine::done(int code, QProcess::ExitStatus status)
         emit failed(explain(reason + "\n" + log), (reason + "\n" + log).trimmed());
         return;
     }
-    QStringList warnings;
+    QStringList warnings = m_notes;
     for (const auto &p : result["sliced_plates"].toArray())
         if (const auto w = p.toObject()["warning_message"].toString(); !w.isEmpty())
             warnings << w;

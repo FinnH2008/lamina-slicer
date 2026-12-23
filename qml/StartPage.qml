@@ -4,15 +4,16 @@ import Lamina
 
 Item {
     id: page
-    function enter() { title.play() }
+    function enter() { title.play(); doodle.play() }
 
     Column {
         id: hero
         x: 64
         anchors { verticalCenter: parent.verticalCenter; verticalCenterOffset: -24 }
         width: Math.min(620, parent.width * 0.48)
-        spacing: 26
+        spacing: 20
         LayerText { id: title; text: "Was drucken\nwir heute?"; size: Math.min(104, page.width * 0.076); slices: 14 }
+        Doodle { id: doodle; width: Math.min(title.implicitWidth, hero.width); height: 34 }
         Label { width: 470; font.pixelSize: 19; text: "Zieh eine STL-, 3MF- oder OBJ-Datei ins Fenster. Lamina legt sie auf die Platte und bringt für über 200 Filamente fertige Profile mit." }
         Row {
             spacing: 14

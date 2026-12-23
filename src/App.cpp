@@ -1,4 +1,5 @@
 #include "App.h"
+#include "core/Settings.h"
 
 #include <QBuffer>
 #include <QCoreApplication>
@@ -10,24 +11,6 @@
 #include <QtMath>
 
 namespace {
-struct Setting { const char *key, *label, *unit, *group; double min, max; };
-// Was Profis am haeufigsten anfassen. Alles andere bleibt beim Rezept.
-constexpr Setting Settings[] = {
-    {"wall_loops", "Wände", "", "Aufbau", 1, 20},
-    {"top_shell_layers", "Decklagen", "", "Aufbau", 0, 30},
-    {"bottom_shell_layers", "Bodenlagen", "", "Aufbau", 0, 30},
-    {"sparse_infill_density", "Füllung", "%", "Aufbau", 0, 100},
-    {"outer_wall_speed", "Außenwand", "mm/s", "Tempo", 5, 600},
-    {"inner_wall_speed", "Innenwand", "mm/s", "Tempo", 5, 600},
-    {"sparse_infill_speed", "Füllung", "mm/s", "Tempo", 5, 600},
-    {"internal_solid_infill_speed", "Volle Lagen", "mm/s", "Tempo", 5, 600},
-    {"top_surface_speed", "Deckfläche", "mm/s", "Tempo", 5, 600},
-    {"gap_infill_speed", "Lücken", "mm/s", "Tempo", 5, 600},
-    {"outer_wall_acceleration", "Außenwand", "mm/s²", "Beschleunigung", 100, 20000},
-    {"inner_wall_acceleration", "Innenwand", "mm/s²", "Beschleunigung", 100, 20000},
-    {"top_surface_acceleration", "Deckfläche", "mm/s²", "Beschleunigung", 100, 20000},
-    {"default_acceleration", "Alles andere", "mm/s²", "Beschleunigung", 100, 20000},
-};
 const QStringList Palette{"#2EC4D6", "#2456E6", "#F4F4F0", "#22252B"};
 
 QString material(const Library::Printer &p, const QString &wanted)
@@ -64,6 +47,7 @@ App::App(QObject *parent) : QObject(parent), m_engine(this), m_uploader(this),
     m_printerId = m_settings.value("printer", "kobra-s1").toString();
     if (!m_library.printer(m_printerId))
         m_printerId = m_library.printers().first().id;
+    setupWorkshop();
     loadSlots();
     setRecipe("alltag");
     updateBed();
@@ -76,13 +60,22 @@ App::App(QObject *parent) : QObject(parent), m_engine(this), m_uploader(this),
     });
     connect(&m_engine, &Engine::finished, this, [this](const QByteArray &g, const QStringList &warnings) {
         // Vorschau im Hintergrund bauen, damit die Oberflaeche fluessig bleibt.
-        struct Result { GCodeDoc doc; ToolpathGeometry::Buffers buffers; SliceStats stats; };
+        struct Result { GCodeDoc doc; ToolpathGeometry::Buffers buffers; SliceStats stats; QVector<double> roles; };
         const int generation = m_generation;
         QtConcurrent::run([g] {
             Result r;
             r.doc = GCodeDoc::parse(g);
             r.buffers = ToolpathGeometry::build(r.doc);
             r.stats = SliceStats::parse(g);
+            r.roles.fill(0, GCodeDoc::RoleCount);
+            double all = 0;
+            for (const auto &s : r.doc.segments) {
+                const double t = (s.b - s.a).length() / qMax(1.f, s.feed);
+                r.roles[s.role] += t;
+                all += t;
+            }
+            for (auto &v : r.roles)
+                v /= qMax(1e-9, all);
             return r;
         }).then(this, [this, g, warnings, generation](const Result &r) {
             if (!m_slicing || generation != m_generation)
@@ -93,13 +86,18 @@ App::App(QObject *parent) : QObject(parent), m_engine(this), m_uploader(this),
                 emit sliceFailed(QStringLiteral("Das Modell ist zu flach oder zu dünn zum Drucken."), {});
                 return;
             }
-            m_gcode = g;
+            m_gcode = m_plain = g;
+            m_gramsPer = r.stats.gramsPer;
+            m_logged = false;
+            if (m_trial)
+                m_pauses.clear();
             m_doc = r.doc;
+            writePauses();
             m_toolpath.setBuffers(r.buffers);
             m_stale = false;
             m_stats = {{"seconds", r.stats.seconds}, {"grams", r.stats.grams}, {"meters", r.stats.meters},
                        {"changes", r.stats.changes}, {"layers", r.doc.layers()}, {"maxFeed", r.doc.maxFeed},
-                       {"title", m_title}, {"warnings", warnings},
+                       {"title", m_title}, {"warnings", warnings}, {"roles", QVariant::fromValue(r.roles)},
                        {"changeSeconds", r.stats.changes * lib().machine["machine_load_filament_time"].toString().toDouble()},
                        {"changeMeasured", m_printerId == "kobra-s1"}};
             emit sliceChanged();
@@ -115,8 +113,10 @@ App::App(QObject *parent) : QObject(parent), m_engine(this), m_uploader(this),
         m_sending = m_testing = false;
         emit sendingChanged();
         emit toast(msg, ok);
-        if (ok && !testing)
+        if (ok && !testing) {
+            logPrint();
             emit sent(m_print);
+        }
     });
 }
 
@@ -154,7 +154,7 @@ QVariantList App::materials() const
     return l;
 }
 
-QVariantList App::recipes() const { return lib().recipes.toVariantList(); }
+QVariantList App::recipes() const { return ownRecipes() + lib().recipes.toVariantList(); }
 
 QVariantList App::slotList() const
 {
@@ -211,7 +211,14 @@ void App::setPrinter(const QString &id)
     m_printerId = id;
     m_settings.setValue("printer", id);
     loadSlots();
+    unwatchPrinter();
+    stopRace();
+    m_race.clear();
+    emit raceChanged();
     m_gcode.clear();
+    m_plain.clear();
+    m_pauses.clear();
+    emit pausesChanged();
     m_recipe.manual.clear();
     emit printerChanged();
     emit slotsChanged();
@@ -260,6 +267,26 @@ void App::removeSlot(int i)
 // --- Rezept --------------------------------------------------------------------
 void App::setRecipe(const QString &id)
 {
+    for (const auto &v : ownRecipes()) {
+        const auto o = v.toMap();
+        if (o["id"] != id)
+            continue;
+        m_recipeId = id;
+        m_recipe.speed = o["speed"].toDouble();
+        m_recipe.beauty = o["beauty"].toDouble();
+        m_recipe.strength = o["strength"].toDouble();
+        m_recipe.layer = o["layer"].toDouble();
+        m_recipe.supports = o["supports"].toBool();
+        m_recipe.brim = o["brim"].toBool();
+        m_recipe.fixed = QJsonObject::fromVariantMap(o["fixed"].toMap());
+        m_recipe.manual.clear();
+        const auto manual = o["manual"].toMap();
+        for (auto it = manual.begin(); it != manual.end(); ++it)
+            m_recipe.manual[it.key()] = it.value().toString();
+        emit recipeChanged();
+        invalidate();
+        return;
+    }
     const auto r = lib().recipe(id);
     if (r.isEmpty())
         return;
@@ -307,9 +334,15 @@ void App::setFlushMultiplier(double v)
 
 QVariantMap App::recipe() const
 {
-    const auto r = lib().recipe(m_recipeId);
+    auto r = lib().recipe(m_recipeId).toVariantMap();
+    for (const auto &o : ownRecipes())
+        if (o.toMap()["id"] == m_recipeId)
+            r = o.toMap();
     const auto v = Recipe::blend(lib(), m_recipe);
-    return {{"id", m_recipeId}, {"name", r["name"].toString()}, {"line", r["line"].toString()},
+    const auto now = [&](const char *key) { return v.contains(key) ? v[key] : lib().process[QLatin1String(key)].toString(setting(key)->def); };
+    return {{"id", m_recipeId}, {"own", r["own"].toBool()}, {"ironing", now("ironing_type") != "no ironing"},
+            {"fuzzy", now("fuzzy_skin") != "none"}, {"scarf", now("seam_slope_type") != "none"},
+            {"pattern", now("sparse_infill_pattern")}, {"name", r["name"].toString()}, {"line", r["line"].toString()},
             {"speed", m_recipe.speed}, {"beauty", m_recipe.beauty}, {"strength", m_recipe.strength},
             {"layer", m_recipe.layer}, {"supports", m_recipe.supports}, {"brim", m_recipe.brim},
             {"flush", m_recipe.flushMultiplier}, {"manualCount", m_recipe.manual.size()},
@@ -321,31 +354,43 @@ QVariantList App::settingList() const
 {
     const auto v = Recipe::blend(lib(), m_recipe);
     QVariantList l;
-    for (const auto &s : Settings)
-        l << QVariantMap{{"key", s.key}, {"label", s.label}, {"unit", s.unit}, {"group", s.group},
-                         {"value", QString(v[s.key]).remove('%')}, {"manual", m_recipe.manual.contains(s.key)},
-                         {"min", s.min}, {"max", s.max}};
+    for (const auto &s : settings()) {
+        QVariantList options;
+        for (const auto &o : QString::fromUtf8(s.options).split('|', Qt::SkipEmptyParts))
+            options << QVariantMap{{"value", o.section('=', 0, 0)}, {"name", o.section('=', 1)}};
+        QString value = v.contains(s.key) ? v[s.key] : lib().process[QLatin1String(s.key)].toString(s.def);
+        if (options.isEmpty())
+            value.remove('%');
+        l << QVariantMap{{"key", s.key}, {"label", s.label}, {"unit", s.unit}, {"group", s.group}, {"value", value},
+                         {"manual", m_recipe.manual.contains(s.key)}, {"min", s.min}, {"max", s.max},
+                         {"options", options}, {"help", s.help}};
+    }
     return l;
 }
 
 bool App::setManual(const QString &key, const QString &text)
 {
-    for (const auto &s : Settings) {
-        if (key != s.key)
-            continue;
+    const auto *s = setting(key);
+    if (!s)
+        return false;
+    if (*s->options) {
+        const auto o = '|' + QString::fromUtf8(s->options);
+        if (text.contains('|') || !o.contains('|' + text + '='))
+            return false;
+        m_recipe.manual[key] = text;
+    } else {
         bool ok;
         const double v = QString(text).replace(',', '.').toDouble(&ok);
-        if (!ok || v < s.min || v > s.max) {
-            emit toast(QStringLiteral("%1: erlaubt sind %2 bis %3.").arg(s.label).arg(s.min).arg(s.max), false);
+        if (!ok || v < s->min || v > s->max) {
+            emit toast(QStringLiteral("%1: erlaubt sind %2 bis %3.").arg(s->label).arg(s->min).arg(s->max), false);
             emit recipeChanged();
             return false;
         }
-        m_recipe.manual[key] = QString::number(v) + (QLatin1String(s.unit) == "%" ? "%" : "");
-        emit recipeChanged();
-        invalidate();
-        return true;
+        m_recipe.manual[key] = QString::number(v) + (QLatin1String(s->unit) == "%" ? "%" : "");
     }
-    return false;
+    emit recipeChanged();
+    invalidate();
+    return true;
 }
 
 void App::clearManual(const QString &key)
@@ -363,6 +408,10 @@ void App::open(const QList<QUrl> &urls)
 {
     for (const auto &u : urls) {
         const QString path = u.isLocalFile() ? u.toLocalFile() : u.toString();
+        if (path.endsWith(".lamina", Qt::CaseInsensitive)) {
+            openProject(path);
+            continue;
+        }
         struct Loaded { QVector<Mesh> meshes; QString error; };
         QtConcurrent::run([path] {
             Loaded l;
@@ -397,6 +446,8 @@ bool App::exportTo(const QUrl &url)
     const bool ok = sliced() && f.open(QIODevice::WriteOnly) && f.write(m_gcode) == m_gcode.size() && f.commit();
     emit toast(ok ? QStringLiteral("Gespeichert: %1").arg(QFileInfo(url.toLocalFile()).fileName())
                   : QStringLiteral("Speichern ging nicht: %1").arg(f.errorString()), ok);
+    if (ok)
+        logPrint();
     return ok;
 }
 
@@ -424,7 +475,8 @@ SliceJob App::job() const
 {
     SliceJob j{&lib(), m_recipe, m_slots, {}, {}, {}, {}};
     for (const auto &it : m_scene.items())
-        j.objects.append({it.mesh.get(), it.transform(), it.slot});
+        j.objects.append({it.mesh.get(), it.transform(), it.slot, it.params,
+                          it.zone.to > it.zone.from ? QVector<Zone>{it.zone} : QVector<Zone>{}});
     return j;
 }
 
@@ -543,14 +595,14 @@ void App::sliceCalibration(const QString &kind)
     const auto bed = lib().info["bed"].toArray();
     QMatrix4x4 m;
     m.translate(float(bed[0].toDouble() / 2) - hi.x() / 2, float(bed[1].toDouble() / 2) - hi.y() / 2, 0);
-    j.objects.append({&mesh, m, 0});
+    j.objects.append({&mesh, m, 0, {}, {}});
     run(j, title);
 }
 
 void App::saveTuning(const QString &key, double value)
 {
     static const QHash<QString, QPair<double, double>> range{
-        {"nozzle", {150, 320}}, {"pa", {0, 2}}, {"ratio", {.5, 1.5}}, {"maxFlow", {.5, 60}}};
+        {"nozzle", {150, 320}}, {"bed", {0, 120}}, {"fanMin", {0, 100}}, {"fanMax", {0, 100}}, {"pa", {0, 2}}, {"ratio", {.5, 1.5}}, {"maxFlow", {.5, 60}}};
     const auto it = range.find(key);
     if (it == range.end() || !(value >= it->first && value <= it->second)
         || (key == "nozzle" && value > lib().info["maxNozzle"].toDouble())) {

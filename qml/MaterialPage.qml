@@ -16,7 +16,8 @@ Item {
         return App.materials.filter(m => (!family || m.family === family)
             && q.every(w => (m.brand + " " + m.name + " " + m.type).toLowerCase().includes(w)))
     }
-    function enter() { title.play() }
+    property int wave: 0
+    function enter() { title.play(); ++wave; for (let i = 0; i < seats.count; ++i) seats.itemAt(i).roll() }
 
     ColorDialog { id: colorDialog; title: "Filamentfarbe"; onAccepted: App.setSlotColor(page.active, selectedColor) }
 
@@ -28,6 +29,7 @@ Item {
         Row {
             spacing: 14
             Repeater {
+                id: seats
                 model: App.slotList.length
                 T.Button {
                     id: seat
@@ -38,7 +40,14 @@ Item {
                     Behavior on y { enabled: !App.calm; SpringAnimation { spring: 4; damping: 0.2 } }
                     Accessible.name: "Spule " + (index + 1) + ": " + App.slotList[index].brand + " " + App.slotList[index].name
                     onClicked: page.slot = index
-                    contentItem: Spool { width: seat.width; color: App.slotList[seat.index].color; spinning: seat.hovered || seat.here && App.slicing }
+                    function roll() { if (!App.calm) rolling.restart() }
+                    transform: Translate { id: shift }
+                    ParallelAnimation {
+                        id: rolling
+                        NumberAnimation { target: shift; property: "x"; from: -520; to: 0; duration: 750 + seat.index * 120; easing.type: Easing.OutCubic }
+                        NumberAnimation { target: disc; property: "turn"; from: -700; to: 0; duration: 750 + seat.index * 120; easing.type: Easing.OutCubic }
+                    }
+                    contentItem: Spool { id: disc; width: seat.width; color: App.slotList[seat.index].color; spinning: seat.hovered || seat.here && App.slicing }
                     Rectangle { anchors { horizontalCenter: parent.horizontalCenter; top: parent.bottom; topMargin: 8 } width: seat.here ? 36 : 0; height: 6; radius: 3; color: Theme.ink; Behavior on width { enabled: !App.calm; SpringAnimation { spring: 5; damping: 0.25 } } }
                     HoverHandler { cursorShape: Qt.PointingHandCursor }
                 }
@@ -102,8 +111,9 @@ Item {
                 }
                 Row {
                     spacing: 8
+                    Pill { text: "Ins Lager"; fill: Theme.wash; onClicked: page.Window.window.go("werkstatt") }
                     Pill { text: "Kalibrieren"; fill: "#BCDFF3"; visible: page.active === 0; onClicked: page.Window.window.go("feinschliff") }
-                    Pill { text: "Spule entnehmen"; fill: Theme.wash; visible: App.slotList.length > 1; onClicked: App.removeSlot(page.active) }
+                    Pill { text: "Entnehmen"; fill: Theme.wash; visible: App.slotList.length > 1; onClicked: App.removeSlot(page.active) }
                 }
             }
         }
@@ -136,7 +146,9 @@ Item {
                 width: shelf.cellWidth - 12; height: shelf.cellHeight - 12
                 Accessible.name: modelData.brand + " " + modelData.name
                 onClicked: App.setSlotMaterial(page.active, modelData.id)
-                transform: Translate { y: tile.hovered && !tile.down ? -4 : 0; Behavior on y { enabled: !App.calm; SpringAnimation { spring: 5; damping: 0.22 } } }
+                required property int index
+                Connections { target: page; function onWaveChanged() { up.play() } }
+                transform: [Rise { id: up; order: tile.index % 24 / 2; from: 90 }, Translate { y: tile.hovered && !tile.down ? -4 : 0; Behavior on y { enabled: !App.calm; SpringAnimation { spring: 5; damping: 0.22 } } }]
                 background: Rectangle {
                     radius: 14; color: tile.here ? Theme.ink : "white"
                     border { width: tile.visualFocus ? 3 : 0; color: "#2456E6" }

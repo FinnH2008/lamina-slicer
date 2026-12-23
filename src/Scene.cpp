@@ -1,9 +1,20 @@
 #include "Scene.h"
+#include "core/Analysis.h"
+#include "core/Shape.h"
 
+#include <QtConcurrent>
 #include <QtMath>
 #include <QQmlEngine>
 #include <algorithm>
 #include <numeric>
+
+Scene::Scene(QObject *parent) : QAbstractListModel(parent)
+{
+    m_later.setSingleShot(true);
+    m_later.setInterval(220);
+    connect(&m_later, &QTimer::timeout, this, &Scene::analyse);
+    connect(this, &Scene::changed, &m_later, qOverload<>(&QTimer::start));
+}
 
 QMatrix4x4 Scene::Item::transform() const
 {
@@ -25,7 +36,7 @@ void Scene::Item::measure()
 QHash<int, QByteArray> Scene::roleNames() const
 {
     return {{GeometryRole, "geometry"}, {NameRole, "name"}, {SlotRole, "slot"}, {PosRole, "pos"},
-            {RotRole, "rot"}, {ScaleRole, "factor"}, {SizeRole, "size"}, {FitsRole, "fits"}, {UidRole, "uid"}};
+            {RotRole, "rot"}, {ScaleRole, "factor"}, {SizeRole, "size"}, {FitsRole, "fits"}, {UidRole, "uid"}, {ZoneRole, "zone"}, {CenterRole, "center"}};
 }
 
 QVariant Scene::data(const QModelIndex &index, int role) const
@@ -43,6 +54,8 @@ QVariant Scene::data(const QModelIndex &index, int role) const
     case SizeRole: return it.size();
     case FitsRole: return fits(it);
     case UidRole: return it.uid;
+    case CenterRole: return QVector3D(it.x, it.y, 0);
+    case ZoneRole: return QVariantMap{{"from", it.zone.from}, {"to", it.zone.to}, {"slot", it.zone.slot}};
     }
     return {};
 }
@@ -54,7 +67,10 @@ QVariantMap Scene::current() const
     const auto &it = m_items[m_selected];
     return {{"name", it.name}, {"x", it.x}, {"y", it.y}, {"scale", it.scale}, {"slot", it.slot},
             {"w", it.size().x()}, {"d", it.size().y()}, {"h", it.size().z()}, {"fits", fits(it)},
-            {"triangles", it.mesh->triangles()}};
+            {"triangles", it.mesh->triangles()},
+            {"infill", it.params.value("sparse_infill_density").remove('%')}, {"walls", it.params.value("wall_loops")},
+            {"zoneFrom", it.zone.from}, {"zoneTo", it.zone.to}, {"zoneSlot", it.zone.slot},
+            {"zoneInfill", it.zone.params.value("sparse_infill_density").remove('%')}};
 }
 
 bool Scene::fits(const Item &it) const
@@ -127,14 +143,7 @@ void Scene::add(const QVector<Mesh> &meshes)
     const int from = count();
     beginInsertRows({}, from, from + int(meshes.size()) - 1);
     for (const auto &m : meshes) {
-        Item it;
-        it.uid = m_next++;
-        it.name = m.name;
-        it.mesh = std::make_shared<Mesh>(m);
-        it.geometry = std::make_shared<MeshGeometry>(m);
-        QQmlEngine::setObjectOwnership(it.geometry.get(), QQmlEngine::CppOwnership);
-        it.measure();
-        m_items << it;
+        m_items << make(m);
     }
     endInsertRows();
     place();
@@ -148,6 +157,7 @@ void Scene::limitSlots(int n)
     for (int i = 0; i < count(); ++i)
         if (m_items[i].slot >= n) {
             m_items[i].slot = 0;
+            m_items[i].zone.slot = -1;
             touch(i);
         }
 }
@@ -288,4 +298,220 @@ void Scene::place()
     }
     emit dataChanged(index(0), index(count() - 1));
     emit changed();
+}
+
+Scene::Item Scene::make(const Mesh &m)
+{
+    Item it;
+    it.uid = m_next++;
+    it.name = m.name;
+    it.mesh = std::make_shared<Mesh>(m);
+    it.geometry = std::make_shared<MeshGeometry>(m);
+    QQmlEngine::setObjectOwnership(it.geometry.get(), QQmlEngine::CppOwnership);
+    it.measure();
+    return it;
+}
+
+void Scene::restore(const QVector<Item> &items)
+{
+    checkpoint();
+    beginResetModel();
+    m_items.clear();
+    for (const auto &i : items) {
+        auto it = make(*i.mesh);
+        it.name = i.name;
+        it.rot = i.rot;
+        it.scale = i.scale;
+        it.x = i.x;
+        it.y = i.y;
+        it.slot = i.slot;
+        it.params = i.params;
+        it.zone = i.zone;
+        it.measure();
+        m_items << it;
+    }
+    endResetModel();
+    m_selected = -1;
+    emit selectedChanged();
+    emit changed();
+}
+
+void Scene::swapMesh(int i, const Mesh &mesh)
+{
+    const auto fresh = make(mesh);
+    m_items[i].mesh = fresh.mesh;
+    m_items[i].geometry = fresh.geometry;
+    m_items[i].measure();
+    move(i, m_items[i].x, m_items[i].y);
+}
+
+void Scene::mirror(int i, int axis)
+{
+    if (!valid(i) || axis < 0 || axis > 2)
+        return;
+    checkpoint();
+    // Gespiegelt wird entlang der Plattenachsen, nicht entlang der Dateiachsen.
+    auto &it = m_items[i];
+    Mesh turned{it.mesh->name, it.mesh->v};
+    for (auto &p : turned.v)
+        p = it.rot.rotatedVector(p);
+    it.rot = {};
+    swapMesh(i, Shape::mirrored(turned, axis));
+}
+
+void Scene::setSize(int i, int axis, double mm)
+{
+    if (!valid(i) || axis < 0 || axis > 2 || !(mm > 0) || m_items[i].size()[axis] <= 0)
+        return;
+    checkpoint();
+    setScale(i, m_items[i].scale * mm / m_items[i].size()[axis]);
+}
+
+void Scene::autoPose(int i)
+{
+    if (!valid(i))
+        return;
+    const auto mesh = m_items[i].mesh;
+    const int uid = m_items[i].uid;
+    QtConcurrent::run([mesh] { return Analysis::bestPose(*mesh); }).then(this, [this, uid](const QQuaternion &q) {
+        for (int k = 0; k < count(); ++k)
+            if (m_items[k].uid == uid) {
+                checkpoint();
+                m_items[k].rot = q;
+                m_items[k].measure();
+                move(k, m_items[k].x, m_items[k].y);
+                emit notice(QStringLiteral("So braucht das Teil am wenigsten Stützen."), true);
+            }
+    });
+}
+
+void Scene::cut(int i, double z)
+{
+    if (!valid(i) || !(z > .2) || z > m_items[i].size().z() - .2) {
+        emit notice(QStringLiteral("Der Schnitt muss durch das Teil gehen."), false);
+        return;
+    }
+    const auto old = m_items[i];
+    QMatrix4x4 t;
+    t.rotate(old.rot);
+    t.scale(old.scale);
+    const auto h = Shape::cut(*old.mesh, t, float(z) + old.lo.z());
+    if (h.lower.v.isEmpty() || h.upper.v.isEmpty())
+        return;
+    checkpoint();
+    beginRemoveRows({}, i, i);
+    m_items.removeAt(i);
+    endRemoveRows();
+    beginInsertRows({}, count(), count() + 1);
+    for (const auto *m : {&h.lower, &h.upper}) {
+        auto it = make(*m);
+        it.slot = old.slot;
+        it.params = old.params;
+        it.x = old.x;
+        it.y = old.y;
+        m_items << it;
+    }
+    endInsertRows();
+    place();
+    setSelected(count() - 1);
+    emit landed(count() - 2);
+    emit landed(count() - 1);
+}
+
+bool Scene::packs() const
+{
+    // Alles auf der Platte und nichts uebereinander?
+    for (int a = 0; a < count(); ++a) {
+        if (!fits(m_items[a]))
+            return false;
+        for (int b = 0; b < a; ++b) {
+            const auto &p = m_items[a], &q = m_items[b];
+            if (qAbs(p.x - q.x) < (p.size().x() + q.size().x()) / 2 && qAbs(p.y - q.y) < (p.size().y() + q.size().y()) / 2)
+                return false;
+        }
+    }
+    return true;
+}
+
+int Scene::fill(int i)
+{
+    if (!valid(i))
+        return 0;
+    checkpoint();
+    beginResetModel();
+    QSignalBlocker quiet(this);
+    const auto before = m_items;
+    const auto src = m_items[i];
+    int added = 0;
+    while (count() < 120) {
+        const auto last = m_items;
+        auto it = src;
+        it.uid = m_next++;
+        m_items << it;
+        place();
+        if (!packs()) {
+            m_items = last;
+            break;
+        }
+        ++added;
+    }
+    if (!added)
+        m_items = before;
+    quiet.unblock();
+    endResetModel();
+    emit selectedChanged();
+    emit changed();
+    emit notice(added ? QStringLiteral("%1 Kopien dazugelegt.").arg(added) : QStringLiteral("Mehr passt nicht auf die Platte."), added > 0);
+    return added;
+}
+
+void Scene::setParam(int i, const QString &key, const QString &value)
+{
+    if (!valid(i) || (key != "wall_loops" && key != "sparse_infill_density"))
+        return;
+    if (value.isEmpty())
+        m_items[i].params.remove(key);
+    else
+        m_items[i].params[key] = value;
+    touch(i);
+}
+
+void Scene::setZone(int i, double from, double to, const QString &infill, int slot)
+{
+    if (!valid(i))
+        return;
+    auto &z = m_items[i].zone;
+    z = {};
+    if (to > from) {
+        z.from = qMax(0., from);
+        z.to = to;
+        z.slot = slot;
+        if (!infill.isEmpty())
+            z.params["sparse_infill_density"] = infill + "%";
+    }
+    touch(i);
+}
+
+void Scene::analyse()
+{
+    const int run = ++m_reportRun;
+    if (!valid(m_selected)) {
+        m_report = {};
+        emit reportChanged();
+        return;
+    }
+    const auto it = m_items[m_selected];
+    QtConcurrent::run([it] {
+        QMatrix4x4 m;
+        m.rotate(it.rot);
+        m.scale(it.scale);
+        return Analysis::of(*it.mesh, m);
+    }).then(this, [this, run](const Analysis &a) {
+        if (run != m_reportRun)
+            return;
+        const bool wobbly = a.contact < 60 || a.height * a.height > a.contact * 40;
+        m_report = {{"overhang", a.overhang}, {"contact", a.contact}, {"volume", a.volume}, {"height", a.height},
+                    {"open", a.openEdges}, {"needsSupport", a.overhang > 15}, {"wobbly", wobbly}};
+        emit reportChanged();
+    });
 }

@@ -22,6 +22,7 @@ Window {
         else wipe.start()
     }
     function pick(): void { fileDialog.open() }
+    function keep(): void { if (App.scene.count) saveDialog.open() }
 
     color: base
 
@@ -29,9 +30,19 @@ Window {
         id: fileDialog
         title: "Modell öffnen"
         fileMode: FileDialog.OpenFiles
-        nameFilters: ["3D-Modelle (*.stl *.3mf *.obj)"]
+        nameFilters: ["Modelle und Projekte (*.stl *.3mf *.obj *.lamina)"]
         onAccepted: App.open(selectedFiles)
     }
+    FileDialog {
+        id: saveDialog
+        title: "Projekt speichern"
+        fileMode: FileDialog.SaveFile
+        defaultSuffix: "lamina"
+        nameFilters: ["Lamina-Projekt (*.lamina)"]
+        onAccepted: App.saveProject(selectedFile)
+    }
+    Shortcut { sequences: [StandardKey.Save]; onActivated: win.keep() }
+    Shortcut { sequence: "Ctrl+D"; enabled: win.page === "platte"; onActivated: App.scene.duplicate(App.scene.selected) }
     Shortcut { sequences: [StandardKey.Open]; onActivated: win.pick() }
     Shortcut { sequences: [StandardKey.Undo]; onActivated: App.scene.undo() }
     Shortcut { sequences: [StandardKey.Delete]; enabled: win.page === "platte"; onActivated: App.scene.remove(App.scene.selected) }
@@ -81,13 +92,17 @@ Window {
         }
     }
 
+    Backdrop { id: backdrop; anchors.fill: parent; page: win.page }
+    HoverHandler { onPointChanged: { backdrop.px = point.position.x; backdrop.py = point.position.y } }
+
     // Seiten bleiben erhalten, nachdem sie einmal offen waren.
     Item {
         id: stage
         anchors { fill: parent; topMargin: 88 }
         Repeater {
             model: [["start", "StartPage"], ["platte", "PlatePage"], ["material", "MaterialPage"], ["rezept", "RecipePage"],
-                    ["vorschau", "PreviewPage"], ["drucken", "PrintPage"], ["feinschliff", "TunePage"]]
+                    ["vorschau", "PreviewPage"], ["drucken", "PrintPage"], ["feinschliff", "TunePage"],
+                    ["doktor", "DoctorPage"], ["werkstatt", "WorkshopPage"]]
             Loader {
                 id: holder
                 required property var modelData

@@ -1,9 +1,15 @@
+#include "core/Analysis.h"
 #include "core/Engine.h"
+#include "core/Monitor.h"
+#include "core/Project.h"
+#include "core/Settings.h"
+#include "core/Shape.h"
 #include "core/Updater.h"
 #include "core/Uploader.h"
 
 #include <QCryptographicHash>
 #include <QFile>
+#include <QFontDatabase>
 #include <QRegularExpression>
 #include <QSignalSpy>
 #include <QTcpServer>
@@ -14,7 +20,8 @@
 class FakePrinter : public QTcpServer
 {
 public:
-    QByteArray request;
+    QByteArray request, answer = "{}";
+    QByteArrayList seen;
     QByteArray user, password;
     FakePrinter()
     {
@@ -33,11 +40,12 @@ public:
                 if (buf->size() < head + 4 + m.captured(1).toLongLong())
                     return;
                 request = *buf;
+                seen << request.left(request.indexOf(" HTTP/"));
                 buf->clear();
                 const bool ok = user.isEmpty() || authorized();
-                s->write(ok ? "HTTP/1.1 201 Created\r\nContent-Length: 2\r\n\r\n{}"
-                            : "HTTP/1.1 401 Unauthorized\r\nWWW-Authenticate: Digest realm=\"Printer API\", "
-                              "nonce=\"abc\"\r\nContent-Length: 0\r\n\r\n");
+                s->write(ok ? "HTTP/1.1 201 Created\r\nContent-Length: " + QByteArray::number(answer.size()) + "\r\n\r\n" + answer
+                            : QByteArray("HTTP/1.1 401 Unauthorized\r\nWWW-Authenticate: Digest realm=\"Printer API\", "
+                              "nonce=\"abc\"\r\nContent-Length: 0\r\n\r\n"));
             });
         });
     }
@@ -165,6 +173,106 @@ private slots:
         QCOMPARE(obj[0].triangles(), 3);
     }
 
+    void shapesAreClosed()
+    {
+        QFontDatabase::addApplicationFont(QStringLiteral(LAMINA_SOURCE "/assets/BricolageGrotesque.ttf"));
+        const QVector<Mesh> all{Shape::cylinder(20, 10), Shape::cone(20, 10), Shape::ball(20), Shape::ring(20, 12, 5), Shape::hook(40),
+                                Shape::sign("Öffi & B8%", 12, 2, 1.2f, true), Shape::sign("Lamina", 12, 2, 1.2f, false),
+                                Shape::sign("ABCDEFGHIJKLMNOPQRSTUVW", 9, 2, 1, true), Shape::sign("XYZÄÖÜß0123456789 äöü€@#", 20, 2, 1, true),
+                                Shape::sign("abcdefghijklmnopqrstuvwx", 14, 2, 1, true), Shape::sign("yz!?\"§$%&/()=+*~<>|;:_", 7, 2, 1, false)};
+        for (const auto &m : all) {
+            const auto a = Analysis::of(m, {});
+            QVERIFY2(m.triangles() > 50 && a.volume > 100, qPrintable(m.name));
+            QVERIFY2(a.openEdges == 0, qPrintable(m.name + QString::number(a.openEdges)));
+        }
+        QVERIFY(Analysis::of(all[5], {}).overhang < 1 && Analysis::of(all[6], {}).overhang < 1);
+        QVERIFY(qAbs(Analysis::of(all[0], {}).volume - M_PI * 1000) < 20);
+        // Ein H besteht in der Schrift aus drei Teilen, das darf keine Kerben geben.
+        const auto h = Analysis::of(Shape::sign("H", 14.5f, 2, 1, false), {}).volume, none = Analysis::of(Shape::sign("I", 14.5f, 2, 1, false), {}).volume;
+        QVERIFY(h > none * 1.5);
+        QVERIFY(qAbs(Analysis::of(all[3], {}).volume - M_PI * (100 - 36) * 5) < 15);
+    }
+
+    void cutsAreClosed()
+    {
+        QString error;
+        const auto tower = Mesh::load(QStringLiteral(LAMINA_SOURCE "/assets/samples/lamina-turm.stl"), &error)[0];
+        QMatrix4x4 tilt;
+        tilt.rotate(37, 1, .4f, 0);
+        const QVector<QPair<Mesh, QMatrix4x4>> all{{Mesh::box("b", 10, 20, 30), {}}, {Shape::ring(40, 20, 30), {}}, {Shape::ring(40, 20, 30), tilt}, {tower, {}}, {tower, tilt}};
+        for (const auto &[m, t] : all) {
+            QVector3D lo, hi;
+            m.bounds(&lo, &hi, t);
+            const auto h = Shape::cut(m, t, lo.z() + (hi.z() - lo.z()) * .4f);
+            const auto a = Analysis::of(h.lower, {}), b = Analysis::of(h.upper, {}), whole = Analysis::of(m, t);
+            QVERIFY(a.volume > 0 && b.volume > 0);
+            QVERIFY2(qAbs(a.volume + b.volume - whole.volume) < whole.volume * .002, qPrintable(m.name));
+            QVERIFY2(a.openEdges <= whole.openEdges + 4 && b.openEdges <= whole.openEdges + 4,
+                     qPrintable(QStringLiteral("%1: %2 %3 statt %4").arg(m.name).arg(a.openEdges).arg(b.openEdges).arg(whole.openEdges)));
+        }
+        const auto flipped = Shape::mirrored(tower, 0);
+        QVERIFY(qAbs(flipped.volume() - tower.volume()) < 1);
+    }
+
+    void posesAvoidOverhang()
+    {
+        // Tisch auf dem Kopf: Platte unten braucht keine Stuetzen.
+        Mesh table = Mesh::box("t", 40, 40, 4);
+        for (auto &p : table.v)
+            p.setZ(p.z() + 30);
+        for (const auto &[x, y] : {std::pair(0, 0), {35, 0}, {0, 35}, {35, 35}}) {
+            auto leg = Mesh::box("l", 5, 5, 30);
+            for (auto &p : leg.v)
+                p += QVector3D(float(x), float(y), 0);
+            table.v += leg.v;
+        }
+        QVERIFY(Analysis::of(table, {}).overhang > 1000);
+        QMatrix4x4 m;
+        m.rotate(Analysis::bestPose(table));
+        // Uebrig bleiben nur die verdeckten Stirnseiten der vier Beine.
+        QVERIFY(Analysis::of(table, m).overhang <= 101);
+    }
+
+    void projectsRoundTrip()
+    {
+        QTemporaryDir d;
+        QString error;
+        Project p{{{"format", 1}, {"meshes", 2}, {"x", "ü"}}, {Mesh::box("a", 1, 2, 3), Shape::ball(9)}}, q;
+        QVERIFY(p.save(d.filePath("a.lamina"), &error));
+        QVERIFY2(Project::load(d.filePath("a.lamina"), &q, &error), qPrintable(error));
+        QCOMPARE(q.state["x"].toString(), QString("ü"));
+        QCOMPARE(q.meshes.size(), 2);
+        QCOMPARE(q.meshes[1].triangles(), p.meshes[1].triangles());
+        QFile bad(d.filePath("b.lamina"));
+        QVERIFY(bad.open(QIODevice::WriteOnly));
+        bad.write("kein zip");
+        bad.close();
+        QVERIFY(!Project::load(bad.fileName(), &q, &error) && !error.isEmpty());
+    }
+
+    void printerStatus()
+    {
+        const auto k = Monitor::parse("moonraker", R"({"result":{"status":{"print_stats":{"state":"printing","filename":"a.gcode","print_duration":600},"virtual_sdcard":{"progress":0.25},"extruder":{"temperature":219.6,"target":220},"heater_bed":{"temperature":55,"target":55}}}})");
+        QCOMPARE(k["state"].toString(), QString("printing"));
+        QCOMPARE(k["remaining"].toInt(), 1800);
+        const auto p = Monitor::parse("prusalink", R"({"job":{"id":42,"progress":80,"time_remaining":120},"printer":{"state":"PAUSED","temp_nozzle":200,"target_nozzle":215,"temp_bed":60,"target_bed":60}})");
+        QCOMPARE(p["state"].toString(), QString("paused"));
+        QCOMPARE(p["job"].toString(), QString("42"));
+        QCOMPARE(p["progress"].toDouble(), .8);
+        QVERIFY(Monitor::parse("prusalink", "<html>").isEmpty());
+
+        FakePrinter prusa;
+        prusa.answer = R"({"job":{"id":7,"progress":10},"printer":{"state":"PRINTING"}})";
+        Monitor m;
+        QSignalSpy up(&m, &Monitor::updated);
+        m.start("prusalink", prusa.host(), {});
+        QVERIFY(up.wait(4000));
+        m.command("pause");
+        QVERIFY(QTest::qWaitFor([&] { return prusa.seen.contains("PUT /api/v1/job/7/pause"); }, 3000));
+        m.command("stop");
+        QVERIFY(QTest::qWaitFor([&] { return prusa.seen.contains("DELETE /api/v1/job/7"); }, 3000));
+    }
+
     void brokenFilesAreRejected()
     {
         QTemporaryDir d;
@@ -286,7 +394,7 @@ private slots:
         for (int i = 0; i < 2; ++i) {
             RecipeState s;
             s.flushMultiplier = i ? 1.6 : .6;
-            SliceJob j{&p, s, {{m, QColor("#000000"), {}}, {m, QColor("#ffffff"), {}}}, {{&a, at(60, 60), 0}, {&b, at(100, 60), 1}}, {}, {}, {}};
+            SliceJob j{&p, s, {{m, QColor("#000000"), {}}, {m, QColor("#ffffff"), {}}}, {{&a, at(60, 60), 0, {}, {}}, {&b, at(100, 60), 1, {}, {}}}, {}, {}, {}};
             const auto r = slice(j);
             QVERIFY2(r.error.isEmpty(), qPrintable(r.error));
             out[i] = r.gcode;
@@ -303,6 +411,100 @@ private slots:
         }
         QVERIFY(out[0].contains("flush_multiplier = 0.6"));
         QVERIFY(out[1].contains("flush_multiplier = 1.6"));
+    }
+
+    // Eigene Werte je Teil, Farbwechsel nach Hoehe und Pausen.
+    void zonesReachTheFile()
+    {
+        if (Engine::find().isEmpty())
+            QSKIP("Keine Engine");
+        const auto &p = *lib.printer("kobra-s1");
+        const auto m = p.materials[0].toObject()["id"].toString();
+        const Mesh box = Mesh::box("a", 30, 30, 6);
+        const auto grams = [&](const SliceObject &o, QByteArray *g = nullptr) {
+            const auto r = slice({&p, {}, {{m, QColor("#000000"), {}}, {m, QColor("#ffffff"), {}}}, {o}, {}, {}, {}});
+            if (!r.error.isEmpty())
+                qWarning().noquote() << r.error;
+            if (g)
+                *g = r.gcode;
+            return r.error.isEmpty() ? SliceStats::parse(r.gcode).grams : -1;
+        };
+        const double plain = grams({&box, at(60, 60), 0, {}, {}});
+        QVERIFY(plain > 0);
+        QVERIFY(grams({&box, at(60, 60), 0, {{"sparse_infill_density", "90%"}}, {}}) > plain * 1.2);
+        QVERIFY(grams({&box, at(60, 60), 0, {}, {{2, 4, -1, {{"sparse_infill_density", "100%"}}}}}) > plain * 1.05);
+        QByteArray g;
+        QVERIFY(grams({&box, at(60, 60), 0, {}, {{3, 7, 1, {}}}}, &g) > 0);
+        QSet<int> low, high;
+        for (const auto &s : GCodeDoc::parse(g).segments)
+            if (s.role == GCodeDoc::OuterWall)
+                (s.a.z() < 3.05f ? low : high) << s.slot;
+        QCOMPARE(low, QSet<int>{0});
+        QCOMPARE(high, QSet<int>{1});
+        // Farbzone neben einem hoeheren Teil: braucht einen Wechselturm und darf trotzdem slicen.
+        const Mesh tall = Mesh::box("b", 20, 20, 12);
+        const auto two = slice({&p, {}, {{m, QColor("#000000"), {}}, {m, QColor("#ffffff"), {}}},
+                                {{&box, at(60, 60), 0, {}, {{3, 7, 1, {}}}}, {&tall, at(120, 60), 0, {}, {{2, 5, -1, {{"sparse_infill_density", "90%"}}}}}}, {}, {}, {}});
+        QVERIFY2(two.error.isEmpty(), qPrintable(two.error));
+        QSet<int> above;
+        for (const auto &s : GCodeDoc::parse(two.gcode).segments)
+            if (s.role == GCodeDoc::OuterWall && s.a.z() > 3.05f && s.a.x() < 100)
+                above << s.slot;
+        QCOMPARE(above, QSet<int>{1});
+        // Farbe in der Mitte: unten, oben und das Gesamtgewicht bleiben wie beim einfarbigen Teil.
+        const double striped = grams({&box, at(60, 60), 0, {}, {{2, 4, 1, {}}}}, &g);
+        QVERIFY(striped > 0);
+        double top = 0;
+        QMap<int, QSet<int>> bands;
+        for (const auto &s : GCodeDoc::parse(g).segments)
+            if (s.role == GCodeDoc::OuterWall) {
+                top = qMax<double>(top, s.a.z());
+                bands[s.a.z() < 2.05f ? 0 : s.a.z() < 4.05f ? 1 : 2] << s.slot;
+            }
+        QVERIFY(qAbs(top - 6) < .11);
+        QCOMPARE(bands[0], QSet<int>{0});
+        QCOMPARE(bands[1], QSet<int>{1});
+        QCOMPARE(bands[2], QSet<int>{0});
+        const auto paused = PostProcess::withPauses(g, "kobra-s1", {{2, false}});
+        QCOMPARE(paused.count("M601 ; Lamina"), 1);
+        QVERIFY(PostProcess::withPauses(g, "prusa-mini", {{2, true}}).contains("M600 ; Lamina"));
+    }
+
+    // Jeder Wert, den Profis setzen koennen, muss in der Datei ankommen.
+    void everySettingArrives_data()
+    {
+        QTest::addColumn<QString>("key");
+        QTest::addColumn<QString>("value");
+        for (const auto &s : settings()) {
+            if (!*s.options)
+                QTest::newRow(s.key) << s.key << QString::number(s.min + (s.max - s.min) * (s.max > 100 ? .2 : .4), 'g', 2) + (*s.unit == '%' ? "%" : "");
+            for (const auto &o : QString::fromUtf8(s.options).split('|', Qt::SkipEmptyParts))
+                QTest::newRow(qPrintable(QString(s.key) + " " + o)) << s.key << o.section('=', 0, 0);
+        }
+    }
+    void everySettingArrives()
+    {
+        if (Engine::find().isEmpty())
+            QSKIP("Keine Engine");
+        QFETCH(QString, key);
+        QFETCH(QString, value);
+        if (setting(key)->max <= 20 && !*setting(key)->options && !value.isEmpty() && setting(key)->unit[0] != 'm')
+            value = key == "print_flow_ratio" ? "1.1" : QString::number(qRound(value.toDouble()));
+        const Mesh box = Mesh::box("w", 24, 18, 4);
+        for (const char *id : {"kobra-s1", "prusa-mini"}) {
+            const auto &p = *lib.printer(id);
+            RecipeState s;
+            s.supports = true;
+            s.manual[key] = value;
+            const auto r = slice({&p, s, {{p.materials[0].toObject()["id"].toString(), QColor("#ff5a36"), {}}}, {{&box, at(70, 80), 0, {}, {}}}, {}, {}, {}});
+            QVERIFY2(r.error.isEmpty(), qPrintable(r.error));
+            const auto line = "\n; " + key + " = ";
+            const auto i = r.gcode.indexOf(line.toLatin1());
+            QVERIFY2(i > 0, "Die Engine kennt den Wert nicht");
+            const auto got = QString::fromLatin1(r.gcode.mid(i + line.size(), 60)).section('\n', 0, 0);
+            QVERIFY2(got.split(',')[0] == value || qAbs(got.split(',')[0].toDouble() - value.toDouble()) < 1e-3 && value.toDouble() != 0,
+                     qPrintable(got + " statt " + value));
+        }
     }
 
     // Jedes Rezept mit einem Teil, das Rundungen, Ueberhaenge und Schraegen hat.
@@ -368,7 +570,7 @@ private slots:
         const auto m = p.materials[material].toObject();
         const auto v = m["values"].toObject();
         const Mesh box = Mesh::box("w", 24, 18, 6);
-        SliceJob j{&p, state(p.recipes[recipe].toObject()), {{m["id"].toString(), QColor("#ff5a36"), {}}}, {{&box, at(70, 80), 0}}, {}, {}, {}};
+        SliceJob j{&p, state(p.recipes[recipe].toObject()), {{m["id"].toString(), QColor("#ff5a36"), {}}}, {{&box, at(70, 80), 0, {}, {}}}, {}, {}, {}};
         const auto r = slice(j);
         QVERIFY2(r.error.isEmpty(), qPrintable(r.error));
         const auto stats = SliceStats::parse(r.gcode);
@@ -409,5 +611,5 @@ private slots:
     }
 };
 
-QTEST_GUILESS_MAIN(Tests)
+QTEST_MAIN(Tests)
 #include "tests.moc"

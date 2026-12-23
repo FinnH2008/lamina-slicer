@@ -24,7 +24,7 @@ vec3 slotColor(int s)
 
 void MAIN()
 {
-    if (vT.x > progress)
+    if (vT.x > progress || vT.x < start)
         discard;
     vec3 c;
     if (mode < 0.5)

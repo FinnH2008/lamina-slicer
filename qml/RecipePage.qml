@@ -4,7 +4,9 @@ import Lamina
 
 Item {
     id: page
-    function enter() { title.play() }
+    property string filter: ""
+    readonly property var shownSettings: App.settingList.filter(s => (s.group + " " + s.label).toLowerCase().includes(filter.trim().toLowerCase()))
+    function enter() { title.play(); slab.play() }
 
     Column {
         id: head
@@ -42,7 +44,13 @@ Item {
         LayerText { text: App.recipe.name; size: 40; slices: 6 }
         Label { width: parent.width; font.pixelSize: 18; text: App.recipe.line }
         Item { width: 1; height: 8 }
-        MixPad { id: pad; anchors.horizontalCenter: parent.horizontalCenter; width: Math.min(parent.width - 40, (page.height - 300) / 0.9, 470) }
+        MixPad { id: pad; anchors.horizontalCenter: parent.horizontalCenter; width: Math.min(parent.width - 40, (page.height - 400) / 0.9, 440) }
+        Item { width: 1; height: 22 }
+        Row {
+            anchors.horizontalCenter: parent.horizontalCenter; spacing: 10
+            Pill { text: "Rezept-Rennen"; enabled: App.scene.count > 0; onClicked: race.start(); Accessible.description: "Vier Rezepte im Vergleich" }
+            Pill { visible: App.recipe.own; outline: true; text: "Rezept löschen"; onClicked: App.deleteRecipe(App.recipe.id) }
+        }
     }
 
     Card {
@@ -56,7 +64,7 @@ Item {
             Column {
                 id: sheet
                 width: parent.width; spacing: 14
-                CrossSection { width: parent.width; height: App.expert ? 170 : 190 }
+                CrossSection { id: slab; width: parent.width; height: App.expert ? 170 : 190 }
                 Label { width: parent.width; color: Theme.soft; text: App.recipe.spiral ? "Eine einzige Wand, die sich nach oben schraubt." : App.recipe.walls + " Wände, " + App.recipe.infill.replace("%", " %") + " Füllung, Außenwand mit " + App.recipe.outer + "\u00a0mm\u2060/\u2060s." }
                 Label { strong: true; text: "Schichthöhe" }
                 Row {
@@ -81,6 +89,16 @@ Item {
                 }
                 Toggle { text: "Stützen, wo nötig"; checked: App.recipe.supports; enabled: !App.recipe.spiral; onToggled: App.setSupports(checked) }
                 Toggle { text: "Rand für mehr Haftung"; checked: App.recipe.brim; onToggled: App.setBrim(checked) }
+                Label { strong: true; text: "Oberfläche" }
+                Toggle { text: "Decke glatt bügeln"; checked: App.recipe.ironing; onToggled: App.setManual("ironing_type", checked ? "topmost" : "no ironing") }
+                Toggle { text: "Naht sanft auslaufen lassen"; checked: App.recipe.scarf; onToggled: App.setManual("seam_slope_type", checked ? "external" : "none") }
+                Toggle { text: "Raue, griffige Haut"; checked: App.recipe.fuzzy; onToggled: App.setManual("fuzzy_skin", checked ? "external" : "none") }
+                Label { strong: true; text: "Als eigenes Rezept behalten" }
+                Row {
+                    spacing: 8
+                    Field { id: own; width: sheet.width - keep.width - 8; height: 40; placeholderText: "Name"; maximumLength: 28; onAccepted: keep.clicked() }
+                    Pill { id: keep; text: "Speichern"; enabled: own.text.trim() !== ""; onClicked: { App.saveRecipe(own.text); own.text = "" } }
+                }
                 Column {
                     visible: App.slotList.length > 1; width: parent.width; spacing: 4
                     Item { width: parent.width; height: 24; Label { strong: true; text: "Spülmenge" } Label { anchors.right: parent.right; text: Math.round(App.recipe.flush * 100) + " %" } }
@@ -89,20 +107,31 @@ Item {
                 }
                 Column {
                     visible: App.expert; width: parent.width; spacing: 6
+                    Field { width: parent.width; height: 40; placeholderText: App.settingList.length + " Werte durchsuchen"; onTextEdited: page.filter = text }
                     Repeater {
-                        model: App.settingList
+                        model: page.shownSettings
                         Column {
                             id: entry
                             required property var modelData
                             required property int index
+                            readonly property bool pick: entry.modelData.options.length > 0
                             width: parent.width; spacing: 6
-                            Label { visible: entry.index === 0 || App.settingList[entry.index - 1].group !== entry.modelData.group; strong: true; topPadding: 8; text: entry.modelData.group }
+                            Label { visible: entry.index === 0 || page.shownSettings[entry.index - 1].group !== entry.modelData.group; strong: true; topPadding: 8; text: entry.modelData.group }
                             Item {
                                 width: parent.width; height: 36
                                 Label { anchors.verticalCenter: parent.verticalCenter; text: entry.modelData.label }
-                                Pill { visible: entry.modelData.manual; anchors { right: value.left; rightMargin: 6; verticalCenter: parent.verticalCenter } height: 28; fill: Theme.wash; text: "Zurück"; onClicked: App.clearManual(entry.modelData.key) }
+                                Pill { visible: entry.modelData.manual; anchors { right: entry.pick ? choice.left : value.left; rightMargin: 6; verticalCenter: parent.verticalCenter } height: 28; fill: Theme.wash; text: "Zurück"; onClicked: App.clearManual(entry.modelData.key) }
+                                Choice {
+                                    id: choice
+                                    visible: entry.pick; anchors.right: parent.right; width: 150
+                                    model: entry.modelData.options
+                                    currentIndex: entry.modelData.options.findIndex(o => o.value === entry.modelData.value)
+                                    Accessible.name: entry.modelData.label
+                                    onActivated: i => App.setManual(entry.modelData.key, entry.modelData.options[i].value)
+                                }
                                 Field {
                                     id: value
+                                    visible: !entry.pick
                                     anchors { right: unit.left; rightMargin: 6 }
                                     width: 76; height: 34; leftPadding: 8; rightPadding: 8
                                     horizontalAlignment: TextInput.AlignRight
@@ -111,8 +140,9 @@ Item {
                                     Accessible.name: entry.modelData.group + " " + entry.modelData.label
                                     onEditingFinished: if (text !== entry.modelData.value) App.setManual(entry.modelData.key, text)
                                 }
-                                Label { id: unit; anchors { right: parent.right; verticalCenter: parent.verticalCenter } width: 44; color: Theme.soft; font.pixelSize: 14; text: entry.modelData.unit }
+                                Label { id: unit; visible: !entry.pick; anchors { right: parent.right; verticalCenter: parent.verticalCenter } width: 44; color: Theme.soft; font.pixelSize: 14; text: entry.modelData.unit }
                             }
+                            Label { visible: entry.modelData.help !== "" && entry.modelData.manual; width: parent.width; color: Theme.soft; font.pixelSize: 14; text: entry.modelData.help }
                         }
                     }
                 }
@@ -125,4 +155,5 @@ Item {
         enabled: App.scene.count > 0
         onClicked: page.Window.window.go("vorschau")
     }
+    RaceSheet { id: race }
 }

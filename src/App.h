@@ -1,12 +1,15 @@
 #pragma once
 #include "Scene.h"
 #include "core/Engine.h"
+#include "core/Monitor.h"
 #include "core/Updater.h"
 #include "core/Uploader.h"
 #include <QFutureWatcher>
 #include <QQmlEngine>
 #include <QSettings>
 #include <QTimer>
+#include <memory>
+#include <vector>
 
 // Bindeglied zwischen Kern und Oberflaeche.
 class App : public QObject
@@ -37,6 +40,11 @@ class App : public QObject
     Q_PROPERTY(QString updateReady READ updateReady NOTIFY updateChanged)
     Q_PROPERTY(QString version READ version CONSTANT)
     Q_PROPERTY(QStringList recent READ recent NOTIFY recentChanged)
+    Q_PROPERTY(QVariantList pauses READ pauses NOTIFY pausesChanged)
+    Q_PROPERTY(QVariantList race READ race NOTIFY raceChanged)
+    Q_PROPERTY(QVariantList spools READ spools NOTIFY spoolsChanged)
+    Q_PROPERTY(QVariantList logbook READ logbook NOTIFY logbookChanged)
+    Q_PROPERTY(QVariantMap live READ live NOTIFY liveChanged)
     Q_PROPERTY(bool sending READ sending NOTIFY sendingChanged)
     Q_PROPERTY(double sendProgress READ sendProgress NOTIFY sendingChanged)
 public:
@@ -96,6 +104,34 @@ public:
     Q_INVOKABLE void testPrinter(const QString &host, const QString &secret);
     Q_INVOKABLE void sendToPrinter(const QString &host, const QString &secret, bool print);
     Q_INVOKABLE QString savedHost() const;
+    // Formen und Projekte
+    Q_INVOKABLE void addShape(const QString &kind, double size);
+    Q_INVOKABLE void addSign(const QString &text, double letter, bool loop, bool twoColours);
+    Q_INVOKABLE bool saveProject(const QUrl &url);
+    // Eigene Rezepte
+    Q_INVOKABLE void saveRecipe(const QString &name);
+    Q_INVOKABLE void deleteRecipe(const QString &id);
+    // Rezept-Rennen
+    Q_INVOKABLE void startRace(const QStringList &ids);
+    Q_INVOKABLE void stopRace();
+    // Pausen
+    Q_INVOKABLE void addPause(int layer, bool color);
+    Q_INVOKABLE void removePause(int index);
+    // Werkstatt
+    Q_INVOKABLE void addSpool(const QString &materialId, const QColor &color, double grams, double price);
+    Q_INVOKABLE void setSpool(int index, double left, double price);
+    Q_INVOKABLE void removeSpool(int index);
+    Q_INVOKABLE void loadSpool(int index, int slot);
+    Q_INVOKABLE void rateEntry(int index, const QString &rating);
+    Q_INVOKABLE void removeEntry(int index);
+    Q_INVOKABLE QVariantMap printCost() const; // cost -1: keine Spule im Lager hat einen Preis
+    // Druckdoktor: Vorschlaege ansehen und uebernehmen
+    Q_INVOKABLE QVariantList remedy(const QString &symptom) const;
+    Q_INVOKABLE void applyRemedy(const QString &symptom);
+    // Live
+    Q_INVOKABLE void watchPrinter(const QString &host, const QString &secret);
+    Q_INVOKABLE void unwatchPrinter();
+    Q_INVOKABLE void printerCommand(const QString &what);
     // Kalibrieren
     Q_INVOKABLE QVariantMap calibration(const QString &kind) const;
     Q_INVOKABLE void sliceCalibration(const QString &kind);
@@ -105,6 +141,12 @@ public:
     Q_INVOKABLE double progressAtLayer(int layer) const;
     Q_INVOKABLE int layerAt(double progress) const;
     Q_INVOKABLE QVector3D nozzleAt(double progress) const;
+
+    QVariantList pauses() const;
+    QVariantList race() const { return m_race; }
+    QVariantList spools() const;
+    QVariantList logbook() const { return m_log; }
+    QVariantMap live() const { return m_live; }
 
     SliceJob job() const;
     const GCodeDoc &doc() const { return m_doc; }
@@ -117,6 +159,12 @@ signals:
     void sliceChanged();
     void prefsChanged();
     void updateChanged();
+    void pausesChanged();
+    void raceChanged();
+    void raceFinished();
+    void spoolsChanged();
+    void logbookChanged();
+    void liveChanged();
     void recentChanged();
     void sendingChanged();
     void toast(const QString &text, bool good);
@@ -133,6 +181,12 @@ private:
     void updateBed();
     void saveSlots();
     void loadSlots();
+    void setupWorkshop();
+    void openProject(const QString &path);
+    QVariantList ownRecipes() const;
+    int spoolFor(const Slot &slot) const;
+    void writePauses();
+    void logPrint();
 
     QSettings m_settings;
     Library m_library;
@@ -153,4 +207,12 @@ private:
     GCodeDoc m_doc;
     ToolpathGeometry m_toolpath;
     QVariantMap m_stats;
+    QByteArray m_plain; // G-Code ohne Pausen
+    QVector<PostProcess::Pause> m_pauses;
+    std::vector<std::unique_ptr<Engine>> m_racers;
+    QVariantList m_race, m_spools, m_log;
+    QVector<double> m_gramsPer;
+    bool m_logged = false;
+    Monitor m_monitor;
+    QVariantMap m_live;
 };

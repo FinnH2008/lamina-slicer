@@ -144,6 +144,10 @@ SliceStats SliceStats::parse(const QByteArray &data)
             }
         } else if (starts(l, "; total filament used [g]")) {
             s.grams = number(v);
+        } else if (starts(l, "; filament used [g]")) {
+            s.gramsPer.clear();
+            for (const auto &part : QByteArray(v.data(), qsizetype(v.size())).split(','))
+                s.gramsPer << part.trimmed().toDouble();
         } else if (starts(l, "; filament used [mm]")) {
             s.meters = sum() / 1000;
         } else if (starts(l, "; total filament change")) {
@@ -197,6 +201,29 @@ QByteArray PostProcess::run(const QByteArray &in, const QString &printerId, cons
                 lastValue = v;
             }
         }
+    });
+    return out;
+}
+
+QByteArray PostProcess::withPauses(const QByteArray &in, const QString &printerId, const QVector<Pause> &pauses)
+{
+    if (pauses.isEmpty())
+        return in;
+    QByteArray out;
+    out.reserve(in.size() + 64 * pauses.size());
+    QVector<bool> done(pauses.size(), false);
+    eachLine(in, [&](std::string_view l) {
+        out.append(l.data(), qsizetype(l.size()));
+        out += '\n';
+        if (!starts(l, ";Z:"))
+            return;
+        const double z = number(l.substr(3));
+        for (int i = 0; i < pauses.size(); ++i)
+            if (!done[i] && z >= pauses[i].z - 1e-3) {
+                done[i] = true;
+                // Beide Hersteller nutzen M601 in ihrem Pausenfeld, Prusa kennt dazu M600.
+                out += pauses[i].color && printerId == "prusa-mini" ? "M600 ; Lamina Farbwechsel\n" : "M601 ; Lamina Pause\n";
+            }
     });
     return out;
 }

@@ -22,7 +22,9 @@ QtObject {
         rezept:      { color: "#FF7153", on: "#17191F" },
         vorschau:    { color: "#20182D", on: "#FFFFFF" },
         drucken:     { color: "#0F7F5F", on: "#FFFFFF" },
-        feinschliff: { color: "#BCDFF3", on: "#17191F" }
+        feinschliff: { color: "#BCDFF3", on: "#17191F" },
+        doktor:      { color: "#F6A9C0", on: "#17191F" },
+        werkstatt:   { color: "#D9C39A", on: "#17191F" }
     })
 
     function ms(t: real): int { return App.calm ? 0 : t }

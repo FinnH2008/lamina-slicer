@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import QtQuick.Templates as T
+import Lamina
 
 // Navigation als Filamentstrang. Die Duese faehrt zur aktuellen Station.
 Item {
@@ -41,13 +42,30 @@ Item {
     Item {
         id: strand
         readonly property real gap: width / (root.steps.length - 1)
-        anchors { left: logo.right; leftMargin: 84; right: tools.left; rightMargin: 80 }
+        anchors { left: logo.right; leftMargin: 62; right: tools.left; rightMargin: 62 }
         height: parent.height
         property real pos: root.at < 0 ? -0.32 : root.at
         Behavior on pos { enabled: !App.calm; SpringAnimation { spring: 2.2; damping: 0.3; epsilon: 0.001 } }
 
         Rectangle { y: 33; width: parent.width; height: 3; radius: 2; color: root.tone; opacity: 0.28 }
-        Rectangle { y: 31; x: -strand.gap * 0.32; width: Math.max(0, strand.pos * strand.gap - x); height: 7; radius: 4; color: root.filament; border { width: 1; color: root.tone } }
+        // Das Filament haengt durch, solange die Duese unterwegs ist, und schwingt nach.
+        property real sag: Math.max(-1, Math.min(1, (root.at < 0 ? -0.32 : root.at) - pos)) * 26
+        Behavior on sag { enabled: !App.calm; SpringAnimation { spring: 6; damping: 0.12; epsilon: 0.05 } }
+        Repeater {
+            model: [[9, root.tone], [7, root.filament]]
+            Shape {
+                id: cord
+                required property var modelData
+                readonly property real x0: -strand.gap * 0.32
+                readonly property real x1: Math.max(x0 + 0.1, strand.pos * strand.gap)
+                preferredRendererType: Shape.CurveRenderer
+                ShapePath {
+                    strokeWidth: cord.modelData[0]; strokeColor: cord.modelData[1]; fillColor: "transparent"; capStyle: ShapePath.RoundCap
+                    startX: cord.x0; startY: 34.5
+                    PathCubic { x: cord.x1; y: 34.5; control1X: cord.x0 + (cord.x1 - cord.x0) * 0.35; control1Y: 34.5 + strand.sag; control2X: cord.x0 + (cord.x1 - cord.x0) * 0.65; control2Y: 34.5 - strand.sag * 0.8 }
+                }
+            }
+        }
 
         Repeater {
             model: root.steps
@@ -57,7 +75,7 @@ Item {
                 required property int index
                 readonly property bool here: root.at === index
                 x: index * strand.gap - width / 2
-                width: 96; height: strand.height
+                width: Math.min(96, strand.gap - 4); height: strand.height
                 Accessible.name: root.names[modelData]
                 onClicked: root.picked(modelData)
                 contentItem: Item {
@@ -81,8 +99,9 @@ Item {
             }
         }
 
-        // Duese
+        // Duese, legt sich in die Kurve
         Item {
+            rotation: Math.max(-16, Math.min(16, strand.sag * 0.6))
             x: strand.pos * strand.gap
             y: 34
             visible: root.at >= 0 || strand.pos > -0.3
@@ -104,8 +123,12 @@ Item {
     Row {
         id: tools
         anchors { right: parent.right; rightMargin: 32; verticalCenter: parent.verticalCenter }
-        spacing: 20
+        spacing: 14
         Toggle { text: "Profi"; tone: root.tone; textColor: root.tone; checked: App.expert; onToggled: App.expert = checked; anchors.verticalCenter: parent.verticalCenter }
+        Repeater {
+            model: [["werkstatt", "Werkstatt"], ["doktor", "Doktor"]]
+            Pill { required property var modelData; anchors.verticalCenter: parent.verticalCenter; text: modelData[1]; fill: root.tone; ink: Theme.contrast(root.tone); outline: root.page !== modelData[0]; onClicked: root.picked(modelData[0]) }
+        }
         Pill {
             text: App.printer.short
             fill: root.tone; outline: true

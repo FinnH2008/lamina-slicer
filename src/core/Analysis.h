@@ -1,0 +1,16 @@
+#pragma once
+#include "Mesh.h"
+#include <QQuaternion>
+
+// Schaut sich ein Teil so an, wie es auf der Platte liegt.
+struct Analysis {
+    double overhang = 0;  // mm2 steiler als 45 Grad, die frei in der Luft haengen
+    double contact = 0;   // mm2 Auflage
+    double volume = 0;    // mm3
+    double height = 0;
+    int openEdges = 0;    // Kanten, an denen das Netz nicht geschlossen ist
+
+    static Analysis of(const Mesh &m, const QMatrix4x4 &rotScale);
+    // Lage mit wenig Ueberhang, guter Auflage und geringer Hoehe.
+    static QQuaternion bestPose(const Mesh &m);
+};
