@@ -9,6 +9,7 @@ Ein 3D-Druck-Slicer für Windows, vorerst für zwei Drucker: **Anycubic Kobra S1
 - **Rezepte statt Menüs:** Eine Kugel mischt stufenlos zwischen Tempo, Schönheit und Festigkeit. Dazu kommen fertige Rezepte wie Vase, Miniatur oder Maximal belastbar.
 - **Materialbibliothek:** 227 Profile für den Kobra S1 und 219 für den MINI+, darunter je 49 von Bambu Lab. Zu jedem steht, woher seine Werte stammen.
 - **Mehrfarbig:** Bis zu vier Spulen am Kobra S1 Combo. Lamina zeigt, wie viel Zeit die Farbwechsel kosten.
+- **Berater „Perfekt einstellen“:** Du schreibst, was das Teil können soll. Lamina misst es, wählt Rezept, Wände, Füllung, Stützen und Rand und begründet jeden Wert. Auf Wunsch hilft eine KI auf deinem eigenen PC beim Erkennen.
 - **Rezept-Rennen:** Vier Rezepte slicen dein Modell und treten nach Druckzeit und Material gegeneinander an. Eigene Mischungen lassen sich speichern.
 - **Werkzeuge auf der Platte:** Formen und Schilder mit Text, beste Lage finden, schneiden, spiegeln, auf Maß bringen, Platte füllen, Überhänge zeigen. Jedes Teil kann eigene Wände, Füllung und eine Höhenzone mit eigener Farbe haben.
 - **Druckdoktor:** Du klickst auf das Bild, das deinem Fehldruck ähnelt. Lamina zeigt, was es ändern würde, und übernimmt es auf Wunsch.
@@ -18,6 +19,10 @@ Ein 3D-Druck-Slicer für Windows, vorerst für zwei Drucker: **Anycubic Kobra S1
 - **Feinschliff:** Drei Testdrucke machen aus einem Profil dein eigenes.
 - **Ohne Cloud und ohne Konto.**
 
+![Einrichtung](docs/bilder/willkommen.png)
+
+![Berater](docs/bilder/berater.png)
+
 ![Vorschau](docs/bilder/vorschau.png)
 
 ![Druckdoktor](docs/bilder/doktor.png)
@@ -26,7 +31,7 @@ Ein 3D-Druck-Slicer für Windows, vorerst für zwei Drucker: **Anycubic Kobra S1
 
 ## Stand
 
-Version 0.2. Alle Profile sind aus Herstellerdaten abgeleitet und durch die Engine gelaufen, aber **noch auf keinem echten Drucker getestet**. Das gilt auch für die Vorschläge des Druckdoktors, für Pausen und für die Live-Anzeige. Bleib beim ersten Druck jedes Materials in der Nähe.
+Version 0.3. Alle Profile sind aus Herstellerdaten abgeleitet und durch die Engine gelaufen, aber **noch auf keinem echten Drucker getestet**. Das gilt auch für die Vorschläge des Beraters und des Druckdoktors, für Pausen und für die Live-Anzeige. Bleib beim ersten Druck jedes Materials in der Nähe.
 
 ## Installieren
 
@@ -36,7 +41,15 @@ Den Installer `Lamina-Setup.exe` baut GitHub Actions bei jedem Push auf `main`. 
 
 Die installierte Version fragt kurz nach dem Start und dann alle sechs Stunden bei GitHub nach einem neuen Release, prüft die SHA-256-Summe und installiert beim Beenden. Der Schalter dafür ist auf der Startseite. Das klappt nur, solange die Releases öffentlich sind.
 
-Neue Version: `VERSION` in `CMakeLists.txt` erhöhen und den passenden Tag pushen, zum Beispiel `v0.3.0`.
+Neue Version: `VERSION` in `CMakeLists.txt` erhöhen und den passenden Tag pushen, zum Beispiel `v0.4.0`.
+
+## KI
+
+Die KI ist freiwillig. Erst nach einem Klick lädt Lamina einmalig rund 3,4 GB: Qwen3.5 4B von Hugging Face und das Programm llama.cpp von GitHub, beide auf eine feste Fassung mit SHA-256-Summe festgelegt (`assets/ai.json`). Danach läuft sie ohne Internet, ist nur für Lamina auf diesem PC erreichbar und beendet sich nach drei Minuten Pause. Nötig sind mindestens 8 GB Arbeitsspeicher.
+
+Sie sieht vier Ansichten des Teils, Dateiname, Maße und deinen Wunsch und sagt nur, was es ist und was es aushalten muss. Die Druckwerte berechnet `src/core/Advisor.cpp` nach festen Regeln. Sie kann sich irren, deshalb lässt sich jede Deutung ändern.
+
+Unter Linux gibt `LAMINA_LLAMA` den Pfad zu einem eigenen `llama-server` an.
 
 ## An den Drucker senden
 

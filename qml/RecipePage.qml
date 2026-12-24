@@ -44,10 +44,11 @@ Item {
         LayerText { text: App.recipe.name; size: 40; slices: 6 }
         Label { width: parent.width; font.pixelSize: 18; text: App.recipe.line }
         Item { width: 1; height: 8 }
-        MixPad { id: pad; anchors.horizontalCenter: parent.horizontalCenter; width: Math.min(parent.width - 40, (page.height - 400) / 0.9, 440) }
-        Item { width: 1; height: 22 }
+        MixPad { id: pad; anchors.horizontalCenter: parent.horizontalCenter; width: Math.min(parent.width - 40, (page.height - 412) / 0.9, 440) }
+        Item { width: 1; height: 34 }
         Row {
             anchors.horizontalCenter: parent.horizontalCenter; spacing: 10
+            Pill { fill: "#C9F2D9"; text: "Perfekt einstellen"; enabled: App.scene.count > 0; onClicked: page.Window.window.advise(); Accessible.description: "Lamina schaut sich das Teil an und schlägt Werte vor" }
             Pill { text: "Rezept-Rennen"; enabled: App.scene.count > 0; onClicked: race.start(); Accessible.description: "Vier Rezepte im Vergleich" }
             Pill { visible: App.recipe.own; outline: true; text: "Rezept löschen"; onClicked: App.deleteRecipe(App.recipe.id) }
         }

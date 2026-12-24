@@ -143,9 +143,17 @@ Item {
         Pill { fill: tray.open ? "#FFC83D" : "white"; text: "Formen"; onClicked: tray.open = !tray.open }
         Pill { fill: "white"; outline: true; text: "Anordnen"; enabled: App.scene.count > 0; onClicked: { App.scene.arrange(); for (let i = 0; i < things.count; ++i) things.objectAt(i).hop() } }
         Pill { fill: "white"; outline: true; text: "Rückgängig"; enabled: App.scene.canUndo; onClicked: App.scene.undo() }
-        Pill { fill: "white"; outline: true; text: "Projekt speichern"; enabled: App.scene.count > 0; onClicked: page.Window.window.keep() }
+        Pill { fill: "white"; outline: true; text: "Speichern"; enabled: App.scene.count > 0; onClicked: page.Window.window.keep() }
     }
     Pill {
+        anchors { right: next.left; rightMargin: 12; bottom: parent.bottom; bottomMargin: 28 }
+        big: true; fill: "#C9F2D9"; text: "Perfekt einstellen"
+        visible: App.scene.count > 0
+        onClicked: page.Window.window.advise()
+        Accessible.description: "Lamina schaut sich das Teil an und schlägt Druckwerte vor"
+    }
+    Pill {
+        id: next
         anchors { right: parent.right; rightMargin: 48; bottom: parent.bottom; bottomMargin: 28 }
         big: true; fill: "#FFC83D"; text: "Weiter zum Material"
         enabled: App.scene.count > 0

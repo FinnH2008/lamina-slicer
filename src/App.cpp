@@ -1,5 +1,6 @@
 #include "App.h"
 #include "core/Settings.h"
+#include "core/Thumbnail.h"
 
 #include <QBuffer>
 #include <QCoreApplication>
@@ -22,12 +23,13 @@ QString material(const Library::Printer &p, const QString &wanted)
 }
 
 App::App(QObject *parent) : QObject(parent), m_engine(this), m_uploader(this),
-    m_updater(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/update")
+    m_updater(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/update"), m_guide(this)
 {
     QString error;
     if (!m_library.load(":/profiles", &error))
         qFatal("Profilbibliothek: %s", qPrintable(error));
     m_expert = m_settings.value("expert", false).toBool();
+    m_welcomed = m_settings.value("welcomed", false).toBool();
     m_autoUpdate = m_settings.value("autoUpdate", true).toBool();
     connect(&m_updater, &Updater::ready, this, [this](const QString &v) {
         emit updateChanged();
@@ -300,6 +302,21 @@ void App::setRecipe(const QString &id)
     m_recipe.manual.clear();
     emit recipeChanged();
     invalidate();
+}
+
+void App::restoreRecipe(const Kept &k)
+{
+    m_recipeId = k.first;
+    m_recipe = k.second;
+    emit recipeChanged();
+    invalidate();
+}
+
+void App::setWelcomed(bool on)
+{
+    m_welcomed = on;
+    m_settings.setValue("welcomed", on);
+    emit prefsChanged();
 }
 
 void App::setMix(double a, double b, double c)

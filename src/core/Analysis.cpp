@@ -104,3 +104,49 @@ QQuaternion Analysis::bestPose(const Mesh &m)
     }
     return QQuaternion::rotationTo(down, {0, 0, -1});
 }
+
+double Analysis::thinnest(const Mesh &m, const QMatrix4x4 &t)
+{
+    QVector<QVector3D> v;
+    v.reserve(m.v.size());
+    double area = 0;
+    for (const auto &p : m.v)
+        v << t.map(p);
+    for (qsizetype i = 0; i + 2 < v.size(); i += 3)
+        area += QVector3D::crossProduct(v[i + 1] - v[i], v[i + 2] - v[i]).length();
+    // Strahlen nach innen, gleichmaessig ueber die Flaeche verteilt.
+    const qsizetype rays = qBound(qsizetype(24), qsizetype(60'000'000) / qMax(qsizetype(1), m.triangles()), qsizetype(300));
+    QVector<float> depth;
+    double walked = 0, next = area / rays / 2;
+    for (qsizetype i = 0; i + 2 < v.size(); i += 3) {
+        const auto cross = QVector3D::crossProduct(v[i + 1] - v[i], v[i + 2] - v[i]);
+        walked += cross.length();
+        if (walked < next)
+            continue;
+        while (next <= walked)
+            next += area / rays;
+        const auto dir = -cross.normalized();
+        const auto from = v[i] * .4f + v[i + 1] * .33f + v[i + 2] * .27f + dir * .01f;
+        float best = 1e9f;
+        for (qsizetype k = 0; k + 2 < v.size(); k += 3) {
+            const auto e1 = v[k + 1] - v[k], e2 = v[k + 2] - v[k], h = QVector3D::crossProduct(dir, e2);
+            const float det = QVector3D::dotProduct(e1, h);
+            if (k == i || qAbs(det) < 1e-9f)
+                continue;
+            const auto s = from - v[k];
+            const float u = QVector3D::dotProduct(s, h) / det;
+            if (u < 0 || u > 1)
+                continue;
+            const auto q = QVector3D::crossProduct(s, e1);
+            const float w = QVector3D::dotProduct(dir, q) / det, d = QVector3D::dotProduct(e2, q) / det;
+            if (w >= 0 && u + w <= 1 && d > 0 && d < best)
+                best = d;
+        }
+        if (best < 1e9f)
+            depth << best;
+    }
+    if (depth.size() < 8)
+        return 0;
+    std::sort(depth.begin(), depth.end());
+    return depth[depth.size() / 20]; // einzelne spitze Kanten zaehlen nicht
+}

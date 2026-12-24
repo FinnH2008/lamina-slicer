@@ -11,6 +11,8 @@ struct Analysis {
     int openEdges = 0;    // Kanten, an denen das Netz nicht geschlossen ist
 
     static Analysis of(const Mesh &m, const QMatrix4x4 &rotScale);
+    // Typische duennste Wand in mm, 0 wenn nichts Duennes gefunden wurde.
+    static double thinnest(const Mesh &m, const QMatrix4x4 &t);
     // Lage mit wenig Ueberhang, guter Auflage und geringer Hoehe.
     static QQuaternion bestPose(const Mesh &m);
 };

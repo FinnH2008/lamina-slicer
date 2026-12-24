@@ -60,6 +60,19 @@ jobs:
           windeployqt --release --qmldir qml paket\Lamina.exe
           Copy-Item LICENSE, THIRD-PARTY.md, README.md paket\
           Copy-Item assets\*-OFL.txt paket\
+          # Laufzeit von Microsoft gleich neben das Programm, sonst fehlt sie auf frischen PCs.
+          Copy-Item "$env:VCToolsRedistDir\x64\Microsoft.VC*.CRT\*.dll" paket\
+
+      - name: Passt das KI-Programm noch zur Prüfsumme und startet es?
+        shell: pwsh
+        run: |
+          $ai = (Get-Content assets\ai.json -Raw | ConvertFrom-Json).runtime
+          Invoke-WebRequest $ai.url -OutFile ki.zip
+          if ((Get-FileHash ki.zip -Algorithm SHA256).Hash -ne $ai.sha256) { throw "Prüfsumme des KI-Programms stimmt nicht" }
+          Expand-Archive ki.zip ki
+          $exe = Get-ChildItem ki -Recurse -Filter llama-server.exe | Select-Object -First 1
+          & $exe.FullName --version
+          if ($LASTEXITCODE -ne 0) { throw "Das KI-Programm startet nicht" }
 
       - name: Startet das fertige Paket?
         shell: pwsh

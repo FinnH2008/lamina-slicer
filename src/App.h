@@ -1,4 +1,5 @@
 #pragma once
+#include "Guide.h"
 #include "Scene.h"
 #include "core/Engine.h"
 #include "core/Monitor.h"
@@ -18,6 +19,8 @@ class App : public QObject
     QML_ELEMENT
     QML_SINGLETON
     Q_PROPERTY(Scene *scene READ scene CONSTANT)
+    Q_PROPERTY(Guide *guide READ guide CONSTANT)
+    Q_PROPERTY(bool welcomed READ welcomed WRITE setWelcomed NOTIFY prefsChanged)
     Q_PROPERTY(QVariantList printers READ printers CONSTANT)
     Q_PROPERTY(QVariantMap printer READ printer NOTIFY printerChanged)
     Q_PROPERTY(QVariantList materials READ materials NOTIFY printerChanged)
@@ -51,6 +54,15 @@ public:
     explicit App(QObject *parent = nullptr);
 
     Scene *scene() { return &m_scene; }
+    Guide *guide() { return &m_guide; }
+    bool welcomed() const { return m_welcomed; } // Einrichtung schon gesehen
+    void setWelcomed(bool on);
+    const Library::Printer &library() const { return lib(); }
+    const QVector<Slot> &loaded() const { return m_slots; }
+    // Fuer den Berater: Rezept am Stueck setzen und wieder zuruecknehmen.
+    using Kept = QPair<QString, RecipeState>;
+    Kept keptRecipe() const { return {m_recipeId, m_recipe}; }
+    void restoreRecipe(const Kept &kept);
     QVariantList printers() const;
     QVariantMap printer() const;
     QVariantList materials() const;
@@ -212,7 +224,8 @@ private:
     std::vector<std::unique_ptr<Engine>> m_racers;
     QVariantList m_race, m_spools, m_log;
     QVector<double> m_gramsPer;
-    bool m_logged = false;
+    bool m_logged = false, m_welcomed = false;
+    Guide m_guide;
     Monitor m_monitor;
     QVariantMap m_live;
 };

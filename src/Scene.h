@@ -67,6 +67,7 @@ public:
     Q_INVOKABLE void mirror(int i, int axis);
     Q_INVOKABLE void setSize(int i, int axis, double mm);
     Q_INVOKABLE void autoPose(int i);
+    void turn(int uid, const QQuaternion &rot);
     Q_INVOKABLE void cut(int i, double z);      // z ab Platte in mm
     Q_INVOKABLE int fill(int i);                // Platte mit Kopien fuellen
     Q_INVOKABLE void setParam(int i, const QString &key, const QString &value); // leer = wie das Rezept

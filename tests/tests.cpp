@@ -1,4 +1,6 @@
+#include "core/Advisor.h"
 #include "core/Analysis.h"
+#include "core/Brain.h"
 #include "core/Engine.h"
 #include "core/Monitor.h"
 #include "core/Project.h"
@@ -10,6 +12,8 @@
 #include <QCryptographicHash>
 #include <QFile>
 #include <QFontDatabase>
+#include <QJsonDocument>
+#include <QPainterPath>
 #include <QRegularExpression>
 #include <QSignalSpy>
 #include <QTcpServer>
@@ -307,6 +311,178 @@ private slots:
         QVERIFY(t.indexOf("S215") > t.indexOf(";Z:8") && t.indexOf("S215") < t.indexOf(";Z:8.6"));
         const auto pa = PostProcess::run(in, "prusa-mini", {"pa", .1, .02, 5}, {}, {});
         QVERIFY(pa.contains("M572 S0.12") && pa.contains("M572 S0.14") && pa.contains("M572 S0.16"));
+    }
+
+    void wishesAreUnderstood()
+    {
+        const Facts f;
+        const auto shelf = Advisor::guess("Regal_Halter-v2", QStringLiteral("soll draußen 5 kg tragen"), f);
+        QCOMPARE(shelf.kind, QString("holder"));
+        QCOMPARE(shelf.load, 2);
+        QVERIFY(shelf.hot);
+        QVERIFY(!shelf.bendy);
+        const auto not_ = Advisor::guess("teil", QStringLiteral("muss nichts tragen, soll schön werden"), f);
+        QCOMPARE(not_.load, 0);
+        QCOMPARE(not_.priority, QString("beauty"));
+        QCOMPARE(Advisor::guess("x", QStringLiteral("druckt nachts"), f).priority, QString("quiet"));
+
+        const auto reply = [](const QByteArray &inner) {
+            return QJsonDocument(QJsonObject{{"choices", QJsonArray{QJsonObject{{"message", QJsonObject{{"content", QString::fromUtf8(inner)}}}}}}}).toJson();
+        };
+        const QByteArray good = R"({"seen":"x","name":"Regalhalter","kind":"holder","load":"heavy","fine":false,"fit":false,"hot":true,"bendy":false,"priority":"strength"})";
+        const auto a = Advisor::answer(reply(good), "draußen");
+        QVERIFY(a && a->ai && a->hot && a->load == 2);
+        QCOMPARE(a->priority, QString("strength"));
+        const auto b = Advisor::answer(reply(good), "  "); // ohne Wunsch wird nichts hineingelesen
+        QVERIFY(b && !b->hot);
+        QCOMPARE(b->priority, QString("balanced"));
+        for (const auto &bad : {QByteArray(), QByteArray("<html>"), reply("kein json"), reply(R"({"kind":"rakete"})")})
+            QVERIFY(!Advisor::answer(bad, {}));
+    }
+
+    // Jede Deutung ergibt fuer jeden Drucker gueltige Werte.
+    void adviceIsAlwaysValid()
+    {
+        for (const auto &p : lib.printers()) {
+            const Slot pla{p.id == "prusa-mini" ? "prusament-pla" : "anycubic-pla", QColor("#000000"), {}};
+            for (const auto &k : Advisor::kinds())
+                for (int load = 0; load < 3; ++load)
+                    for (int bits = 0; bits < 16; ++bits)
+                        for (const char *wish : {"balanced", "speed", "beauty", "strength", "quiet"})
+                            for (const double tall : {.8, 30., 170.}) {
+                                Insight in;
+                                in.kind = k.id; in.load = load; in.priority = wish;
+                                in.fine = bits & 1; in.fit = bits & 2; in.hot = bits & 4; in.bendy = bits & 8;
+                                Facts f;
+                                f.size = QVector3D(175, 20, float(tall));
+                                f.shape.contact = 40; f.shape.overhang = tall * 10; f.shape.height = tall;
+                                f.thin = .8; f.poseOverhang = 5;
+                                const auto a = Advisor::advise(in, f, p, pla);
+                                QVERIFY2(!p.recipe(a.recipe).isEmpty(), qPrintable(a.recipe));
+                                bool offered = false;
+                                for (const auto &l : p.info["layers"].toArray())
+                                    offered |= qAbs(l.toDouble() - a.layer) < .001;
+                                QVERIFY(offered && !a.reasons.isEmpty());
+                                for (auto it = a.params.begin(); it != a.params.end(); ++it) {
+                                    const auto *s = setting(it.key());
+                                    QVERIFY2(s, qPrintable(it.key()));
+                                    if (*s->options)
+                                        QVERIFY(('|' + QString::fromUtf8(s->options)).contains('|' + it.value() + '='));
+                                }
+                                if (in.hot || in.bendy)
+                                    QVERIFY2(!a.materialId.isEmpty() && p.material(a.materialId)["level"] != "no", qPrintable(p.id));
+                                if (load == 2)
+                                    QCOMPARE(a.params["wall_loops"], QString("6"));
+                            }
+        }
+    }
+
+    void wallsAreMeasured()
+    {
+        // Rohr mit 2 mm Wand, ueber die ganze Hoehe.
+        QPainterPath p;
+        p.setFillRule(Qt::OddEvenFill);
+        p.addEllipse(QPointF(0, 0), 20, 20);
+        p.addEllipse(QPointF(0, 0), 18, 18);
+        const double t = Analysis::thinnest(Shape::extrude(p, 0, 40), {});
+        QVERIFY2(qAbs(t - 2) < .15, qPrintable(QString::number(t)));
+        QVERIFY(Analysis::thinnest(Mesh::box("b", 20, 20, 20), {}) > 19);
+    }
+
+    // Vorschlaege laufen durch die echte Engine, auch mit Stuetzen und Rand.
+    void adviceSlices()
+    {
+        if (Engine::find().isEmpty())
+            QSKIP("Keine Engine");
+        const Mesh hook = Shape::hook(40);
+        for (const auto &p : lib.printers())
+            for (const auto &[kind, load] : {std::pair("holder", 2), {"figure", 0}, {"mechanical", 1}}) {
+                const Slot slot{p.id == "prusa-mini" ? "prusament-petg" : "anycubic-asa", QColor("#000000"), {}};
+                Insight in;
+                in.kind = kind; in.load = load; in.fine = load == 0;
+                Facts f;
+                f.size = QVector3D(80, 20, 60);
+                f.shape.contact = 50; f.shape.overhang = 300;
+                const auto a = Advisor::advise(in, f, p, slot);
+                QVERIFY(a.supports && a.brim);
+                const auto r = p.recipe(a.recipe);
+                RecipeState s;
+                s.speed = r["mix"][0].toDouble(); s.beauty = r["mix"][1].toDouble(); s.strength = r["mix"][2].toDouble();
+                s.fixed = r["fixed"].toObject();
+                s.layer = a.layer; s.supports = a.supports; s.brim = a.brim; s.manual = a.params;
+                const auto out = slice({&p, s, {slot}, {{&hook, at(80, 80), 0, {}, {}}}, {}, {}, {}});
+                QVERIFY2(out.error.isEmpty() && !out.gcode.isEmpty(), qPrintable(p.id + " " + kind + " " + out.error));
+            }
+    }
+
+    // Laden mit Abbruch, beschaedigte Datei, Pruefsumme und Loeschen.
+    void aiDownload()
+    {
+        QByteArray model(3'000'000, 'M'), eyes(500'000, 'E');
+        bool cut = true, spoil = false;
+        QByteArrayList ranges;
+        QTcpServer server;
+        QVERIFY(server.listen(QHostAddress::LocalHost));
+        connect(&server, &QTcpServer::newConnection, this, [&] {
+            auto *s = server.nextPendingConnection();
+            connect(s, &QTcpSocket::readyRead, s, [&, s] {
+                const auto q = s->readAll();
+                auto body = q.startsWith("GET /model") ? model : eyes;
+                static const QRegularExpression re("range: bytes=(\\d+)-", QRegularExpression::CaseInsensitiveOption);
+                const auto m = re.match(QString::fromLatin1(q));
+                const qsizetype from = m.captured(1).toLongLong();
+                if (m.hasMatch())
+                    ranges << q.left(10) + m.captured(1).toLatin1();
+                if (spoil)
+                    body[body.size() - 1] = 'x';
+                body = body.mid(from);
+                s->write((from ? "HTTP/1.1 206 Partial Content" : "HTTP/1.1 200 OK") + QByteArray("\r\nConnection: close\r\nContent-Length: ") + QByteArray::number(body.size()) + "\r\n\r\n");
+                s->write(cut ? body.left(body.size() / 2) : body);
+                s->disconnectFromHost();
+            });
+        });
+        QTemporaryDir d;
+        QFile program(d.filePath("llama"));
+        QVERIFY(program.open(QIODevice::WriteOnly));
+        program.close();
+        qputenv("LAMINA_LLAMA", program.fileName().toUtf8());
+        const auto part = [&](const char *name, const QByteArray &data) {
+            return QJsonObject{{"file", QString(name) + ".gguf"}, {"url", QStringLiteral("http://127.0.0.1:%1/%2").arg(server.serverPort()).arg(name)},
+                               {"size", data.size()}, {"sha256", QString::fromLatin1(QCryptographicHash::hash(data, QCryptographicHash::Sha256).toHex())}};
+        };
+        const QJsonObject manifest{{"model", part("model", model)}, {"eyes", part("eyes", eyes)}};
+        const QString folder = d.filePath("ki");
+        Brain b(folder, manifest);
+        QSignalSpy ok(&b, &Brain::installed), bad(&b, &Brain::installFailed);
+        b.install();
+        QVERIFY(bad.wait(5000)); // Verbindung reisst mittendrin ab
+        QCOMPARE(b.state(), Brain::Missing);
+        QVERIFY(b.progress() > .2 && b.progress() < 1);
+        cut = false;
+        b.install();
+        QVERIFY(ok.wait(5000));
+        QCOMPARE(b.state(), Brain::Ready);
+        QVERIFY(!ranges.isEmpty() && ranges.first().startsWith("GET /model")); // hat fortgesetzt
+        QCOMPARE(Brain(folder, manifest).state(), Brain::Ready);
+        b.remove();
+        QCOMPARE(b.state(), Brain::Missing);
+        QVERIFY(QDir(folder).entryList(QDir::Files).isEmpty());
+        spoil = true;
+        bad.clear();
+        b.install();
+        QVERIFY(bad.wait(5000)); // falsche Pruefsumme: nichts bleibt liegen
+        QCOMPARE(b.state(), Brain::Missing);
+        QVERIFY(!QFile::exists(folder + "/model.gguf") && !QFile::exists(folder + "/model.gguf.part"));
+
+        // Startet das Programm nicht, kommt trotzdem eine Antwort, damit die Regeln uebernehmen.
+        spoil = false;
+        b.install();
+        QVERIFY(ok.wait(5000));
+        QSignalSpy said(&b, &Brain::answered);
+        b.ask("{}");
+        QVERIFY(said.wait(8000));
+        QVERIFY(said.first().first().toByteArray().isEmpty());
+        qunsetenv("LAMINA_LLAMA");
     }
 
     void updates()

@@ -2,6 +2,7 @@
 #include "App.h"
 #include "core/Project.h"
 #include "core/Settings.h"
+#include "core/Thumbnail.h"
 #include "core/Shape.h"
 
 #include <QBuffer>

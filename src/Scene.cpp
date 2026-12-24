@@ -367,6 +367,17 @@ void Scene::setSize(int i, int axis, double mm)
     setScale(i, m_items[i].scale * mm / m_items[i].size()[axis]);
 }
 
+void Scene::turn(int uid, const QQuaternion &rot)
+{
+    for (int k = 0; k < count(); ++k)
+        if (m_items[k].uid == uid) {
+            checkpoint();
+            m_items[k].rot = rot;
+            m_items[k].measure();
+            move(k, m_items[k].x, m_items[k].y);
+        }
+}
+
 void Scene::autoPose(int i)
 {
     if (!valid(i))

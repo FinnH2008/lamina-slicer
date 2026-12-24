@@ -9,18 +9,28 @@ Window {
     visible: true
     title: "Lamina"
 
-    property string page: "start"
+    property string page: App.welcomed ? "start" : "willkommen"
+    property string mood: page === "willkommen" ? "start" : page // Farbe und Muster
     property color base: Theme.pages.start.color
-    readonly property var world: Theme.pages[page]
+    readonly property var world: Theme.pages[mood]
     readonly property var steps: ["platte", "material", "rezept", "vorschau", "drucken"]
 
     function go(p: string): void {
-        if (p === page || wipe.active) return
-        wipe.color = Theme.pages[p].color
+        if (p === page) return
+        guideSheet.open = false
         page = p
-        if (App.calm) base = wipe.color
+        setMood(p === "willkommen" ? "start" : p)
+    }
+    function setMood(m: string): void {
+        const next = Theme.pages[m].color, from = wipe.active ? wipe.color : base
+        mood = m
+        if (Qt.colorEqual(next, from)) return
+        base = from
+        wipe.color = next
+        if (App.calm) base = next
         else wipe.start()
     }
+    function advise(): void { if (App.scene.count) guideSheet.show() }
     function pick(): void { fileDialog.open() }
     function keep(): void { if (App.scene.count) saveDialog.open() }
 
@@ -92,7 +102,7 @@ Window {
         }
     }
 
-    Backdrop { id: backdrop; anchors.fill: parent; page: win.page }
+    Backdrop { id: backdrop; anchors.fill: parent; page: win.mood }
     HoverHandler { onPointChanged: { backdrop.px = point.position.x; backdrop.py = point.position.y } }
 
     // Seiten bleiben erhalten, nachdem sie einmal offen waren.
@@ -100,7 +110,7 @@ Window {
         id: stage
         anchors { fill: parent; topMargin: 88 }
         Repeater {
-            model: [["start", "StartPage"], ["platte", "PlatePage"], ["material", "MaterialPage"], ["rezept", "RecipePage"],
+            model: [["willkommen", "WelcomePage"], ["start", "StartPage"], ["platte", "PlatePage"], ["material", "MaterialPage"], ["rezept", "RecipePage"],
                     ["vorschau", "PreviewPage"], ["drucken", "PrintPage"], ["feinschliff", "TunePage"],
                     ["doktor", "DoctorPage"], ["werkstatt", "WorkshopPage"]]
             Loader {
@@ -128,8 +138,11 @@ Window {
         }
     }
 
+    GuideSheet { id: guideSheet; parent: stage }
+
     StrandNav {
         id: nav
+        visible: win.page !== "willkommen"
         width: parent.width; height: 88
         page: win.page
         steps: win.steps
@@ -157,7 +170,7 @@ Window {
     }
     Connections {
         target: App.scene
-        function onLanded() { if (win.page === "start") win.go("platte") }
+        function onLanded() { App.welcomed = true; if (win.page === "start" || win.page === "willkommen") win.go("platte") }
     }
 
     Rectangle {

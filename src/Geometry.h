@@ -25,8 +25,3 @@ public:
     static Buffers build(const GCodeDoc &doc);
     void setBuffers(const Buffers &b);
 };
-
-namespace Thumbnail {
-struct Part { const Mesh *mesh; QMatrix4x4 transform; QColor color; };
-QImage render(const QVector<Part> &parts, QSize size);
-}

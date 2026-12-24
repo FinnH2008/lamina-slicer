@@ -28,6 +28,9 @@ Source: "..\paket\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 Name: "{autoprograms}\Lamina"; Filename: "{app}\Lamina.exe"
 Name: "{autodesktop}\Lamina"; Filename: "{app}\Lamina.exe"
 
+[UninstallDelete]
+Type: filesandordirs; Name: "{localappdata}\Lamina\Lamina\ki"
+
 [Run]
 Filename: "{app}\Lamina.exe"; Description: "Lamina starten"; Flags: nowait postinstall skipifsilent
 Filename: "{app}\Lamina.exe"; Flags: nowait; Check: RestartWanted

@@ -69,7 +69,7 @@ Item {
                 contentItem: Item {
                     PrinterFigure {
                         anchors { horizontalCenter: parent.horizontalCenter; top: parent.top; topMargin: 26 }
-                        width: card.width * 0.76
+                        width: card.width * 0.68
                         kinematics: card.modelData.kinematics
                         line: card.chosen && kinematics !== "corexy" ? "#F4F6F8" : Theme.ink
                         filament: card.chosen ? App.slotList[0].color : "#FF7153"
@@ -91,6 +91,7 @@ Item {
         anchors { left: parent.left; leftMargin: 64; bottom: parent.bottom; bottomMargin: 30 }
         spacing: 34
         Toggle { text: "Ruhige Oberfläche ohne Animationen"; checked: App.calm; onToggled: App.calm = checked }
+        Pill { height: 32; outline: true; text: "Einrichtung wiederholen"; onClicked: page.Window.window.go("willkommen") }
         Toggle { visible: App.canUpdate; text: "Updates automatisch installieren"; checked: App.autoUpdate; onToggled: App.autoUpdate = checked }
     }
     Row {
