@@ -8,7 +8,7 @@ Ein 3D-Druck-Slicer für Windows, vorerst für zwei Drucker: **Anycubic Kobra S1
 - **Für Profis:** Der Schalter „Profi“ öffnet die Einzelwerte. Eigene Werte gehen immer vor.
 - **Rezepte statt Menüs:** Eine Kugel mischt stufenlos zwischen Tempo, Schönheit und Festigkeit. Dazu kommen fertige Rezepte wie Vase, Miniatur oder Maximal belastbar.
 - **Materialbibliothek:** 227 Profile für den Kobra S1 und 219 für den MINI+, darunter je 49 von Bambu Lab. Zu jedem steht, woher seine Werte stammen.
-- **Mehrfarbig:** Bis zu vier Spulen am Kobra S1 Combo. Lamina zeigt, wie viel Zeit die Farbwechsel kosten.
+- **Mehrfarbig:** Bis zu vier Spulen am Kobra S1 Combo. Modelle lassen sich direkt auf der Platte anmalen: mit dem Pinsel, Fläche für Fläche oder ein ganzer Körper auf einmal. Bunte 3MF-Dateien aus OrcaSlicer, Bambu Studio und PrusaSlicer öffnet Lamina mit ihren Farben. Die Vorschau zeigt, wie viel Zeit die Farbwechsel kosten. Der MINI+ hat eine Spule, dort geht Farbe nur in Höhenstreifen mit Wechsel von Hand.
 - **Berater „Perfekt einstellen“:** Du schreibst, was das Teil können soll. Lamina misst es, wählt Rezept, Wände, Füllung, Stützen und Rand und begründet jeden Wert. Auf Wunsch hilft eine KI auf deinem eigenen PC beim Erkennen.
 - **Rezept-Rennen:** Vier Rezepte slicen dein Modell und treten nach Druckzeit und Material gegeneinander an. Eigene Mischungen lassen sich speichern.
 - **Werkzeuge auf der Platte:** Formen und Schilder mit Text, beste Lage finden, schneiden, spiegeln, auf Maß bringen, Platte füllen, Überhänge zeigen. Jedes Teil kann eigene Wände, Füllung und eine Höhenzone mit eigener Farbe haben.
@@ -31,7 +31,7 @@ Ein 3D-Druck-Slicer für Windows, vorerst für zwei Drucker: **Anycubic Kobra S1
 
 ## Stand
 
-Version 0.3. Alle Profile sind aus Herstellerdaten abgeleitet und durch die Engine gelaufen, aber **noch auf keinem echten Drucker getestet**. Das gilt auch für die Vorschläge des Beraters und des Druckdoktors, für Pausen und für die Live-Anzeige. Bleib beim ersten Druck jedes Materials in der Nähe.
+Version 0.4. Alle Profile sind aus Herstellerdaten abgeleitet und durch die Engine gelaufen, aber **noch auf keinem echten Drucker getestet**. Das gilt auch für die Vorschläge des Beraters und des Druckdoktors, für Pausen, bemalte Modelle und für die Live-Anzeige. Bleib beim ersten Druck jedes Materials in der Nähe.
 
 ## Installieren
 

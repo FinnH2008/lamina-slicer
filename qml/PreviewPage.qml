@@ -130,7 +130,7 @@ Item {
         Rectangle {
             visible: App.sliced && App.stats.changes > 20 && App.stats.changeMeasured
             width: parent.width; height: tip1.height + 28; radius: 14; color: "#3A2D50"
-            Label { id: tip1; x: 16; y: 14; width: parent.width - 32; color: "white"; text: App.stats.changes + " Farbwechsel kosten rund " + Theme.duration(App.stats.changeSeconds ?? 0) + ". Schneller wird es, wenn du jede Farbe als eigene Platte druckst." }
+            Label { id: tip1; x: 16; y: 14; width: parent.width - 32; color: "white"; text: App.stats.changes + " Farbwechsel kosten rund " + Theme.duration(App.stats.changeSeconds ?? 0) + ". Schneller wird es, wenn weniger Schichten mehrere Farben haben." }
         }
         Repeater {
             model: App.stats.warnings ?? []

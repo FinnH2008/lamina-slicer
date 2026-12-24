@@ -169,6 +169,7 @@ void Brain::fetch(const Part &p)
             return;
         m_reply = nullptr;
         if (r->error() != QNetworkReply::NoError) {
+            store(); // was schon da ist, muss nicht noch einmal geladen werden
             const int code = r->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
             if (code == 416) // liegengebliebener Rest passt nicht mehr
                 m_file->remove();
@@ -177,6 +178,12 @@ void Brain::fetch(const Part &p)
             return;
         }
         store();
+        // Eine abgerissene Verbindung meldet Qt manchmal als fertig. Zu kurz heisst: spaeter fortsetzen, nicht loeschen.
+        m_file->flush();
+        if (m_file->size() < p.size) {
+            fail(QStringLiteral("Die Verbindung ist abgerissen. Geladenes bleibt erhalten."));
+            return;
+        }
         check(p);
     });
 }

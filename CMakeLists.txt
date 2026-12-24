@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(Lamina VERSION 0.3.0 LANGUAGES CXX)
+project(Lamina VERSION 0.4.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
@@ -16,7 +16,7 @@ else()
 endif()
 
 add_library(lamina_core STATIC
-  src/core/Library.cpp src/core/Recipe.cpp src/core/Mesh.cpp src/core/GCode.cpp
+  src/core/Library.cpp src/core/Recipe.cpp src/core/Mesh.cpp src/core/Paint.cpp src/core/Plate3mf.cpp src/core/GCode.cpp
   src/core/Engine.cpp src/core/Engine.h src/core/Uploader.cpp src/core/Uploader.h
   src/core/Updater.cpp src/core/Updater.h src/core/Monitor.cpp src/core/Monitor.h
   src/core/Settings.cpp src/core/Thumbnail.cpp src/core/Advisor.cpp src/core/Brain.cpp src/core/Brain.h
@@ -52,7 +52,7 @@ endif()
 
 enable_testing()
 qt_add_executable(lamina_tests tests/tests.cpp)
-target_link_libraries(lamina_tests PRIVATE lamina_core Qt6::Test)
+target_link_libraries(lamina_tests PRIVATE lamina_core Qt6::Test Qt6::CorePrivate)
 target_compile_definitions(lamina_tests PRIVATE LAMINA_SOURCE="${CMAKE_SOURCE_DIR}")
 target_include_directories(lamina_tests PRIVATE src)
 add_test(NAME core COMMAND lamina_tests)

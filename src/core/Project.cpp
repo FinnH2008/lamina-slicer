@@ -27,6 +27,9 @@ bool Project::save(const QString &path, QString *error) const
             if (!meshes[i].writeStl(p, {}, error) || !f.open(QIODevice::ReadOnly))
                 return false;
             zip.addFile(QStringLiteral("modell%1.stl").arg(i), f.readAll());
+            const auto &paint = meshes[i].paint;
+            if (meshes[i].painted())
+                zip.addFile(QStringLiteral("farbe%1.bin").arg(i), QByteArray(reinterpret_cast<const char *>(paint.constData()), paint.size()));
         }
         zip.close();
         if (zip.status() != QZipWriter::NoError || file.write(buffer.data()) != buffer.size()) {
@@ -63,9 +66,12 @@ bool Project::load(const QString &path, Project *out, QString *error)
         if (!f.open(QIODevice::WriteOnly) || f.write(zip.fileData(QStringLiteral("modell%1.stl").arg(i))) <= 0)
             return false;
         f.close();
-        const auto m = Mesh::load(p, error);
+        auto m = Mesh::load(p, error);
         if (m.size() != 1)
             return false;
+        const auto paint = zip.fileData(QStringLiteral("farbe%1.bin").arg(i));
+        if (paint.size() == m[0].triangles()) // aeltere Projekte haben keine Bemalung
+            m[0].paint = QVector<quint8>(paint.cbegin(), paint.cend());
         out->meshes << m[0];
     }
     error->clear();

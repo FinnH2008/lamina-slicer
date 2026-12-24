@@ -1,4 +1,5 @@
 #include "Engine.h"
+#include "Plate3mf.h"
 #include "Shape.h"
 
 #include <QCoreApplication>
@@ -54,6 +55,13 @@ void Engine::start(const SliceJob &job)
         ok = writeJson(filaments.last(), Recipe::filament(*job.printer, job.slots_[i]));
     }
     QJsonArray objects, assembled; // Hoehenbereiche gelten erst nach dem Zusammenfuegen
+    const int spools = int(job.slots_.size());
+    const auto colour = [spools](quint8 c) { return c > spools ? quint8(0) : c; }; // Spule gibt es hier nicht
+    // Bemalte Teile kennt nur das 3MF-Format. Alles andere laeuft weiter ueber STL, das repariert die Engine selbst.
+    const bool painted = spools > 1 && std::any_of(job.objects.begin(), job.objects.end(), [&](const SliceObject &o) {
+        return std::any_of(o.mesh->paint.cbegin(), o.mesh->paint.cend(), [&](quint8 c) { return colour(c) != 0; });
+    });
+    Plate3mf plate3mf;
     QString error;
     // Mit Wechselturm muessen alle Teile dieselben Schichten haben, Bereiche stoeren dann.
     QSet<int> colours;
@@ -66,6 +74,10 @@ void Engine::start(const SliceJob &job)
         for (const auto &z : o.zones)
             if (z.slot >= 0)
                 colours << z.slot;
+        if (painted)
+            for (const auto c : o.mesh->paint)
+                if (colour(c))
+                    colours << colour(c) - 1;
     }
     const bool blocked = colours.size() > 1 && heights.size() > 1;
     m_notes.clear();
@@ -86,7 +98,7 @@ void Engine::start(const SliceJob &job)
         // Ueber height_ranges ginge es auch, aber dann verweigert die Engine den Wechselturm.
         QVector<QPair<Mesh, int>> parts;
         QJsonArray ranges;
-        Mesh rest{o.mesh->name, o.mesh->v};
+        Mesh rest = *o.mesh;
         for (auto &p : rest.v)
             p = (m * o.transform).map(p);
         auto zones = o.zones;
@@ -104,7 +116,7 @@ void Engine::start(const SliceJob &job)
                     rest = h.upper;
                 } else {
                     parts.append({rest, z.slot});
-                    rest.v.clear();
+                    rest = {};
                 }
             }
             if (z.params.isEmpty())
@@ -119,6 +131,13 @@ void Engine::start(const SliceJob &job)
             ranges.append(QJsonObject{{"min_z", z.from}, {"max_z", z.to}, {"range_params", json(p)}});
         }
         parts.append({rest, o.slot});
+        if (painted) {
+            for (auto &p : parts)
+                for (auto &c : p.first.paint)
+                    c = colour(c);
+            plate3mf.add(parts, lo, o.slot, o.params, ranges);
+            continue;
+        }
         for (int k = 0; ok && k < parts.size(); ++k) {
             if (parts[k].first.v.isEmpty())
                 continue;
@@ -135,11 +154,22 @@ void Engine::start(const SliceJob &job)
         if (!ranges.isEmpty())
             assembled.append(QJsonObject{{"assemble_index", i + 1}, {"height_ranges", ranges}});
     }
+    QStringList input{"--load-assemble-list", d + "/platte.json"};
+    if (ok && painted) {
+        // Gleichnamige Spulen haelt die Engine fuer dieselbe und laesst den Wechselturm weg.
+        for (int i = 0; ok && i < spools; ++i) {
+            auto f = Recipe::filament(*job.printer, job.slots_[i]);
+            f["name"] = f["name"].toString() + QStringLiteral(" #%1").arg(i + 1);
+            ok = writeJson(filaments[i], f);
+        }
+        ok = ok && plate3mf.save(d + "/platte.3mf", Recipe::machine(*job.printer), &error);
+        input = {"--arrange", "0", d + "/platte.3mf"};
+    }
     QJsonObject plate{{"plate_name", "Lamina"}, {"need_arrange", false},
                       {"plate_params", QJsonObject{{"curr_bed_type", "High Temp Plate"}}}, {"objects", objects}};
     if (!assembled.isEmpty())
         plate["assembled_params"] = assembled;
-    ok = ok && writeJson(d + "/platte.json", {{"plates", QJsonArray{plate}}});
+    ok = ok && (painted || writeJson(d + "/platte.json", {{"plates", QJsonArray{plate}}}));
     if (!ok) {
         emit failed(QStringLiteral("Zwischendateien ließen sich nicht schreiben. Ist die Festplatte voll?"), error);
         return;
@@ -158,9 +188,9 @@ void Engine::start(const SliceJob &job)
         if (e == QProcess::FailedToStart)
             emit failed(QStringLiteral("Die Slicing-Engine startet nicht."), m_proc->errorString());
     });
-    m_proc->start(exe, {"--datadir", d + "/data", "--load-settings", d + "/machine.json;" + d + "/process.json",
-                        "--load-filaments", filaments.join(';'), "--load-assemble-list", d + "/platte.json",
-                        "--allow-mix-temp", "--slice", "0", "--outputdir", d + "/out", "--debug", "1"});
+    m_proc->start(exe, QStringList{"--datadir", d + "/data", "--load-settings", d + "/machine.json;" + d + "/process.json",
+                        "--load-filaments", filaments.join(';'), "--allow-mix-temp", "--slice", "0",
+                        "--outputdir", d + "/out", "--debug", "1"} + input);
 }
 
 void Engine::cancel()

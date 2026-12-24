@@ -50,9 +50,10 @@ public:
     bool canUndo() const { return !m_undo.isEmpty(); }
     const QVector<Item> &items() const { return m_items; }
     void setBed(QSizeF bed, float height, bool towerCorner);
-    void add(const QVector<Mesh> &meshes);
+    void add(const QVector<Mesh> &meshes, const QVector<int> &slots_ = {}); // slots_ = Spule je Netz
     void restore(const QVector<Item> &items); // aus einer Projektdatei
     void limitSlots(int n);
+    void dropSlot(int slot); // Spule ist weg, die dahinter ruecken auf
     bool allFit() const;
 
     Q_INVOKABLE void remove(int i);
@@ -72,6 +73,13 @@ public:
     Q_INVOKABLE int fill(int i);                // Platte mit Kopien fuellen
     Q_INVOKABLE void setParam(int i, const QString &key, const QString &value); // leer = wie das Rezept
     Q_INVOKABLE void setZone(int i, double from, double to, const QString &infill, int slot);
+    // Malen. Punkt und Normale im Koordinatensystem des Modells, wie View3D.pick sie liefert.
+    // value: 0 = abwischen, n = Spule n. Radius in mm auf der Platte.
+    Q_INVOKABLE void beginStroke(int i);
+    Q_INVOKABLE void stroke(const QVector3D &at, const QVector3D &normal, double radius, int value);
+    Q_INVOKABLE void endStroke();
+    Q_INVOKABLE bool pour(int i, const QVector3D &at, const QVector3D &normal, double edge, int value); // edge = Knick in Grad, der aufhaelt
+    Q_INVOKABLE void wipe(int i);
     Q_INVOKABLE void undo();
     Q_INVOKABLE void checkpoint(); // vor einer zusammenhaengenden Aenderung (Ziehen, Regler)
 
@@ -89,6 +97,7 @@ private:
     void place();
     bool packs() const;
     void swapMesh(int i, const Mesh &mesh);
+    void repaint(int i, const Mesh &mesh, const QVector<quint8> &before);
     Item make(const Mesh &mesh);
     void analyse();
 
@@ -98,6 +107,9 @@ private:
     QSizeF m_bed{250, 250};
     float m_height = 250;
     bool m_tower = false;
+    int m_stroke = -1; // Teil, auf dem gerade gemalt wird
+    bool m_wet = false;
+    QVector3D m_last;
     QTimer m_later;
     QVariantMap m_report;
     int m_reportRun = 0;

@@ -257,13 +257,84 @@ void App::removeSlot(int i)
     if (m_slots.size() < 2 || i < 0 || i >= m_slots.size())
         return;
     // Modelle behalten ihre Farbe, wenn davor eine Spule verschwindet.
-    for (int k = 0; k < m_scene.count(); ++k) {
-        const int s = m_scene.items()[k].slot;
-        if (s >= i)
-            m_scene.setSlot(k, s == i ? 0 : s - 1);
-    }
+    m_scene.dropSlot(i);
     m_slots.removeAt(i);
     saveSlots();
+}
+
+QVector<int> App::matchColours(QVector<Mesh> *meshes, const QVector<QColor> &palette)
+{
+    QMap<int, double> area; // Farbe der Datei -> bemalte Flaeche
+    for (const auto &m : std::as_const(*meshes))
+        for (qsizetype i = 0; i < m.paint.size(); ++i)
+            area[m.paint[i]] += double(QVector3D::crossProduct(m.v[i * 3 + 1] - m.v[i * 3], m.v[i * 3 + 2] - m.v[i * 3]).length());
+    if (area.size() < 2)
+        return {};
+    const int max = lib().info["slots"].toInt();
+    if (max < 2) {
+        for (auto &m : *meshes)
+            m.paint.clear();
+        emit toast(QStringLiteral("Die Datei ist bunt. Der %1 hat nur eine Spule, deshalb liegt sie hier einfarbig.").arg(lib().info["short"].toString()), false);
+        return {};
+    }
+    auto colours = area.keys();
+    std::sort(colours.begin(), colours.end(), [&](int a, int b) { return area[a] > area[b]; });
+    const auto tint = [&](int c) {
+        const auto q = palette.value(c - 1);
+        return q.isValid() ? q : QColor(Palette[(c - 1) % Palette.size()]);
+    };
+    const auto apart = [](const QColor &a, const QColor &b) {
+        const double r = a.red() - b.red(), g = a.green() - b.green(), l = a.blue() - b.blue();
+        return std::sqrt(.3 * r * r + .59 * g * g + .11 * l * l);
+    };
+    QMap<int, int> to; // Farbe der Datei -> Spule
+    QSet<int> taken;
+    auto open = colours.mid(0, max);
+    // Passende Paare zuerst. Was uebrig bleibt, bekommt eine neue Spule, solange Platz ist.
+    while (!open.isEmpty()) {
+        double best = 1e9;
+        int colour = -1, slot = -1;
+        for (int c : std::as_const(open))
+            for (int s = 0; s < m_slots.size(); ++s)
+                if (const double d = apart(tint(c), m_slots[s].color); !taken.contains(s) && d < best) {
+                    best = d;
+                    colour = c;
+                    slot = s;
+                }
+        const bool full = open.size() > max - m_slots.size();
+        if (slot < 0 || (best > 28 && !full)) {
+            colour = open.first();
+            slot = int(m_slots.size());
+            m_slots << makeSlot(m_slots.last().materialId, tint(colour));
+        }
+        to[colour] = slot;
+        taken << slot;
+        open.removeOne(colour);
+    }
+    for (int c : std::as_const(colours))
+        if (!to.contains(c)) // mehr Farben als Spulen: die aehnlichste nehmen
+            to[c] = *std::min_element(taken.cbegin(), taken.cend(), [&](int a, int b) {
+                return apart(tint(c), m_slots[a].color) < apart(tint(c), m_slots[b].color); });
+    saveSlots();
+    QVector<int> out;
+    for (auto &m : *meshes) {
+        QMap<int, double> share;
+        for (qsizetype i = 0; i < m.paint.size(); ++i) {
+            m.paint[i] = quint8(to[m.paint[i]] + 1);
+            share[m.paint[i]] += double(QVector3D::crossProduct(m.v[i * 3 + 1] - m.v[i * 3], m.v[i * 3 + 2] - m.v[i * 3]).length());
+        }
+        int base = 1; // die groesste Flaeche gibt dem Teil seine Farbe
+        for (auto it = share.cbegin(); it != share.cend(); ++it)
+            if (it.value() > share.value(base))
+                base = it.key();
+        for (auto &c : m.paint)
+            if (c == base)
+                c = 0;
+        out << base - 1;
+    }
+    emit toast(colours.size() > max ? QStringLiteral("Die Datei hat %1 Farben, eingelegt sind höchstens %2. Ähnliche Farben hat Lamina zusammengelegt.").arg(colours.size()).arg(max)
+                                    : QStringLiteral("%1 Farben aus der Datei übernommen. Beim Material siehst du, welche Spule welche druckt.").arg(colours.size()), colours.size() <= max);
+    return out;
 }
 
 // --- Rezept --------------------------------------------------------------------
@@ -429,17 +500,21 @@ void App::open(const QList<QUrl> &urls)
             openProject(path);
             continue;
         }
-        struct Loaded { QVector<Mesh> meshes; QString error; };
+        struct Loaded { QVector<Mesh> meshes; QString error; Mesh::Extras extras; };
         QtConcurrent::run([path] {
             Loaded l;
-            l.meshes = Mesh::load(path, &l.error);
+            l.meshes = Mesh::load(path, &l.error, &l.extras);
             return l;
         }).then(this, [this, path](const Loaded &l) {
             if (!l.error.isEmpty()) {
                 emit toast(l.error, false);
                 return;
             }
-            m_scene.add(l.meshes);
+            auto meshes = l.meshes;
+            const auto spools = matchColours(&meshes, l.extras.palette);
+            m_scene.add(meshes, spools);
+            if (l.extras.leftOut)
+                emit toast(QStringLiteral("Hilfskörper wie Modifikatoren oder Aussparungen hat Lamina weggelassen."), false);
             m_recent.removeAll(path);
             m_recent.prepend(path);
             m_recent = m_recent.mid(0, 6);
@@ -492,7 +567,7 @@ SliceJob App::job() const
 {
     SliceJob j{&lib(), m_recipe, m_slots, {}, {}, {}, {}};
     for (const auto &it : m_scene.items())
-        j.objects.append({it.mesh.get(), it.transform(), it.slot, it.params,
+        j.objects.append({it.mesh.get(), it.transform(), qBound(0, it.slot, int(m_slots.size()) - 1), it.params,
                           it.zone.to > it.zone.from ? QVector<Zone>{it.zone} : QVector<Zone>{}});
     return j;
 }
@@ -500,8 +575,11 @@ SliceJob App::job() const
 void App::run(SliceJob j, const QString &title)
 {
     QVector<Thumbnail::Part> parts;
+    QVector<QColor> spools;
+    for (const auto &s : std::as_const(j.slots_))
+        spools << s.color;
     for (const auto &o : std::as_const(j.objects))
-        parts.append({o.mesh, o.transform, j.slots_[o.slot].color});
+        parts.append({o.mesh, o.transform, j.slots_[o.slot].color, spools});
     const auto sizes = m_printerId == "kobra-s1" ? QVector<QSize>{{230, 110}} : QVector<QSize>{{220, 124}, {640, 480}};
     for (const auto &s : sizes) {
         QByteArray png;

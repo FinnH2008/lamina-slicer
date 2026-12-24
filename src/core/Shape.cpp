@@ -344,7 +344,7 @@ Mesh Shape::sign(const QString &text, float letter, float base, float relief, bo
 
 Mesh Shape::mirrored(const Mesh &m, int axis)
 {
-    Mesh o{m.name, m.v};
+    Mesh o = m;
     for (qsizetype i = 0; i + 2 < o.v.size(); i += 3) {
         for (int k = 0; k < 3; ++k)
             o.v[i + k][axis] = -o.v[i + k][axis];
@@ -373,6 +373,7 @@ Shape::Halves Shape::cut(const Mesh &src, const QMatrix4x4 &t, float z)
     }
     struct Edge { QPointF a, b; };
     QVector<Edge> edges;
+    const bool painted = src.paint.size() == src.triangles();
     const auto on = [z](const QVector3D &a, const QVector3D &b) {
         // Reihenfolge festlegen, damit beide Nachbardreiecke denselben Punkt bekommen.
         const bool swap = std::tuple(a.x(), a.y(), a.z()) > std::tuple(b.x(), b.y(), b.z());
@@ -383,7 +384,10 @@ Shape::Halves Shape::cut(const Mesh &src, const QMatrix4x4 &t, float z)
     for (qsizetype i = 0; i + 2 < v.size(); i += 3) {
         const int up = (v[i].z() > z) + (v[i + 1].z() > z) + (v[i + 2].z() > z);
         if (up == 0 || up == 3) {
-            (up ? out.upper : out.lower).v << v[i] << v[i + 1] << v[i + 2];
+            auto &side = up ? out.upper : out.lower;
+            side.v << v[i] << v[i + 1] << v[i + 2];
+            if (painted)
+                side.paint << src.paint[i / 3];
             continue;
         }
         // Die einzelne Ecke nach vorn drehen.
@@ -394,6 +398,11 @@ Shape::Halves Shape::cut(const Mesh &src, const QMatrix4x4 &t, float z)
         auto &one = up == 1 ? out.upper : out.lower, &two = up == 1 ? out.lower : out.upper;
         one.v << a << ab << ac;
         two.v << ab << b << c << ab << c << ac;
+        if (painted) {
+            const auto c = src.paint[i / 3];
+            one.paint << c;
+            two.paint << c << c;
+        }
         edges.append({ab.toPointF(), ac.toPointF()});
     }
     // Schnittkanten zu geschlossenen Zuegen verketten.
@@ -432,5 +441,8 @@ Shape::Halves Shape::cut(const Mesh &src, const QMatrix4x4 &t, float z)
         out.lower.v << a << b << c;
         out.upper.v << a << c << b;
     }
+    if (painted) // Schnittflaechen haben die Farbe des Teils
+        for (auto *h : {&out.lower, &out.upper})
+            h->paint.resize(h->triangles(), 0);
     return out;
 }

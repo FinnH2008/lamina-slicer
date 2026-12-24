@@ -1,5 +1,6 @@
 #include "Scene.h"
 #include "core/Analysis.h"
+#include "core/Paint.h"
 #include "core/Shape.h"
 
 #include <QtConcurrent>
@@ -67,7 +68,7 @@ QVariantMap Scene::current() const
     const auto &it = m_items[m_selected];
     return {{"name", it.name}, {"x", it.x}, {"y", it.y}, {"scale", it.scale}, {"slot", it.slot},
             {"w", it.size().x()}, {"d", it.size().y()}, {"h", it.size().z()}, {"fits", fits(it)},
-            {"triangles", it.mesh->triangles()},
+            {"triangles", it.mesh->triangles()}, {"painted", it.mesh->painted()},
             {"infill", it.params.value("sparse_infill_density").remove('%')}, {"walls", it.params.value("wall_loops")},
             {"zoneFrom", it.zone.from}, {"zoneTo", it.zone.to}, {"zoneSlot", it.zone.slot},
             {"zoneInfill", it.zone.params.value("sparse_infill_density").remove('%')}};
@@ -108,9 +109,26 @@ void Scene::undo()
 {
     if (m_undo.isEmpty())
         return;
-    beginResetModel();
-    m_items = m_undo.takeLast();
-    endResetModel();
+    auto old = m_undo.takeLast();
+    const auto gone = m_items; // lebt, bis die Ansicht umgehaengt hat
+    // Geometrie, die gerade niemand zeigte, laedt Quick3D nicht erneut hoch, und ein Pinselstrich
+    // hat sie womoeglich veraendert. Deshalb frisch anlegen.
+    for (auto &it : old) {
+        const bool shown = std::any_of(gone.begin(), gone.end(), [&it](const Item &g) { return g.geometry == it.geometry && g.mesh == it.mesh; });
+        if (!shown)
+            it.geometry = make(*it.mesh).geometry;
+    }
+    // Dieselben Teile bleiben stehen, nur ihre Werte springen zurueck.
+    const bool same = std::equal(old.begin(), old.end(), m_items.begin(), m_items.end(), [](const Item &a, const Item &b) { return a.uid == b.uid; });
+    if (same) {
+        m_items = old;
+        if (count())
+            emit dataChanged(index(0), index(count() - 1));
+    } else {
+        beginResetModel();
+        m_items = old;
+        endResetModel();
+    }
     m_selected = qMin(m_selected, count() - 1);
     emit selectedChanged();
     emit changed();
@@ -135,7 +153,7 @@ void Scene::setBed(QSizeF bed, float height, bool towerCorner)
     emit changed();
 }
 
-void Scene::add(const QVector<Mesh> &meshes)
+void Scene::add(const QVector<Mesh> &meshes, const QVector<int> &slots_)
 {
     if (meshes.isEmpty())
         return;
@@ -144,6 +162,7 @@ void Scene::add(const QVector<Mesh> &meshes)
     beginInsertRows({}, from, from + int(meshes.size()) - 1);
     for (const auto &m : meshes) {
         m_items << make(m);
+        m_items.last().slot = slots_.value(m_items.size() - 1 - from);
     }
     endInsertRows();
     place();
@@ -160,6 +179,105 @@ void Scene::limitSlots(int n)
             m_items[i].zone.slot = -1;
             touch(i);
         }
+}
+
+void Scene::dropSlot(int slot)
+{
+    for (int i = 0; i < count(); ++i) {
+        auto &it = m_items[i];
+        if (it.slot >= slot && it.slot > 0)
+            it.slot = it.slot == slot ? 0 : it.slot - 1;
+        if (it.zone.slot >= slot)
+            it.zone.slot = it.zone.slot == slot ? -1 : it.zone.slot - 1;
+        if (it.mesh->painted()) {
+            Mesh m = *it.mesh;
+            for (auto &c : m.paint)
+                if (c > slot)
+                    c = c == slot + 1 ? 0 : c - 1;
+            repaint(i, m, {});
+        }
+        touch(i);
+    }
+}
+
+void Scene::repaint(int i, const Mesh &mesh, const QVector<quint8> &before)
+{
+    // Das Netz wird ersetzt statt geaendert: Rueckgaengig, Kopien und die Analyse teilen sich das alte.
+    m_items[i].mesh = std::make_shared<Mesh>(mesh);
+    m_items[i].geometry = std::make_shared<MeshGeometry>(mesh);
+    QQmlEngine::setObjectOwnership(m_items[i].geometry.get(), QQmlEngine::CppOwnership);
+    if (!before.isEmpty())
+        m_items[i].geometry->setMesh(mesh, before);
+}
+
+void Scene::beginStroke(int i)
+{
+    m_stroke = valid(i) ? i : -1;
+    m_wet = false;
+}
+
+void Scene::stroke(const QVector3D &at, const QVector3D &normal, double radius, int value)
+{
+    if (!valid(m_stroke) || !(radius > 0) || value < 0 || value > 17)
+        return;
+    const float scale = m_items[m_stroke].scale;
+    const float r = float(radius) / scale;
+    // Ueber eine Luecke zwischen zwei Teilen einer Oberflaeche wird nicht hinweggemalt.
+    const auto from = m_wet && (at - m_last).length() < r * 6 ? m_last : at;
+    if (m_wet && (at - m_last).length() < r * .15f)
+        return;
+    Mesh m = *m_items[m_stroke].mesh;
+    const bool changed = Paint::brush(&m, from, at, normal, r, qMax(r / 4, .3f / scale), quint8(value));
+    m_last = at;
+    if (!m_wet) {
+        checkpoint();
+        m_wet = true;
+    }
+    const auto shared = std::count_if(m_items.begin(), m_items.end(), [this](const Item &i) { return i.geometry == m_items[m_stroke].geometry; });
+    if (shared > 1) { // eine Kopie soll nicht mitgefaerbt werden
+        repaint(m_stroke, m, {});
+        emit dataChanged(index(m_stroke), index(m_stroke), {GeometryRole});
+    } else if (changed) {
+        // Sonst bleibt das Geometrie-Objekt dasselbe: ein neues trifft der Mauszeiger erst im naechsten Bild.
+        m_items[m_stroke].mesh = std::make_shared<Mesh>(m);
+        m_items[m_stroke].geometry->setMesh(m);
+    }
+}
+
+void Scene::endStroke()
+{
+    const int i = m_stroke;
+    m_stroke = -1;
+    if (m_wet && valid(i))
+        touch(i);
+    m_wet = false;
+}
+
+bool Scene::pour(int i, const QVector3D &at, const QVector3D &normal, double edge, int value)
+{
+    if (!valid(i) || value < 0 || value > 17)
+        return false;
+    Mesh m = *m_items[i].mesh;
+    m.paint.resize(m.triangles(), 0);
+    const auto before = m.paint;
+    if (!Paint::flood(&m, at, normal, float(qBound(1., edge, 180.)), quint8(value)))
+        return false;
+    checkpoint();
+    repaint(i, m, before);
+    touch(i);
+    return true;
+}
+
+void Scene::wipe(int i)
+{
+    if (!valid(i) || !m_items[i].mesh->painted())
+        return;
+    checkpoint();
+    Mesh m = *m_items[i].mesh;
+    const auto before = m.paint;
+    m.paint.fill(0);
+    repaint(i, m, before);
+    touch(i);
 }
 
 void Scene::remove(int i)
@@ -352,7 +470,7 @@ void Scene::mirror(int i, int axis)
     checkpoint();
     // Gespiegelt wird entlang der Plattenachsen, nicht entlang der Dateiachsen.
     auto &it = m_items[i];
-    Mesh turned{it.mesh->name, it.mesh->v};
+    Mesh turned = *it.mesh;
     for (auto &p : turned.v)
         p = it.rot.rotatedVector(p);
     it.rot = {};

@@ -406,8 +406,11 @@ void App::logPrint()
     emit spoolsChanged();
 
     QVector<Thumbnail::Part> parts;
+    QVector<QColor> colours;
+    for (const auto &s : std::as_const(m_slots))
+        colours << s.color;
     for (const auto &it : m_scene.items())
-        parts.append({it.mesh.get(), it.transform(), m_slots[qMin(it.slot, int(m_slots.size()) - 1)].color});
+        parts.append({it.mesh.get(), it.transform(), m_slots[qMin(it.slot, int(m_slots.size()) - 1)].color, colours});
     QByteArray png;
     QBuffer b(&png);
     b.open(QIODevice::WriteOnly);

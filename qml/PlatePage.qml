@@ -10,6 +10,9 @@ Item {
     readonly property var report: App.scene.report
     property bool hangs: false
     readonly property bool cutting: has && tabs.at === 3
+    readonly property bool colouring: has && tabs.at === 4 && App.slotList.length > 1
+    property int brush: 2 // 0 = abwischen, n = Spule n
+    readonly property color brushTint: brush > 0 && brush <= App.slotList.length ? App.slotList[brush - 1].color : "white"
     readonly property real cutZ: has ? cutter.value * cur.h : 0
     function num(t) { return parseFloat(String(t).replace(",", ".")) }
     function enter() { if (!App.calm) { view.yaw = -70; view.yaw = -28 } title.play() }
@@ -20,7 +23,7 @@ Item {
         lineColor: "#9FB4FF"
         lift: Math.min(90, Math.max(14, page.has ? page.cur.h / 2 : 14))
         Behavior on lift { NumberAnimation { duration: Theme.ms(400) } }
-        bedContent: Repeater3D {
+        bedContent: [Repeater3D {
             id: things
             model: App.scene
             Node {
@@ -30,6 +33,15 @@ Item {
                 property real drop: 0
                 property real squash: 1
                 property real grown: 1
+                property vector3d spot
+                property real flow: 9999
+                function pour(at) {
+                    if (App.calm) return
+                    spot = at
+                    flowing.to = thing.model.size.length() / thing.model.factor * 1.25
+                    flowing.restart()
+                }
+                NumberAnimation { id: flowing; target: thing; property: "flow"; from: 0; duration: 900; easing.type: Easing.OutQuad; onFinished: thing.flow = 9999 }
                 readonly property bool chosen: App.scene.selected === index
                 readonly property real h: thing.model.size.z
                 position: Qt.vector3d(0, 0, thing.drop)
@@ -77,7 +89,16 @@ Item {
                         property real zoneHigh: thing.model.zone.to > 0 ? thing.model.zone.to : -1
                         property real overhang: page.hangs ? 1 : 0
                         property real cut: thing.chosen && page.cutting ? page.cutZ : 0
-                        property real chosen: thing.chosen ? 1 : 0
+                        property real chosen: thing.chosen && !page.colouring ? 1 : 0
+                        function spoolAt(i) { return i < App.slotList.length ? App.slotList[i].color : "white" }
+                        property color spoolA: spoolAt(0)
+                        property color spoolB: spoolAt(1)
+                        property color spoolC: spoolAt(2)
+                        property color spoolD: spoolAt(3)
+                        property real spools: App.slotList.length > 1 ? App.slotList.length : 0
+                        property vector3d spot: thing.spot
+                        property real flow: thing.flow
+                        property real spill: Math.max(1, thing.model.size.length() / thing.model.factor * 0.16)
                     }
                 }
                 Node {
@@ -102,7 +123,20 @@ Item {
                     materials: PrincipledMaterial { baseColor: "#FFC83D"; opacity: 0.85; lighting: PrincipledMaterial.NoLighting }
                 }
             }
-        }
+        }, Node {
+            // Der Pinsel ist eine Kugel: gefaerbt wird, was in ihr liegt.
+            id: tip
+            property bool shown: false
+            property real press: 1
+            visible: page.colouring && shown
+            Behavior on press { enabled: !App.calm; SpringAnimation { spring: 6; damping: 0.18 } }
+            Model {
+                readonly property real r: (tool.at === 0 ? size.value : 1.6) * tip.press
+                source: "#Sphere"
+                scale: Qt.vector3d(r / 50, r / 50, r / 50)
+                materials: PrincipledMaterial { baseColor: page.brushTint; opacity: 0.45; roughness: 0.3; emissiveFactor: Qt.vector3d(0.15, 0.15, 0.15) }
+            }
+        }]
         // Modelle verschieben, Klick ins Leere hebt die Auswahl auf
         MouseArea {
             id: mouse
@@ -111,29 +145,67 @@ Item {
             property point grab
             property bool moved: false
             preventStealing: row >= 0
+            hoverEnabled: page.colouring
+            property bool painting: false
+            property point brushed
+            cursorShape: page.colouring && tip.shown ? Qt.BlankCursor : Qt.ArrowCursor
+            onExited: tip.shown = false
+            function aim(hit) {
+                tip.shown = !!hit.objectHit && hit.objectHit.row === App.scene.selected
+                const p = hit.scenePosition
+                if (tip.shown) tip.position = Qt.vector3d(p.x + view.bedW / 2, view.bedH / 2 - p.z, p.y)
+            }
             onPressed: e => {
                 const hit = view.pick(e.x, e.y)
                 row = hit.objectHit && hit.objectHit.row !== undefined ? hit.objectHit.row : -1
                 moved = false
                 if (row < 0) { App.scene.selected = -1; e.accepted = false; return }
+                if (page.colouring && row === App.scene.selected) {
+                    aim(hit)
+                    if (tool.at > 0) {
+                        if (App.scene.pour(row, hit.position, hit.normal, tool.at === 2 ? 180 : edge2.value, page.brush)) things.objectAt(row).pour(hit.position)
+                    } else {
+                        painting = true
+                        brushed = Qt.point(e.x, e.y)
+                        tip.press = 0.86
+                        App.scene.beginStroke(row)
+                        App.scene.stroke(hit.position, hit.normal, size.value, page.brush)
+                    }
+                    return
+                }
                 App.scene.selected = row
                 const p = view.onBed(e.x, e.y)
                 grab = Qt.point(App.scene.current.x - p.x, App.scene.current.y - p.y)
             }
             onPositionChanged: e => {
-                if (row < 0) return
+                if (page.colouring && (row < 0 || painting)) {
+                    // Schnelle Maus: Zwischenpunkte auf dem Modell suchen, damit der Strich nicht abreisst.
+                    const from = painting ? brushed : Qt.point(e.x, e.y)
+                    const n = Math.max(1, Math.min(16, Math.ceil(Math.hypot(e.x - from.x, e.y - from.y) / 14)))
+                    let met = false
+                    for (let i = 1; i <= n; ++i) {
+                        const hit = view.pick(from.x + (e.x - from.x) * i / n, from.y + (e.y - from.y) * i / n)
+                        aim(hit)
+                        met = met || tip.shown
+                        if (painting && tip.shown) App.scene.stroke(hit.position, hit.normal, size.value, page.brush)
+                    }
+                    if (met) brushed = Qt.point(e.x, e.y)
+                    return
+                }
+                if (row < 0 || page.colouring) return
                 if (!moved) { App.scene.checkpoint(); moved = true }
                 const p = view.onBed(e.x, e.y)
                 App.scene.move(row, p.x + grab.x, p.y + grab.y)
             }
-            onReleased: row = -1
+            onReleased: { if (painting) App.scene.endStroke(); painting = false; tip.press = 1; row = -1 }
+            onCanceled: { if (painting) App.scene.endStroke(); painting = false; tip.press = 1; row = -1 }
         }
     }
 
     Column {
         x: 48; y: 18; spacing: 8
         LayerText { id: title; text: App.scene.count ? "Auf der Platte" : "Noch leer"; color: "white"; size: 58 }
-        Label { color: "white"; width: 330; text: App.scene.count ? "Modell ziehen zum Verschieben. Neben dem Modell ziehen dreht die Ansicht, das Mausrad zoomt." : "Zieh ein Modell ins Fenster oder hol eins von der Festplatte." }
+        Label { color: "white"; width: 330; text: page.colouring ? "Auf dem Modell malen. Neben dem Modell ziehen oder mit der rechten Maustaste dreht die Ansicht." : App.scene.count ? "Modell ziehen zum Verschieben. Neben dem Modell ziehen dreht die Ansicht, das Mausrad zoomt." : "Zieh ein Modell ins Fenster oder hol eins von der Festplatte." }
     }
 
     Row {
@@ -231,7 +303,7 @@ Item {
         id: panel
         readonly property bool tight: page.height < 690
         readonly property int gap: tight ? 7 : 12
-        width: 332; pad: 20
+        width: 360; pad: 20
         anchors { right: parent.right; rightMargin: page.has ? 48 : -380; top: parent.top; topMargin: 18 }
         Behavior on anchors.rightMargin { enabled: !App.calm; SpringAnimation { spring: 3.2; damping: 0.32 } }
         Behavior on height { enabled: !App.calm; NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
@@ -241,7 +313,7 @@ Item {
             Text { width: parent.width; text: page.cur.name ?? ""; elide: Text.ElideMiddle; color: Theme.ink; font { family: Theme.display; pixelSize: 23; weight: 700 } }
             Label { width: parent.width; text: page.has ? Theme.de(page.cur.w, 1) + " × " + Theme.de(page.cur.d, 1) + " × " + Theme.de(page.cur.h, 1) + " mm" + (page.report.volume ? ", " + Theme.de(page.report.volume / 1000, 1) + " cm³" : "") : "" }
             Label { visible: page.has && !page.cur.fits; width: parent.width; color: Theme.bad; strong: true; text: "Passt so nicht auf den " + App.printer.short + "." }
-            Tabs { id: tabs; width: parent.width; names: ["Lage", "Größe", "Teil", "Schnitt"] }
+            Tabs { id: tabs; width: parent.width; names: ["Lage", "Größe", "Teil", "Schnitt", "Farbe"] }
 
             Column {
                 visible: tabs.at === 0; width: parent.width; spacing: panel.gap
@@ -325,6 +397,36 @@ Item {
                 Item { width: parent.width; height: 26; Label { strong: true; text: "Schnitthöhe" } Ticker { anchors.right: parent.right; size: 20; text: Theme.de(page.cutZ, 1) + " mm" } }
                 Track { id: cutter; width: parent.width; from: 0.02; to: 0.98; value: 0.5; Accessible.name: "Schnitthöhe" }
                 Pill { width: parent.width; text: "Durchschneiden"; onClicked: { App.scene.cut(App.scene.selected, page.cutZ); tabs.at = 0 } }
+            }
+            Column {
+                visible: tabs.at === 4; width: parent.width; spacing: panel.gap
+                Label { visible: App.printer.slots < 2; width: parent.width; text: "Der " + App.printer.short + " hat eine Düse und eine Spule. Bunt geht hier in Höhenstreifen: Nach dem Slicen setzt du in der Vorschau einen Farbwechsel, dann wartet er, bis du die Spule getauscht hast." }
+                Label { visible: App.printer.slots > 1 && App.slotList.length < 2; width: parent.width; text: "Zum Anmalen braucht es eine zweite Spule." }
+                Pill { visible: App.printer.slots > 1 && App.slotList.length < 2; width: parent.width; fill: "#FFC83D"; text: "Zweite Spule dazulegen"; onClicked: App.addSlot() }
+                Column {
+                    visible: App.slotList.length > 1; width: parent.width; spacing: panel.gap
+                    Row {
+                        spacing: 10
+                        Repeater { model: App.slotList; Dot { required property var modelData; required property int index; tint: modelData.color; on: page.brush === index + 1; name: "Mit Spule " + (index + 1) + " malen"; onClicked: page.brush = index + 1 } }
+                        Pill { height: 38; fill: page.brush === 0 ? Theme.ink : Theme.wash; ink: page.brush === 0 ? Theme.paper : Theme.ink; text: "Abwischen"; onClicked: page.brush = 0 }
+                    }
+                    Tabs { id: tool; width: parent.width; tone: "#2456E6"; names: ["Pinsel", "Fläche", "Körper"] }
+                    Row {
+                        width: parent.width; spacing: 14
+                        PaintDab { id: dab; width: 88; height: panel.tight ? 60 : 88; tint: page.brushTint; wiping: page.brush === 0; size: tool.at === 0 ? 10 + size.value * 5.2 : height }
+                        Column {
+                            width: parent.width - dab.width - 14; spacing: 6
+                            anchors.verticalCenter: parent.verticalCenter
+                            Item { visible: tool.at === 0; width: parent.width; height: 26; Label { strong: true; text: "Pinselbreite" } Ticker { anchors.right: parent.right; size: 20; text: Theme.de(size.value * 2, 0) + " mm" } }
+                            Track { id: size; visible: tool.at === 0; width: parent.width; from: 0.5; to: 15; value: 4; Accessible.name: "Pinselbreite" }
+                            Item { visible: tool.at === 1; width: parent.width; height: 26; Label { strong: true; text: "Stoppt ab Knick" } Ticker { anchors.right: parent.right; size: 20; text: Math.round(edge2.value) + "°" } }
+                            Track { id: edge2; visible: tool.at === 1; width: parent.width; from: 3; to: 60; value: 25; Accessible.name: "Knick, an dem die Farbe stoppt" }
+                            Label { visible: tool.at > 0; width: parent.width; text: tool.at === 1 ? "Klick auf eine Fläche. Bei runden Formen hilft ein kleiner Wert." : "Ein Klick färbt alles, was am Stück zusammenhängt, bis zur nächsten Farbe." }
+                        }
+                    }
+                    Pill { visible: !!page.cur.painted; width: parent.width; fill: Theme.wash; text: "Alles abwischen"; onClicked: { App.scene.wipe(App.scene.selected); things.objectAt(App.scene.selected).pour(Qt.vector3d(0, 0, 0)) } }
+                    Label { visible: !panel.tight; width: parent.width; color: Theme.soft; text: "Jeder Farbwechsel kostet Zeit und Filament. Wenige Schichten mit mehreren Farben drucken am schnellsten." }
+                }
             }
             Rectangle { width: parent.width; height: 1; color: Theme.line }
             Row {

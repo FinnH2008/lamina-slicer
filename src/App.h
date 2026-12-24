@@ -101,6 +101,7 @@ public:
     Q_INVOKABLE void setSlotColor(int slot, const QColor &color);
     Q_INVOKABLE void addSlot();
     Q_INVOKABLE void removeSlot(int slot);
+    QVector<int> matchColours(QVector<Mesh> *meshes, const QVector<QColor> &palette); // Farben der Datei auf Spulen legen
     Q_INVOKABLE void setRecipe(const QString &id);
     Q_INVOKABLE void setMix(double speed, double beauty, double strength);
     Q_INVOKABLE void setLayer(double mm);

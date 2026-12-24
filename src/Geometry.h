@@ -12,6 +12,8 @@ class MeshGeometry : public QQuick3DGeometry
     QML_UNCREATABLE("Kommt aus der Szene")
 public:
     explicit MeshGeometry(const Mesh &mesh);
+    // UV0 = (Spule jetzt, Spule vorher). before leer = kein Farbwechsel zu zeigen.
+    void setMesh(const Mesh &mesh, const QVector<quint8> &before = {});
 };
 
 // Druckwege als dachfoermige Straenge. UV0 = (Fortschritt 0..1, Rolle), UV1 = (Tempo 0..1, Farbe).

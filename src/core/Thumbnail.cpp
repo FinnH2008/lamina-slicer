@@ -38,7 +38,9 @@ QImage Thumbnail::render(const QVector<Part> &parts, QSize size, float pitch, fl
             auto n = QVector3D::crossProduct(m.mapVector(p.mesh->v[i + 1] - p.mesh->v[i]),
                                              m.mapVector(p.mesh->v[i + 2] - p.mesh->v[i])).normalized();
             const float l = .45f + .55f * qMax(0.f, qAbs(QVector3D::dotProduct(n, light)));
-            const QRgb col = QColor::fromRgbF(p.color.redF() * l, p.color.greenF() * l, p.color.blueF() * l).rgb();
+            const int paint = p.mesh->paint.value(i / 3);
+            const auto base = paint > 0 && paint <= p.spools.size() ? p.spools[paint - 1] : p.color;
+            const QRgb col = QColor::fromRgbF(base.redF() * l, base.greenF() * l, base.blueF() * l).rgb();
             const int x0 = qMax(0, qFloor(qMin(t[0].x(), qMin(t[1].x(), t[2].x()))));
             const int x1 = qMin(size.width() - 1, qCeil(qMax(t[0].x(), qMax(t[1].x(), t[2].x()))));
             const int y0 = qMax(0, qFloor(qMin(t[0].y(), qMin(t[1].y(), t[2].y()))));

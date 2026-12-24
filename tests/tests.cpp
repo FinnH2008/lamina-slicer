@@ -2,6 +2,7 @@
 #include "core/Analysis.h"
 #include "core/Brain.h"
 #include "core/Engine.h"
+#include "core/Paint.h"
 #include "core/Monitor.h"
 #include "core/Project.h"
 #include "core/Settings.h"
@@ -9,6 +10,7 @@
 #include "core/Updater.h"
 #include "core/Uploader.h"
 
+#include <QBuffer>
 #include <QCryptographicHash>
 #include <QFile>
 #include <QFontDatabase>
@@ -19,6 +21,8 @@
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QTest>
+#include <QtEndian>
+#include <private/qzipwriter_p.h>
 
 // Kleiner HTTP-Server, der sich merkt, was ein Drucker bekommen haette.
 class FakePrinter : public QTcpServer
@@ -457,7 +461,7 @@ private slots:
         b.install();
         QVERIFY(bad.wait(5000)); // Verbindung reisst mittendrin ab
         QCOMPARE(b.state(), Brain::Missing);
-        QVERIFY(b.progress() > .2 && b.progress() < 1);
+        QVERIFY2(b.progress() > .2 && b.progress() < 1, qPrintable(QString::number(b.progress()) + " " + bad[0][0].toString()));
         cut = false;
         b.install();
         QVERIFY(ok.wait(5000));
@@ -644,6 +648,224 @@ private slots:
         const auto paused = PostProcess::withPauses(g, "kobra-s1", {{2, false}});
         QCOMPARE(paused.count("M601 ; Lamina"), 1);
         QVERIFY(PostProcess::withPauses(g, "prusa-mini", {{2, true}}).contains("M600 ; Lamina"));
+    }
+
+    // --- Bemalung ---
+    static double areaOf(const Mesh &m, int value)
+    {
+        double a = 0;
+        for (qsizetype i = 0; i < m.triangles(); ++i)
+            if (m.paint.value(i) == value)
+                a += double(QVector3D::crossProduct(m.v[i * 3 + 1] - m.v[i * 3], m.v[i * 3 + 2] - m.v[i * 3]).length()) / 2;
+        return a;
+    }
+    static int openEdges(const Mesh &m)
+    {
+        QHash<QString, int> e;
+        const auto k = [](const QVector3D &p) { return QStringLiteral("%1 %2 %3").arg(double(p.x()), 0, 'g', 9).arg(double(p.y()), 0, 'g', 9).arg(double(p.z()), 0, 'g', 9); };
+        for (qsizetype i = 0; i < m.triangles(); ++i)
+            for (int j = 0; j < 3; ++j) {
+                const auto a = k(m.v[i * 3 + j]), b = k(m.v[i * 3 + (j + 1) % 3]);
+                ++e[a + "|" + b];
+                --e[b + "|" + a];
+            }
+        return int(std::count_if(e.begin(), e.end(), [](int n) { return n != 0; }));
+    }
+    void brushKeepsTheMeshClosed()
+    {
+        Mesh m = Mesh::box("a", 60, 60, 20);
+        const double volume = m.volume();
+        QVERIFY(Paint::brush(&m, {30, 30, 20}, {30, 30, 20}, {0, 0, 1}, 6, 1, 2));
+        QCOMPARE(openEdges(m), 0);
+        QVERIFY(qAbs(m.volume() - volume) < .5);
+        QVERIFY2(qAbs(areaOf(m, 2) - M_PI * 36) < 6, qPrintable(QString::number(areaOf(m, 2))));
+        for (int i = 0; i < 12; ++i) // langer Strich bis ueber die Kante
+            Paint::brush(&m, {30 + i * 2.5f, 30, 20}, {32.5f + i * 2.5f, 30, 20}, {0, 0, 1}, 3, .75f, 1);
+        QCOMPARE(openEdges(m), 0);
+        QVERIFY(qAbs(m.volume() - volume) < .5);
+        QVERIFY2(m.triangles() < 20000, qPrintable(QString::number(m.triangles())));
+        QVERIFY(!Paint::brush(&m, {30, 30, 0}, {30, 30, 0}, {0, 0, 1}, 3, .75f, 1)); // Rueckseite bleibt sauber
+        // Wieder weg
+        for (int i = 0; i < 12; ++i)
+            Paint::brush(&m, {30 + i * 2.5f, 30, 20}, {32.5f + i * 2.5f, 30, 20}, {0, 0, 1}, 8, 2, 0);
+        QCOMPARE(areaOf(m, 1), 0.);
+    }
+    void floodStopsAtEdgesAndColours()
+    {
+        Mesh m = Mesh::box("a", 30, 20, 10);
+        QVERIFY(Paint::flood(&m, {10, 10, 10}, {0, 0, 1}, 25, 2));
+        QCOMPARE(areaOf(m, 2), 600.);
+        QVERIFY(Paint::flood(&m, {0, 5, 5}, {-1, 0, 0}, 180, 3)); // alles ausser der Oberseite
+        QCOMPARE(areaOf(m, 2), 600.);
+        QCOMPARE(areaOf(m, 3), 2200. - 600);
+        QVERIFY(!Paint::flood(&m, {10, 10, 10}, {0, 0, 1}, 25, 2));
+        Mesh ball = Shape::ball(30);
+        QVERIFY(Paint::flood(&ball, {0, 0, 0}, {0, 0, 0}, 25, 1));
+        QVERIFY(ball.painted());
+        const auto h = Shape::cut(m, {}, 5); // Schneiden nimmt die Farbe mit
+        QCOMPARE(areaOf(h.upper, 2), 600.);
+        QCOMPARE(areaOf(h.upper, 0), 600.);
+        QCOMPARE(h.lower.paint.size(), h.lower.triangles());
+        QCOMPARE(areaOf(Shape::mirrored(m, 0), 2), 600.);
+    }
+    void paintCodes()
+    {
+        // Tabelle CONST_FILAMENTS aus OrcaSlicer
+        const QList<QByteArray> known{"", "4", "8", "0C", "1C", "2C", "3C", "4C", "5C", "6C", "7C", "8C", "9C", "AC", "BC", "CC", "DC", "EC"};
+        const QVector3D t[3] = {{0, 0, 0}, {8, 0, 0}, {0, 8, 0}};
+        for (int i = 1; i < known.size(); ++i) {
+            QCOMPARE(Paint::code(quint8(i)), known[i]);
+            Mesh m;
+            QVERIFY(Paint::decode(known[i], t, 9, &m));
+            QCOMPARE(m.paint, QVector<quint8>{quint8(i)});
+        }
+        Mesh far;
+        QVERIFY(Paint::decode("0FC", t, 1, &far));
+        QCOMPARE(int(far.paint[0]), 18);
+        Mesh m; // drei Farben an den Ecken, so schreibt es OrcaSlicer selbst
+        QVERIFY(Paint::decode("48" "0C" "48" "5" "3", t, 9, &m));
+        QCOMPARE(m.triangles(), 5);
+        QCOMPARE(areaOf(m, 1) + areaOf(m, 2) + areaOf(m, 3), 32.);
+        for (const QByteArray bad : {"", "3", "F3", "443", "X", "444", "D"}) {
+            Mesh b;
+            QVERIFY(!Paint::decode(bad, t, 1, &b));
+            QCOMPARE(b.triangles(), 1);
+        }
+    }
+    static QString zipped(const QTemporaryDir &dir, const QMap<QString, QByteArray> &files)
+    {
+        const QString p = dir.filePath("a.3mf");
+        QFile f(p);
+        f.open(QIODevice::WriteOnly);
+        QBuffer b;
+        b.open(QIODevice::WriteOnly);
+        QZipWriter z(&b);
+        for (auto it = files.begin(); it != files.end(); ++it)
+            z.addFile(it.key(), it.value());
+        z.close();
+        f.write(b.data());
+        return p;
+    }
+    void coloursFromOther3mf()
+    {
+        QTemporaryDir dir;
+        const QByteArray points = "<vertices><vertex x='0' y='0' z='0'/><vertex x='9' y='0' z='0'/><vertex x='0' y='9' z='0'/><vertex x='0' y='0' z='9'/></vertices>";
+        const auto file = [&](const QByteArray &res, const QByteArray &t, const QByteArray &object = "<object id='2'><components><component objectid='1'/></components></object>") {
+            return "<model unit='millimeter' xmlns='a' xmlns:slic3rpe='b' xmlns:m='c'><resources>" + res + "<object id='1'><mesh>" + points + "<triangles>" + t
+                + "</triangles></mesh></object>" + object + "</resources><build><item objectid='" + (object.isEmpty() ? "1" : "2") + "'/></build></model>";
+        };
+        QString error;
+        Mesh::Extras x;
+        // Orca und Bambu: gemalte Flaeche, ein geteiltes Dreieck, Rest in der Spule des Teils
+        auto m = Mesh::load(zipped(dir, {{"3D/3dmodel.model", file("", "<triangle v1='0' v2='2' v3='1' paint_color='8'/><triangle v1='0' v2='1' v3='3' paint_color='48483'/><triangle v1='1' v2='2' v3='3'/><triangle v1='0' v2='3' v3='2'/>")},
+            {"Metadata/model_settings.config", "<config><object id='2'><metadata key='extruder' value='1'/><part id='1' subtype='normal_part'><metadata key='extruder' value='3'/></part></object></config>"},
+            {"Metadata/project_settings.config", "{\"filament_colour\":[\"#FF0000\",\"#00FF00FF\",\"#0000FF\"]}"}}), &error, &x);
+        QCOMPARE(m.size(), 1);
+        QCOMPARE(x.palette, (QVector<QColor>{QColor("#FF0000"), QColor("#00FF00"), QColor("#0000FF")}));
+        QCOMPARE(openEdges(m[0]), 0);
+        QVERIFY(m[0].triangles() > 7);
+        QCOMPARE(areaOf(m[0], 2), 40.5 + 20.25);
+        QCOMPARE(areaOf(m[0], 1), 20.25);
+        QVERIFY(areaOf(m[0], 3) > 95);
+        // Hilfskoerper gehoeren nicht zum Modell
+        QVERIFY(Mesh::load(zipped(dir, {{"3D/3dmodel.model", file("", "<triangle v1='0' v2='2' v3='1'/>")},
+            {"Metadata/model_settings.config", "<config><object id='2'><part id='1' subtype='modifier_part'/></object></config>"}}), &error, &x).isEmpty());
+        QVERIFY(x.leftOut);
+        // PrusaSlicer: Koerper als Dreiecksbereiche
+        m = Mesh::load(zipped(dir, {{"3D/3dmodel.model", file("", "<triangle v1='0' v2='2' v3='1'/><triangle v1='0' v2='1' v3='3'/><triangle v1='1' v2='2' v3='3' slic3rpe:mmu_segmentation='0C'/><triangle v1='0' v2='3' v3='2'/>", "")},
+            {"Metadata/Slic3r_PE_model.config", "<config><object id='1'><metadata type='object' key='extruder' value='1'/><volume firstid='0' lastid='1'><metadata type='volume' key='extruder' value='2'/></volume><volume firstid='2' lastid='3'/></object></config>"},
+            {"Metadata/Slic3r_PE.config", "; extruder_colour = #111111;#222222;#333333\n; filament_colour = #FF8000;#00FF00;#0000FF\n"}}), &error, &x);
+        QCOMPARE(m.size(), 1);
+        QCOMPARE(m[0].paint, (QVector<quint8>{2, 2, 3, 1}));
+        QCOMPARE(x.palette[0], QColor("#FF8000"));
+        // 3MF-Standard: Farbgruppen
+        m = Mesh::load(zipped(dir, {{"3D/3dmodel.model", file("<m:colorgroup id='7'><m:color color='#FF0000FF'/><m:color color='#0000FFFF'/></m:colorgroup>",
+            "<triangle v1='0' v2='2' v3='1' pid='7' p1='0'/><triangle v1='0' v2='1' v3='3' pid='7' p1='1'/><triangle v1='1' v2='2' v3='3' pid='7' p1='1'/><triangle v1='0' v2='3' v3='2' pid='7' p1='1'/>", "")}}), &error, &x);
+        QCOMPARE(m[0].paint, (QVector<quint8>{1, 2, 2, 2}));
+        QCOMPARE(x.palette, (QVector<QColor>{QColor("#FF0000"), QColor("#0000FF")}));
+    }
+    void zip64Opens()
+    {
+        // So packen Pythons zipfile und PrusaSlicer: grosse Felder voll, Werte im Zusatzfeld.
+        QTemporaryDir dir;
+        const auto p = zipped(dir, {{"3D/3dmodel.model", "<model unit='millimeter'><resources><object id='1'><mesh><vertices><vertex x='0' y='0' z='0'/><vertex x='9' y='0' z='0'/><vertex x='0' y='9' z='0'/></vertices><triangles><triangle v1='0' v2='1' v3='2'/></triangles></mesh></object></resources><build><item objectid='1'/></build></model>"}});
+        QFile f(p);
+        QVERIFY(f.open(QIODevice::ReadWrite));
+        QByteArray d = f.readAll();
+        const auto le = [](auto v) { QByteArray b(sizeof v, 0); qToLittleEndian(v, b.data()); return b; };
+        const auto dir1 = d.indexOf(QByteArray("PK\1\2", 4)), end = d.indexOf(QByteArray("PK\5\6", 4));
+        QByteArray entry = d.mid(dir1, end - dir1), tail = d.mid(end);
+        const auto packed = qFromLittleEndian<quint32>(entry.constData() + 20), size = qFromLittleEndian<quint32>(entry.constData() + 24);
+        const int name = qFromLittleEndian<quint16>(entry.constData() + 28);
+        QCOMPARE(int(qFromLittleEndian<quint16>(entry.constData() + 30)), 0);
+        entry.replace(20, 8, QByteArray(8, '\xff')).replace(42, 4, QByteArray(4, '\xff')).replace(30, 2, le(quint16(28)));
+        entry[6] = 45;
+        entry.insert(46 + name, le(quint16(1)) + le(quint16(24)) + le(quint64(size)) + le(quint64(packed)) + le(quint64(0)));
+        const QByteArray wide = QByteArray("PK\6\6", 4) + le(quint64(44)) + le(quint16(45)) + le(quint16(45)) + QByteArray(8, 0) + le(quint64(1)) + le(quint64(1))
+            + le(quint64(entry.size())) + le(quint64(dir1));
+        tail.replace(16, 4, QByteArray(4, '\xff'));
+        f.resize(0);
+        f.write(d.left(dir1) + entry + wide + QByteArray("PK\6\7", 4) + QByteArray(4, 0) + le(quint64(dir1 + entry.size())) + le(quint32(1)) + tail);
+        f.close();
+        QString error;
+        QCOMPARE(Mesh::load(p, &error).size(), 1);
+    }
+    void paintSurvivesTheProject()
+    {
+        QTemporaryDir dir;
+        Mesh m = Mesh::box("a", 30, 30, 10);
+        Paint::brush(&m, {15, 15, 10}, {15, 15, 10}, {0, 0, 1}, 5, 1, 2);
+        Project p, q;
+        p.meshes = {m, Mesh::box("b", 5, 5, 5)};
+        p.state = {{"format", 1}, {"meshes", 2}};
+        QString error;
+        QVERIFY(p.save(dir.filePath("a.lamina"), &error));
+        QVERIFY(Project::load(dir.filePath("a.lamina"), &q, &error));
+        QCOMPARE(q.meshes[0].paint, m.paint);
+        QVERIFY(!q.meshes[1].painted());
+    }
+    void paintReachesTheFile()
+    {
+        if (Engine::find().isEmpty())
+            QSKIP("Keine Engine");
+        const auto &p = *lib.printer("kobra-s1");
+        const auto id = p.materials[0].toObject()["id"].toString();
+        Mesh box = Mesh::box("a", 30, 30, 6);
+        Paint::flood(&box, {15, 0, 3}, {0, -1, 0}, 25, 2);  // Vorderseite
+        Paint::flood(&box, {30, 15, 3}, {1, 0, 0}, 25, 3);  // rechts
+        Paint::flood(&box, {0, 15, 3}, {-1, 0, 0}, 25, 7);  // Spule gibt es nicht: Farbe des Teils
+        Paint::brush(&box, {15, 30, 3}, {15, 30, 3}, {0, 1, 0}, 2, .5f, 2); // Punkt hinten
+        const Mesh tall = Mesh::box("b", 20, 20, 12);
+        const auto r = slice({&p, {}, {{id, QColor("#000000"), {}}, {id, QColor("#ffffff"), {}}, {id, QColor("#ff0000"), {}}},
+                              {{&box, at(60, 60), 0, {{"wall_loops", "4"}}, {}}, {&tall, at(120, 60), 2, {}, {{4, 8, 1, {}}}}}, {}, {}, {}});
+        QVERIFY2(r.error.isEmpty(), qPrintable(r.error));
+        QMap<QString, QSet<int>> seen;
+        bool tower = false, dot = false;
+        for (const auto &s : GCodeDoc::parse(r.gcode).segments) {
+            tower |= s.role == GCodeDoc::Tower;
+            if (s.role != GCodeDoc::OuterWall)
+                continue;
+            const float len = (s.b - s.a).length(), z = s.a.z();
+            const bool alongX = qAbs(s.b.y() - s.a.y()) < .01f, alongY = qAbs(s.b.x() - s.a.x()) < .01f;
+            if (s.a.x() > 100) {
+                seen[z < 4.05f ? "b unten" : z < 8.05f ? "b mitte" : "b oben"] << s.slot;
+            } else if (len > 15 && z > .3f && z < 5.9f) { // erste und letzte Schicht tragen die Farbe von Boden und Deckel
+                const float y = s.a.y(), x = s.a.x();
+                if (alongX && y < 61) seen["vorn"] << s.slot;
+                if (alongY && x > 89) seen["rechts"] << s.slot;
+                if (alongY && x < 61) seen["links"] << s.slot;
+            } else if (alongX && s.a.y() > 89 && len > 1 && s.slot == 1) {
+                dot |= s.a.x() > 71 && s.a.x() < 79 && z > .9f && z < 5.1f;
+            }
+        }
+        QVERIFY(tower);
+        QVERIFY(dot);
+        QCOMPARE(seen["vorn"], QSet<int>{1});
+        QCOMPARE(seen["rechts"], QSet<int>{2});
+        QCOMPARE(seen["links"], QSet<int>{0});
+        QCOMPARE(seen["b unten"], QSet<int>{2});
+        QCOMPARE(seen["b mitte"], QSet<int>{1});
+        QCOMPARE(seen["b oben"], QSet<int>{2});
     }
 
     // Jeder Wert, den Profis setzen koennen, muss in der Datei ankommen.

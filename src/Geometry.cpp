@@ -5,24 +5,33 @@
 
 MeshGeometry::MeshGeometry(const Mesh &mesh)
 {
-    QByteArray d(mesh.v.size() * 6 * qsizetype(sizeof(float)), Qt::Uninitialized);
+    setStride(32);
+    setPrimitiveType(PrimitiveType::Triangles);
+    addAttribute(Attribute::PositionSemantic, 0, Attribute::F32Type);
+    addAttribute(Attribute::NormalSemantic, 12, Attribute::F32Type);
+    addAttribute(Attribute::TexCoord0Semantic, 24, Attribute::F32Type);
+    setMesh(mesh);
+}
+
+void MeshGeometry::setMesh(const Mesh &mesh, const QVector<quint8> &before)
+{
+    QByteArray d(mesh.v.size() * 8 * qsizetype(sizeof(float)), Qt::Uninitialized);
     auto *f = reinterpret_cast<float *>(d.data());
     for (qsizetype i = 0; i + 2 < mesh.v.size(); i += 3) {
         const auto n = QVector3D::crossProduct(mesh.v[i + 1] - mesh.v[i], mesh.v[i + 2] - mesh.v[i]).normalized();
+        const float now = mesh.paint.value(i / 3), old = before.isEmpty() ? now : before.value(i / 3);
         for (int k = 0; k < 3; ++k) {
             const auto &p = mesh.v[i + k];
             *f++ = p.x(); *f++ = p.y(); *f++ = p.z();
             *f++ = n.x(); *f++ = n.y(); *f++ = n.z();
+            *f++ = now; *f++ = old;
         }
     }
     QVector3D lo, hi;
     mesh.bounds(&lo, &hi);
-    setStride(24);
-    setPrimitiveType(PrimitiveType::Triangles);
-    addAttribute(Attribute::PositionSemantic, 0, Attribute::F32Type);
-    addAttribute(Attribute::NormalSemantic, 12, Attribute::F32Type);
     setVertexData(d);
     setBounds(lo, hi);
+    update();
 }
 
 ToolpathGeometry::Buffers ToolpathGeometry::build(const GCodeDoc &doc)
