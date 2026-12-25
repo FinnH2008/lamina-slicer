@@ -15,6 +15,10 @@ constexpr Setting Table[] = {
     {"seam_position", "Naht", "", "Oberfläche", 0, 0, "aligned", "aligned=In einer Linie|back=Hinten|nearest=Kürzester Weg|random=Verteilt", ""},
     {"seam_slope_type", "Schräge Naht", "", "Oberfläche", 0, 0, "none", "none=Aus|external=Außen|all=Überall", "Lässt die Naht sanft auslaufen. Gut bei runden Teilen."},
     {"ironing_type", "Glätten", "", "Oberfläche", 0, 0, "no ironing", "no ironing=Aus|top=Alle Deckflächen|topmost=Nur ganz oben", "Die Düse bügelt die Decke nach. Dauert länger."},
+    // Mit lamina_ beginnt, was Lamina selbst macht. Die Engine bekommt davon nichts zu sehen.
+    {"lamina_slopes", "Schrägen", "", "Oberfläche", 0, 0, "1", "0=Stufen lassen|1=Düse folgt der Form|2=Glatt überziehen", "Glatt überziehen druckt eine dünne, schräge Haut über die Stufen."},
+    {"lamina_skin_speed", "Tempo beim Überziehen", "mm/s", "Oberfläche", 5, 100, "30", "", ""},
+    {"lamina_adaptive", "Feinere Schichten an Schrägen", "", "Oberfläche", 0, 0, "0", YesNo, "Druckt dünner, wo Stufen auffallen, und sonst mit voller Höhe."},
     {"fuzzy_skin", "Raue Haut", "", "Oberfläche", 0, 0, "none", "none=Aus|external=Außen|all=Außen und Löcher", ""},
     {"fuzzy_skin_thickness", "Rauheit", "mm", "Oberfläche", .05, 1, "0.3", "", ""},
     {"top_surface_pattern", "Deckmuster", "", "Oberfläche", 0, 0, "monotonicline", "monotonicline=Linien|monotonic=Zickzack|concentric=Konzentrisch|hilbertcurve=Hilbertkurve|archimedeanchords=Spirale", ""},

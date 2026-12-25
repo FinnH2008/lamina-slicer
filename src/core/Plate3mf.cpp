@@ -18,7 +18,7 @@ const QByteArray Head = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n";
 }
 
 void Plate3mf::add(const QVector<QPair<Mesh, int>> &parts, const QVector3D &at, int slot,
-                   const QMap<QString, QString> &params, const QJsonArray &ranges)
+                   const QMap<QString, QString> &params, const QJsonArray &ranges, const QVector<double> &heights)
 {
     QByteArray components, volumes;
     for (const auto &[mesh, spool] : parts) {
@@ -64,6 +64,12 @@ void Plate3mf::add(const QVector<QPair<Mesh, int>> &parts, const QVector3D &at, 
         m_config += meta(it.key(), it.value());
     m_config += volumes + "</object>\n";
     m_instances += "<model_instance>" + meta("object_id", id) + meta("instance_id", "0") + meta("identify_id", id) + "</model_instance>";
+    if (!heights.isEmpty()) {
+        QByteArrayList l;
+        for (const double h : heights)
+            l << num(h);
+        m_heights += (m_heights.isEmpty() ? "object_id=" : "\nobject_id=") + QByteArray::number(m_count) + "|" + l.join(';');
+    }
     if (ranges.isEmpty())
         return;
     m_ranges += "<object id=\"" + QByteArray::number(m_count) + "\">";
@@ -107,6 +113,8 @@ bool Plate3mf::save(const QString &path, const QJsonObject &machine, QString *er
     zip.addFile("Metadata/project_settings.config", QJsonDocument(bed).toJson());
     if (!m_ranges.isEmpty())
         zip.addFile("Metadata/layer_config_ranges.xml", Head + "<objects>" + m_ranges + "</objects>");
+    if (!m_heights.isEmpty())
+        zip.addFile("Metadata/layer_heights_profile.txt", m_heights);
     zip.close();
     if (zip.status() != QZipWriter::NoError || file.write(buffer.data()) != buffer.size()) {
         *error = file.errorString();

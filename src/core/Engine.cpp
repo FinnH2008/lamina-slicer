@@ -1,4 +1,5 @@
 #include "Engine.h"
+#include "Analysis.h"
 #include "Plate3mf.h"
 #include "Shape.h"
 
@@ -8,6 +9,7 @@
 #include <QFileInfo>
 #include <QJsonDocument>
 #include <QTimer>
+#include <QtConcurrent>
 
 Engine::Engine(QObject *parent) : QObject(parent) {}
 Engine::~Engine() { cancel(); }
@@ -47,8 +49,7 @@ void Engine::start(const SliceJob &job)
     m_dir = std::make_unique<QTemporaryDir>();
     const QString d = m_dir->path();
     bool ok = m_dir->isValid() && QDir(d).mkpath("out") && QDir(d).mkpath("data")
-        && writeJson(d + "/machine.json", Recipe::machine(*job.printer))
-        && writeJson(d + "/process.json", Recipe::process(*job.printer, job.recipe, job.slots_));
+        && writeJson(d + "/machine.json", Recipe::machine(*job.printer));
     QStringList filaments;
     for (int i = 0; ok && i < job.slots_.size(); ++i) {
         filaments << d + QStringLiteral("/filament%1.json").arg(i);
@@ -81,6 +82,64 @@ void Engine::start(const SliceJob &job)
     }
     const bool blocked = colours.size() > 1 && heights.size() > 1;
     m_notes.clear();
+    // Schraegen: entweder folgt die Duese schon beim Drucken der Form, oder es kommt am Ende eine glatte Haut darueber.
+    const auto wish = Recipe::blend(*job.printer, job.recipe);
+    const bool spiral = wish.value("spiral_mode") == "1";
+    auto process = Recipe::process(*job.printer, job.recipe, job.slots_);
+    m_world.clear();
+    if (wish.value("lamina_slopes") == "2" && !spiral) {
+        if (colours.size() > 1 || wish.value("fuzzy_skin", "none") != "none") {
+            process["zaa_enabled"] = job.recipe.layer > .075 ? "1" : "0";
+            m_notes << (colours.size() > 1 ? QStringLiteral("Glatt überziehen geht nur einfarbig, sonst verschmieren die Farben. Die Düse folgt stattdessen der Form.")
+                                           : QStringLiteral("Raue Haut und glatt Überziehen schließen sich aus. Die Düse folgt stattdessen der Form."));
+        } else {
+            const auto n = [&](const char *key, double other) {
+                const auto v = process.contains(QLatin1String(key)) ? process[QLatin1String(key)] : job.printer->machine[QLatin1String(key)];
+                const auto s = v.isArray() ? v.toArray().first().toString() : v.toString();
+                return s.isEmpty() ? other : s.toDouble();
+            };
+            m_glide = {};
+            const double bore = n("nozzle_diameter", .4);
+            m_glide.flat = .25 + bore / 2;
+            m_glide.spacing = bore / 2;
+            m_glide.layer = job.recipe.layer;
+            m_glide.flow = job.slots_[*colours.begin()].tuned.value("skin", 1.).toDouble();
+            m_glide.speed = wish.value("lamina_skin_speed", "30").toDouble();
+            m_glide.band = qBound(1.2, n("nozzle_height", 2.5) * .6, 2.4);
+            m_glide.liftSpeed = n("machine_max_speed_z", 12) * .7;
+            m_glide.retract = n("retraction_length", .8);
+            m_glide.accel = n("top_surface_acceleration", 1000);
+            for (const auto &o : job.objects) {
+                QVector3D lo, hi;
+                o.mesh->bounds(&lo, &hi, o.transform);
+                Mesh w{{}, o.mesh->v};
+                for (auto &p : w.v)
+                    p = o.transform.map(p) - QVector3D(0, 0, lo.z());
+                m_world << w;
+                if (job.tower.kind == "skin") // Testdruck: fuenf Felder nebeneinander
+                    for (int k = 0; k < 5; ++k)
+                        m_glide.fields.append({lo.x() + job.tower.band * (k + 1), job.tower.start + job.tower.step * k});
+            }
+            if (job.tower.kind == "skin")
+                m_glide.flow = 1;
+        }
+    }
+    ok = ok && writeJson(d + "/process.json", process);
+    // Wechselnde Schichthoehen kennt nur das 3MF-Format, und das braucht ein geschlossenes Netz.
+    bool adaptive = wish.value("lamina_adaptive") == "1" && !spiral;
+    if (adaptive && colours.size() > 1) {
+        adaptive = false;
+        m_notes << QStringLiteral("Feinere Schichten an Schrägen gehen nur einfarbig. Alle Schichten sind gleich hoch.");
+    }
+    if (adaptive && std::any_of(job.objects.begin(), job.objects.end(), [](const SliceObject &o) { return !o.zones.isEmpty(); })) {
+        adaptive = false;
+        m_notes << QStringLiteral("Feinere Schichten und eigene Werte nach Höhe schließen sich aus. Alle Schichten sind gleich hoch.");
+    }
+    if (adaptive && std::any_of(job.objects.begin(), job.objects.end(), [](const SliceObject &o) { return Analysis::of(*o.mesh, {}).openEdges > 0; })) {
+        adaptive = false;
+        m_notes << QStringLiteral("Ein Modell hat Löcher im Netz. Deshalb sind alle Schichten gleich hoch.");
+    }
+    const bool plate = painted || adaptive;
     for (int i = 0; ok && i < job.objects.size(); ++i) {
         const auto &o = job.objects[i];
         // Netz auf den Ursprung legen, die Lage kommt ueber pos_x/pos_y.
@@ -122,7 +181,9 @@ void Engine::start(const SliceJob &job)
             if (z.params.isEmpty())
                 continue;
             if (blocked) {
-                m_notes = {QStringLiteral("Eigene Füllung nach Höhe geht nicht, wenn verschieden hohe Teile mehrfarbig gedruckt werden. Sie wurde weggelassen.")};
+                const auto note = QStringLiteral("Eigene Füllung nach Höhe geht nicht, wenn verschieden hohe Teile mehrfarbig gedruckt werden. Sie wurde weggelassen.");
+                if (!m_notes.contains(note))
+                    m_notes << note;
                 continue;
             }
             auto p = z.params;
@@ -131,11 +192,15 @@ void Engine::start(const SliceJob &job)
             ranges.append(QJsonObject{{"min_z", z.from}, {"max_z", z.to}, {"range_params", json(p)}});
         }
         parts.append({rest, o.slot});
-        if (painted) {
+        if (plate) {
+            QVector<double> heights;
+            if (adaptive)
+                heights = Analysis::layerHeights(rest, process["initial_layer_print_height"].toString("0.2").toDouble(), job.recipe.layer, job.printer->info["layers"].toArray().first().toDouble(.08),
+                                                 wish.value("lamina_slopes", "1") == "2" ? 25 : wish.value("lamina_slopes", "1") == "1" ? 12 : 4);
             for (auto &p : parts)
                 for (auto &c : p.first.paint)
                     c = colour(c);
-            plate3mf.add(parts, lo, o.slot, o.params, ranges);
+            plate3mf.add(parts, lo, o.slot, o.params, ranges, heights);
             continue;
         }
         for (int k = 0; ok && k < parts.size(); ++k) {
@@ -155,7 +220,7 @@ void Engine::start(const SliceJob &job)
             assembled.append(QJsonObject{{"assemble_index", i + 1}, {"height_ranges", ranges}});
     }
     QStringList input{"--load-assemble-list", d + "/platte.json"};
-    if (ok && painted) {
+    if (ok && plate) {
         // Gleichnamige Spulen haelt die Engine fuer dieselbe und laesst den Wechselturm weg.
         for (int i = 0; ok && i < spools; ++i) {
             auto f = Recipe::filament(*job.printer, job.slots_[i]);
@@ -165,11 +230,11 @@ void Engine::start(const SliceJob &job)
         ok = ok && plate3mf.save(d + "/platte.3mf", Recipe::machine(*job.printer), &error);
         input = {"--arrange", "0", d + "/platte.3mf"};
     }
-    QJsonObject plate{{"plate_name", "Lamina"}, {"need_arrange", false},
+    QJsonObject board{{"plate_name", "Lamina"}, {"need_arrange", false},
                       {"plate_params", QJsonObject{{"curr_bed_type", "High Temp Plate"}}}, {"objects", objects}};
     if (!assembled.isEmpty())
-        plate["assembled_params"] = assembled;
-    ok = ok && (painted || writeJson(d + "/platte.json", {{"plates", QJsonArray{plate}}}));
+        board["assembled_params"] = assembled;
+    ok = ok && (plate || writeJson(d + "/platte.json", {{"plates", QJsonArray{board}}}));
     if (!ok) {
         emit failed(QStringLiteral("Zwischendateien ließen sich nicht schreiben. Ist die Festplatte voll?"), error);
         return;
@@ -196,6 +261,7 @@ void Engine::start(const SliceJob &job)
 void Engine::cancel()
 {
     m_cancelled = true;
+    ++m_run;
     if (!m_proc)
         return;
     m_proc->disconnect(this);
@@ -239,5 +305,23 @@ void Engine::done(int code, QProcess::ExitStatus status)
     for (const auto &p : result["sliced_plates"].toArray())
         if (const auto w = p.toObject()["warning_message"].toString(); !w.isEmpty())
             warnings << w;
-    emit finished(PostProcess::run(gf.readAll(), m_job.printer->id, m_job.tower, m_job.pngs, m_job.pngSizes), warnings);
+    const auto finish = [this, run = m_run](const QByteArray &g, const QStringList &w) {
+        if (run == m_run)
+            emit finished(PostProcess::run(g, m_job.printer->id, m_job.tower, m_job.pngs, m_job.pngSizes), w);
+    };
+    if (m_world.isEmpty()) {
+        finish(gf.readAll(), warnings);
+        return;
+    }
+    QtConcurrent::run([g = gf.readAll(), world = m_world, o = m_glide] {
+        Glide::Report r;
+        return std::pair(Glide::run(g, world, o, &r), r);
+    }).then(this, [finish, warnings](const std::pair<QByteArray, Glide::Report> &r) {
+        auto w = warnings;
+        if (r.second.strokes == 0)
+            w << QStringLiteral("Zum Überziehen gab es keine passende Schräge. Das geht bis etwa 30 Grad.");
+        else if (r.second.blocked > 100)
+            w << QStringLiteral("An %1 cm² Schräge kommt die Düse nicht heran, ohne anzustoßen. Dort bleiben die Stufen.").arg(qRound(r.second.blocked / 100));
+        finish(r.first, w);
+    });
 }

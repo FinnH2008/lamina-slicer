@@ -65,7 +65,7 @@ Item {
             Column {
                 id: sheet
                 width: parent.width; spacing: 14
-                CrossSection { id: slab; width: parent.width; height: App.expert ? 170 : 190 }
+                CrossSection { id: slab; width: parent.width; height: Math.max(110, Math.min(170, page.height * 0.2)) }
                 Label { width: parent.width; color: Theme.soft; text: App.recipe.spiral ? "Eine einzige Wand, die sich nach oben schraubt." : App.recipe.walls + " Wände, " + App.recipe.infill.replace("%", " %") + " Füllung, Außenwand mit " + App.recipe.outer + "\u00a0mm\u2060/\u2060s." }
                 Label { strong: true; text: "Schichthöhe" }
                 Row {
@@ -88,9 +88,29 @@ Item {
                         }
                     }
                 }
+                Label { strong: true; text: "Schrägen" }
+                Tabs {
+                    id: slopes
+                    width: parent.width; enabled: !App.recipe.spiral; opacity: enabled ? 1 : 0.4
+                    names: ["Stufen", "Folgen", "Glatt"]
+                    Component.onCompleted: at = App.recipe.slopes
+                    onAtChanged: if (at !== App.recipe.slopes) App.setManual("lamina_slopes", String(at))
+                    Connections { target: App; function onRecipeChanged() { slopes.at = App.recipe.slopes } }
+                }
+                Rectangle {
+                    width: parent.width; height: 116; radius: 14; color: Theme.wash
+                    SlopeArt { anchors { fill: parent; margins: 8 } mode: slopes.at; lively: page.enabled }
+                }
+                Label {
+                    width: parent.width; color: Theme.soft
+                    text: App.recipe.spiral ? "Im Spiralmodus gibt es keine Schrägen von oben."
+                        : ["Schrägen bleiben gestuft. Am schnellsten.", "Die Düse hebt und senkt sich mit der Fläche. Kostet kaum Zeit.", "Nach den Stufen fährt die Düse schräg hinauf und zieht auf dem Rückweg eine glatte Haut darüber. Bis etwa 30 Grad, noch ein Versuch: Bleib beim ersten Mal dabei."][slopes.at]
+                }
+                Toggle { text: "Feinere Schichten an Rundungen"; checked: App.recipe.adaptive; enabled: !App.recipe.spiral; onToggled: App.setManual("lamina_adaptive", checked ? "1" : "0") }
+                Label { strong: true; text: "Halt" }
                 Toggle { text: "Stützen, wo nötig"; checked: App.recipe.supports; enabled: !App.recipe.spiral; onToggled: App.setSupports(checked) }
                 Toggle { text: "Rand für mehr Haftung"; checked: App.recipe.brim; onToggled: App.setBrim(checked) }
-                Label { strong: true; text: "Oberfläche" }
+                Label { strong: true; text: "Flache Decke und Wände" }
                 Toggle { text: "Decke glatt bügeln"; checked: App.recipe.ironing; onToggled: App.setManual("ironing_type", checked ? "topmost" : "no ironing") }
                 Toggle { text: "Naht sanft auslaufen lassen"; checked: App.recipe.scarf; onToggled: App.setManual("seam_slope_type", checked ? "external" : "none") }
                 Toggle { text: "Raue, griffige Haut"; checked: App.recipe.fuzzy; onToggled: App.setManual("fuzzy_skin", checked ? "external" : "none") }

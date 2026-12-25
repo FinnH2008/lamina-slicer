@@ -11,6 +11,7 @@ vec3 roleColor(int r)
     if (r == 5) return cBottom.rgb;
     if (r == 6) return cBridge.rgb;
     if (r == 7) return cSupport.rgb;
+    if (r == 9) return cIroned.rgb;
     return cTower.rgb;
 }
 

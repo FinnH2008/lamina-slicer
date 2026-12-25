@@ -1,5 +1,6 @@
 #include "Analysis.h"
 
+#include <array>
 #include <QHash>
 #include <QSet>
 #include <QtMath>
@@ -149,4 +150,63 @@ double Analysis::thinnest(const Mesh &m, const QMatrix4x4 &t)
         return 0;
     std::sort(depth.begin(), depth.end());
     return depth[depth.size() / 20]; // einzelne spitze Kanten zaehlen nicht
+}
+
+QVector<double> Analysis::layerHeights(const Mesh &m, double first, double layer, double least, double easy)
+{
+    constexpr double Step = .1;
+    constexpr int Classes = 12;
+    QVector3D lo, hi;
+    m.bounds(&lo, &hi);
+    const int n = int((hi.z() - lo.z()) / Step) + 1;
+    if (n < 5 || layer <= least + .01)
+        return {};
+    // Je Hoehe: wie viel Flaeche braucht welche Schichthoehe?
+    QVector<std::array<float, Classes>> need(n, std::array<float, Classes>{});
+    const double flat = std::cos(qDegreesToRadians(easy));
+    for (qsizetype i = 0; i + 2 < m.v.size(); i += 3) {
+        const auto c = QVector3D::crossProduct(m.v[i + 1] - m.v[i], m.v[i + 2] - m.v[i]);
+        const double area = c.length() / 2;
+        if (area < 1e-6)
+            continue;
+        const double nz = std::abs(c.z()) / (2 * area);
+        if (nz > flat || nz < .26) // zu flach oder fast senkrecht
+            continue;
+        const double want = qBound(least, layer * .45 / nz, layer);
+        const int k = qBound(0, int((want - least) / (layer - least) * Classes), Classes - 1);
+        const auto [a, b] = std::minmax({m.v[i].z(), m.v[i + 1].z(), m.v[i + 2].z()});
+        const int from = qBound(0, int((a - lo.z()) / Step), n - 1), to = qBound(from, int((b - lo.z()) / Step), n - 1);
+        for (int j = from; j <= to; ++j)
+            need[j][k] += float(area / (to - from + 1));
+    }
+    QVector<double> h(n, layer);
+    bool any = false;
+    for (int j = 0; j < n; ++j) {
+        double sum = 0;
+        for (int k = 0; k < Classes - 1; ++k)
+            if ((sum += need[j][k]) > .4) { // einzelne kleine Fasen zaehlen nicht
+                h[j] = least + (layer - least) * (k + .5) / Classes;
+                any = true;
+                break;
+            }
+    }
+    if (!any)
+        return {};
+    // Schichthoehen sollen sanft wechseln, sonst sieht man den Wechsel.
+    constexpr double Change = .006; // mm je Raster
+    for (int j = 1; j < n; ++j)
+        h[j] = qMin(h[j], h[j - 1] + Change);
+    for (int j = n - 2; j >= 0; --j)
+        h[j] = qMin(h[j], h[j + 1] + Change);
+    QVector<double> out{0, first, first, first};
+    for (int j = 0; j < n; ++j) {
+        const double z = (j + .5) * Step;
+        if (z > first + .01)
+            out << z << h[j];
+    }
+    // Die Engine nimmt das Profil nur, wenn es genau an der Oberkante endet.
+    while (out[out.size() - 2] > hi.z() - lo.z() - .001)
+        out.resize(out.size() - 2);
+    out << double(hi.z()) - lo.z() << h.last();
+    return out;
 }

@@ -8,7 +8,7 @@
 struct Slot {
     QString materialId;
     QColor color;
-    QVariantMap tuned; // selbst gemessene Werte: nozzle, ratio, pa, maxFlow
+    QVariantMap tuned; // selbst gemessene Werte: nozzle, ratio, pa, maxFlow, skin
 };
 
 // Was gedruckt werden soll, in Worten der App.

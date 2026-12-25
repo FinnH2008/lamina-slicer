@@ -67,6 +67,7 @@ Item {
                     property color cBridge: "#37D6E0"
                     property color cSupport: "#56C271"
                     property color cTower: "#B8B3C7"
+                    property color cIroned: "#F7F3E8"
                     property color cSlow: "#3D6BFF"
                     property color cMid: "#49D6A2"
                     property color cFast: "#FF5A36"
@@ -165,7 +166,7 @@ Item {
         Column {
             visible: page.mode === 1; spacing: 5
             Repeater {
-                model: [["Außenwand", "#FF8A3D"], ["Innenwand", "#FFD34E"], ["Füllung", "#D6455D"], ["Volle Lage", "#8E6BFF"], ["Decke", "#FF6FAE"], ["Boden", "#4C9BFF"], ["Brücke", "#37D6E0"], ["Stütze", "#56C271"], ["Turm", "#B8B3C7"]]
+                model: [["Außenwand", "#FF8A3D"], ["Innenwand", "#FFD34E"], ["Füllung", "#D6455D"], ["Volle Lage", "#8E6BFF"], ["Decke", "#FF6FAE"], ["Boden", "#4C9BFF"], ["Brücke", "#37D6E0"], ["Stütze", "#56C271"], ["Turm", "#B8B3C7"], ["Geglättet", "#F7F3E8"]]
                 Item {
                     id: role
                     required property var modelData

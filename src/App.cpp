@@ -1,5 +1,6 @@
 #include "App.h"
 #include "core/Settings.h"
+#include "core/Shape.h"
 #include "core/Thumbnail.h"
 
 #include <QBuffer>
@@ -30,6 +31,10 @@ App::App(QObject *parent) : QObject(parent), m_engine(this), m_uploader(this),
         qFatal("Profilbibliothek: %s", qPrintable(error));
     m_expert = m_settings.value("expert", false).toBool();
     m_welcomed = m_settings.value("welcomed", false).toBool();
+    // Wer Lamina zum ersten Mal startet, braucht keine Neuigkeiten.
+    m_newsWaiting = m_welcomed && m_settings.value("newsSeen").toString() != version();
+    if (!m_welcomed)
+        newsSeen();
     m_autoUpdate = m_settings.value("autoUpdate", true).toBool();
     connect(&m_updater, &Updater::ready, this, [this](const QString &v) {
         emit updateChanged();
@@ -49,6 +54,7 @@ App::App(QObject *parent) : QObject(parent), m_engine(this), m_uploader(this),
     m_printerId = m_settings.value("printer", "kobra-s1").toString();
     if (!m_library.printer(m_printerId))
         m_printerId = m_library.printers().first().id;
+    refit();
     setupWorkshop();
     loadSlots();
     setRecipe("alltag");
@@ -136,7 +142,7 @@ QVariantMap App::printer() const { return lib().info.toVariantMap(); }
 QVariantMap App::describe(const QJsonObject &m) const
 {
     auto v = m.toVariantMap();
-    const auto t = m_settings.value("tuning/" + m_printerId + "/" + m["id"].toString()).toMap();
+    const auto t = tuning(m["id"].toString());
     v["tuned"] = t;
     if (!t.isEmpty()) {
         auto values = v["values"].toMap();
@@ -151,9 +157,10 @@ QVariantMap App::describe(const QJsonObject &m) const
 QVariantList App::materials() const
 {
     QVariantList l;
+    QVariantList unfit; // Unpassendes ans Ende
     for (const auto &m : lib().materials)
-        l << describe(m.toObject());
-    return l;
+        (m.toObject()["level"] == "no" ? unfit : l) << describe(m.toObject());
+    return l + unfit;
 }
 
 QVariantList App::recipes() const { return ownRecipes() + lib().recipes.toVariantList(); }
@@ -171,7 +178,7 @@ QVariantList App::slotList() const
 
 Slot App::makeSlot(const QString &id, const QColor &color) const
 {
-    return {id, color, m_settings.value("tuning/" + m_printerId + "/" + id).toMap()};
+    return {id, color, tuning(id)};
 }
 
 void App::loadSlots()
@@ -205,15 +212,8 @@ void App::updateBed()
     m_scene.limitSlots(int(m_slots.size()));
 }
 
-void App::setPrinter(const QString &id)
+void App::clearResult()
 {
-    if (id == m_printerId || !m_library.printer(id))
-        return;
-    cancelSlice();
-    m_printerId = id;
-    m_settings.setValue("printer", id);
-    loadSlots();
-    unwatchPrinter();
     stopRace();
     m_race.clear();
     emit raceChanged();
@@ -221,6 +221,98 @@ void App::setPrinter(const QString &id)
     m_plain.clear();
     m_pauses.clear();
     emit pausesChanged();
+}
+
+void App::refit()
+{
+    const auto h = m_settings.value("hardware/" + m_printerId).toMap();
+    m_hardware = Rig::checked({h["nozzle"].toDouble(), h["tip"].toString(), h["plate"].toString()}, m_printerId);
+    m_fit = Rig::fit(*m_library.printer(m_printerId), m_hardware);
+}
+
+QVariantMap App::hardware() const
+{
+    const auto list = [](const QVector<Rig::Kind> &kinds) {
+        QVariantList l;
+        for (const auto &k : kinds)
+            l << QVariantMap{{"id", k.id}, {"name", k.name}, {"line", k.line}};
+        return l;
+    };
+    QVariantList sizes;
+    for (const double d : Rig::nozzles())
+        sizes << d;
+    const auto l = lib().info["layers"].toArray();
+    return {{"nozzle", m_hardware.nozzle}, {"tip", m_hardware.tip}, {"plate", m_hardware.plate}, {"sizes", sizes},
+            {"tips", list(Rig::tips())}, {"plates", list(Rig::plates())}, {"width", lib().process["outer_wall_line_width"].toString().toDouble()},
+            {"thin", l.first().toDouble()}, {"thick", l.last().toDouble()}};
+}
+
+void App::setHardware(double nozzle, const QString &tip, const QString &plate)
+{
+    const auto h = Rig::checked({nozzle, tip, plate}, m_printerId);
+    if (h == m_hardware)
+        return;
+    cancelSlice();
+    clearResult();
+    const double scale = h.nozzle / m_hardware.nozzle;
+    m_settings.setValue("hardware/" + m_printerId, QVariantMap{{"nozzle", h.nozzle}, {"tip", h.tip}, {"plate", h.plate}});
+    refit();
+    for (auto &s : m_slots)
+        s.tuned = tuning(s.materialId);
+    emit printerChanged();
+    emit slotsChanged();
+    // Das Rezept bleibt, nur feste Werte und Schichthoehe wandern mit der Duese.
+    const auto r = lib().recipe(m_recipeId);
+    if (!r.isEmpty())
+        m_recipe.fixed = r["fixed"].toObject();
+    double wanted = m_recipe.layer * scale, best = 1e9;
+    for (const auto &v : lib().info["layers"].toArray())
+        if (qAbs(v.toDouble() - wanted) < qAbs(best - wanted) - 1e-6)
+            best = v.toDouble();
+    setLayer(best);
+}
+
+QString App::tuningPath(const QString &id) const
+{
+    // Messwerte gelten nur fuer die Duese, mit der sie gemessen wurden.
+    const auto s = Rig::stock(m_printerId);
+    const bool same = qAbs(s.nozzle - m_hardware.nozzle) < 1e-3 && s.tip == m_hardware.tip;
+    return "tuning/" + m_printerId + (same ? QString() : "@" + QString::number(m_hardware.nozzle) + "-" + m_hardware.tip) + "/" + id;
+}
+
+QVariantMap App::tuning(const QString &id) const
+{
+    auto t = m_settings.value(tuningPath(id)).toMap();
+    // Eine gemessene Betttemperatur gehoert zu ihrer Platte, alte Werte zur mitgelieferten.
+    const auto plate = t.contains("plate") ? t.take("plate").toString() : Rig::stock(m_printerId).plate;
+    if (plate != m_hardware.plate && t.contains("bed"))
+        t.remove("bed");
+    return t;
+}
+
+void App::storeTuning(const QString &id, QVariantMap t, bool bed)
+{
+    const auto old = m_settings.value(tuningPath(id)).toMap();
+    if (bed || t.contains("bed"))
+        t["plate"] = m_hardware.plate;
+    else if (old.contains("bed")) { // Wert einer anderen Platte behalten
+        t["bed"] = old["bed"];
+        t["plate"] = old.value("plate", Rig::stock(m_printerId).plate);
+    }
+    m_settings.setValue(tuningPath(id), t);
+}
+
+void App::setPrinter(const QString &id)
+{
+    if (id == m_printerId || !m_library.printer(id))
+        return;
+    cancelSlice();
+    clearResult();
+    m_printerId = id;
+    m_settings.setValue("printer", id);
+    refit();
+    loadSlots();
+    unwatchPrinter();
     m_recipe.manual.clear();
     emit printerChanged();
     emit slotsChanged();
@@ -348,7 +440,7 @@ void App::setRecipe(const QString &id)
         m_recipe.speed = o["speed"].toDouble();
         m_recipe.beauty = o["beauty"].toDouble();
         m_recipe.strength = o["strength"].toDouble();
-        m_recipe.layer = o["layer"].toDouble();
+        setLayer(o["layer"].toDouble());
         m_recipe.supports = o["supports"].toBool();
         m_recipe.brim = o["brim"].toBool();
         m_recipe.fixed = QJsonObject::fromVariantMap(o["fixed"].toMap());
@@ -383,6 +475,8 @@ void App::restoreRecipe(const Kept &k)
     invalidate();
 }
 
+void App::newsSeen() { m_settings.setValue("newsSeen", version()); }
+
 void App::setWelcomed(bool on)
 {
     m_welcomed = on;
@@ -405,7 +499,8 @@ void App::setMix(double a, double b, double c)
 
 void App::setLayer(double mm)
 {
-    m_recipe.layer = qBound(.08, mm, .28);
+    const auto l = lib().info["layers"].toArray();
+    m_recipe.layer = qBound(l.first().toDouble(), mm, l.last().toDouble());
     emit recipeChanged();
     invalidate();
 }
@@ -435,7 +530,8 @@ QVariantMap App::recipe() const
             {"layer", m_recipe.layer}, {"supports", m_recipe.supports}, {"brim", m_recipe.brim},
             {"flush", m_recipe.flushMultiplier}, {"manualCount", m_recipe.manual.size()},
             {"walls", v["wall_loops"]}, {"infill", v["sparse_infill_density"]}, {"outer", v["outer_wall_speed"]},
-            {"spiral", v.value("spiral_mode") == "1"}};
+            {"spiral", v.value("spiral_mode") == "1"},
+            {"slopes", v.value("lamina_slopes", "1").toInt()}, {"adaptive", v.value("lamina_adaptive") == "1"}};
 }
 
 QVariantList App::settingList() const
@@ -635,6 +731,8 @@ QVariantMap App::calibration(const QString &kind) const
         return {{"start", qRound(c * .4 * digits) / digits}, {"step", qRound(c * .13 * digits) / digits},
                 {"bands", 10}, {"band", 5.}, {"current", c}, {"possible", c > 0}};
     }
+    if (kind == "skin")
+        return {{"start", .5}, {"step", .3}, {"bands", 5}, {"band", 16.}, {"current", m_slots[0].tuned.value("skin", 1.)}};
     return {{"width", lib().process["outer_wall_line_width"].toString().toDouble()}, {"current", v["ratio"]}};
 }
 
@@ -644,7 +742,7 @@ void App::sliceCalibration(const QString &kind)
         return;
     const auto c = calibration(kind);
     SliceJob j{&lib(), {}, {m_slots[0]}, {}, {}, {}, {}};
-    j.recipe.layer = .2;
+    j.recipe.layer = lib().recipe("alltag")["layer"].toDouble(.2);
     Mesh mesh; // die Engine schreibt es sofort als Datei weg
     QString title;
     if (kind == "temp") {
@@ -679,6 +777,14 @@ void App::sliceCalibration(const QString &kind)
         j.recipe.beauty = j.recipe.strength = 0;
         j.recipe.fixed = {{"wall_loops", "2"}, {"sparse_infill_density", "0%"}, {"top_shell_layers", "0"},
                           {"top_shell_thickness", "0"}, {"seam_position", "back"}};
+    } else if (kind == "skin") {
+        // Fuenf Rampen nebeneinander, von links nach rechts mit immer mehr Material.
+        mesh = Shape::ramp(float(c["band"].toDouble()), c["bands"].toInt());
+        title = mesh.name;
+        j.tower = {"skin", c["start"].toDouble(), c["step"].toDouble(), c["band"].toDouble()};
+        j.recipe.beauty = 1;
+        j.recipe.speed = j.recipe.strength = 0;
+        j.recipe.fixed = {{"lamina_slopes", "2"}};
     } else {
         mesh = Mesh::box("Fluss-Wandwürfel", 40, 40, 25);
         title = mesh.name;
@@ -697,17 +803,17 @@ void App::sliceCalibration(const QString &kind)
 void App::saveTuning(const QString &key, double value)
 {
     static const QHash<QString, QPair<double, double>> range{
-        {"nozzle", {150, 320}}, {"bed", {0, 120}}, {"fanMin", {0, 100}}, {"fanMax", {0, 100}}, {"pa", {0, 2}}, {"ratio", {.5, 1.5}}, {"maxFlow", {.5, 60}}};
+        {"nozzle", {150, 320}}, {"bed", {0, 120}}, {"fanMin", {0, 100}}, {"fanMax", {0, 100}}, {"pa", {0, 2}}, {"ratio", {.5, 1.5}}, {"skin", {.2, 3}}, {"maxFlow", {.02, 60}}};
     const auto it = range.find(key);
     if (it == range.end() || !(value >= it->first && value <= it->second)
         || (key == "nozzle" && value > lib().info["maxNozzle"].toDouble())) {
         emit toast(QStringLiteral("Dieser Wert ist unplausibel und wurde nicht gespeichert."), false);
         return;
     }
-    const QString id = m_slots[0].materialId, path = "tuning/" + m_printerId + "/" + id;
-    auto t = m_settings.value(path).toMap();
+    const QString id = m_slots[0].materialId;
+    auto t = tuning(id);
     t[key] = value;
-    m_settings.setValue(path, t);
+    storeTuning(id, t, key == "bed");
     for (auto &s : m_slots)
         if (s.materialId == id)
             s.tuned = t;
@@ -720,7 +826,7 @@ void App::saveTuning(const QString &key, double value)
 void App::clearTuning()
 {
     const QString id = m_slots[0].materialId;
-    m_settings.remove("tuning/" + m_printerId + "/" + id);
+    m_settings.remove(tuningPath(id));
     for (auto &s : m_slots)
         if (s.materialId == id)
             s.tuned.clear();

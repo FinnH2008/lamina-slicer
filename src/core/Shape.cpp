@@ -292,6 +292,23 @@ Mesh Shape::ball(float d)
     return lathe("Kugel", p, 96);
 }
 
+Mesh Shape::ramp(float pitch, int count)
+{
+    const float base = 1.2f, y1 = 20, y2 = 34, z1 = base + y1 * float(qTan(qDegreesToRadians(10.))),
+                z2 = z1 + (y2 - y1) * float(qTan(qDegreesToRadians(22.)));
+    Mesh m = Mesh::box("Schrägen-Test", pitch * float(count), y2, base);
+    const QVector<QPair<float, float>> line{{0, 0}, {y2, 0}, {y2, z2}, {y1, z1}, {0, base}};
+    for (int k = 0; k < count; ++k) {
+        const float a = pitch * float(k) + 1, b = pitch * float(k + 1) - 1;
+        const auto p = [&](int i, float x) { return QVector3D(x, line[i % 5].first, line[i % 5].second); };
+        for (int i = 0; i < 5; ++i)
+            m.v << p(i, a) << p(i + 1, a) << p(i + 1, b) << p(i, a) << p(i + 1, b) << p(i, b);
+        for (int i = 1; i < 4; ++i)
+            m.v << p(0, a) << p(i + 1, a) << p(i, a) << p(0, b) << p(i, b) << p(i + 1, b);
+    }
+    return m;
+}
+
 Mesh Shape::hook(float s)
 {
     QPainterPath line;

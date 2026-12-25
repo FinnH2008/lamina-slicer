@@ -160,7 +160,7 @@ Item {
                     Label {
                         x: 16; y: 60; font.pixelSize: 14
                         color: tile.modelData.level === "no" ? (tile.here ? "#FF9D8F" : Theme.bad) : tile.here ? "#C9CDD6" : Theme.soft
-                        text: tile.modelData.level === "no" ? "Zu heiß für den " + App.printer.short : Math.round(tile.modelData.values.nozzle) + " °C" + (tile.modelData.level === "care" ? ", mit Hinweis" : "")
+                        text: tile.modelData.level === "no" ? (tile.modelData.blocked ? "Passt nicht zu Düse oder Platte" : "Zu heiß für den " + App.printer.short) : Math.round(tile.modelData.values.nozzle) + " °C" + (tile.modelData.level === "care" ? ", mit Hinweis" : "")
                     }
                 }
                 HoverHandler { cursorShape: Qt.PointingHandCursor }

@@ -1,6 +1,7 @@
 #pragma once
 #include "Guide.h"
 #include "Scene.h"
+#include "core/Rig.h"
 #include "core/Engine.h"
 #include "core/Monitor.h"
 #include "core/Updater.h"
@@ -23,6 +24,7 @@ class App : public QObject
     Q_PROPERTY(bool welcomed READ welcomed WRITE setWelcomed NOTIFY prefsChanged)
     Q_PROPERTY(QVariantList printers READ printers CONSTANT)
     Q_PROPERTY(QVariantMap printer READ printer NOTIFY printerChanged)
+    Q_PROPERTY(QVariantMap hardware READ hardware NOTIFY printerChanged) // Duese und Platte samt Auswahl
     Q_PROPERTY(QVariantList materials READ materials NOTIFY printerChanged)
     Q_PROPERTY(QVariantList recipes READ recipes NOTIFY printerChanged)
     Q_PROPERTY(QVariantList slotList READ slotList NOTIFY slotsChanged)
@@ -42,6 +44,7 @@ class App : public QObject
     Q_PROPERTY(bool autoUpdate READ autoUpdate WRITE setAutoUpdate NOTIFY prefsChanged)
     Q_PROPERTY(QString updateReady READ updateReady NOTIFY updateChanged)
     Q_PROPERTY(QString version READ version CONSTANT)
+    Q_PROPERTY(bool newsWaiting READ newsWaiting CONSTANT) // seit dem letzten Start kam ein Update
     Q_PROPERTY(QStringList recent READ recent NOTIFY recentChanged)
     Q_PROPERTY(QVariantList pauses READ pauses NOTIFY pausesChanged)
     Q_PROPERTY(QVariantList race READ race NOTIFY raceChanged)
@@ -57,6 +60,10 @@ public:
     Guide *guide() { return &m_guide; }
     bool welcomed() const { return m_welcomed; } // Einrichtung schon gesehen
     void setWelcomed(bool on);
+    QVariantMap hardware() const;
+    Q_INVOKABLE void setHardware(double nozzle, const QString &tip, const QString &plate);
+    bool newsWaiting() const { return m_newsWaiting; }
+    Q_INVOKABLE void newsSeen();
     const Library::Printer &library() const { return lib(); }
     const QVector<Slot> &loaded() const { return m_slots; }
     // Fuer den Berater: Rezept am Stueck setzen und wieder zuruecknehmen.
@@ -186,7 +193,12 @@ signals:
     void sent(bool started);
 
 private:
-    const Library::Printer &lib() const { return *m_library.printer(m_printerId); }
+    const Library::Printer &lib() const { return m_fit; } // schon an Duese und Platte angepasst
+    void refit();
+    void clearResult();
+    QString tuningPath(const QString &materialId) const;
+    QVariantMap tuning(const QString &materialId) const;
+    void storeTuning(const QString &materialId, QVariantMap values, bool bed);
     QVariantMap describe(const QJsonObject &material) const;
     Slot makeSlot(const QString &materialId, const QColor &color) const;
     void invalidate();
@@ -225,6 +237,9 @@ private:
     std::vector<std::unique_ptr<Engine>> m_racers;
     QVariantList m_race, m_spools, m_log;
     QVector<double> m_gramsPer;
+    bool m_newsWaiting = false;
+    Library::Printer m_fit;
+    Hardware m_hardware;
     bool m_logged = false, m_welcomed = false;
     Guide m_guide;
     Monitor m_monitor;

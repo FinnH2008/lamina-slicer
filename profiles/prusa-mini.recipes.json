@@ -72,7 +72,9 @@
     0
    ],
    "layer": 0.28,
-   "fixed": {}
+   "fixed": {
+    "lamina_slopes": "0"
+   }
   },
   {
    "id": "flott",
@@ -193,7 +195,8 @@
     "sparse_infill_density": "0%",
     "enable_support": "0",
     "detect_thin_wall": "0",
-    "timelapse_type": "0"
+    "timelapse_type": "0",
+    "lamina_slopes": "0"
    }
   },
   {
@@ -244,7 +247,8 @@
    "layer": 0.12,
    "fixed": {
     "sparse_infill_density": "100%",
-    "wall_loops": "8"
+    "wall_loops": "8",
+    "lamina_slopes": "0"
    }
   }
  ]

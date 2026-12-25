@@ -7,6 +7,7 @@ Item {
     readonly property var temp: calib("temp")
     readonly property var pa: calib("pa")
     readonly property var flow: calib("flow")
+    readonly property var skin: calib("skin")
     function calib(kind) { App.slotList; App.printer; return App.calibration(kind) }
     signal entered()
     function enter() { title.play(); entered() }
@@ -16,7 +17,7 @@ Item {
     Column {
         x: 48; y: 14; spacing: 8
         LayerText { id: title; text: "Feinschliff"; size: 66 }
-        Label { width: 700; font.pixelSize: 18; text: "Profile sind ein guter Start, Messwerte sind besser. Drei kleine Drucke machen aus „" + page.mat.brand + " " + page.mat.name + "“ ein Profil für genau deinen " + App.printer.short + "." }
+        Label { width: Math.min(760, page.width - 96); font.pixelSize: 18; text: "Profile sind ein guter Start, Messwerte sind besser. Vier kleine Drucke machen aus „" + page.mat.brand + " " + page.mat.name + "“ ein Profil für genau deinen " + App.printer.short + "." }
     }
 
     component Test: Card {
@@ -30,12 +31,12 @@ Item {
         property bool possible: true
         default property alias body: slotBox.data
         property alias art: artBox.data
-        width: (page.width - 96 - 48) / 3
-        height: page.height - 210
+        width: (page.width - 96 - 54) / 4
+        height: page.height - 200
         Column {
-            width: parent.width; spacing: 12
-            Item { id: artBox; width: parent.width; height: Math.max(70, test.height * 0.22) }
-            Text { text: test.name; color: Theme.ink; font { family: Theme.display; pixelSize: 26; weight: 700; letterSpacing: -0.4 } }
+            width: parent.width; spacing: 10
+            Item { id: artBox; width: parent.width; height: Math.max(36, Math.min(test.height * 0.24, test.height - 386)) }
+            Text { width: parent.width; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 18; text: test.name; color: Theme.ink; font { family: Theme.display; pixelSize: 26; weight: 700; letterSpacing: -0.4 } }
             Label { width: parent.width; text: test.what }
             Pill { text: "Testdruck vorbereiten"; enabled: test.possible && App.engineReady; onClicked: page.begin(test.kind) }
             Column { id: slotBox; width: parent.width; spacing: 10; topPadding: 6 }
@@ -43,19 +44,19 @@ Item {
     }
 
     Row {
-        x: 48; y: 176; spacing: 24
+        x: 48; y: 176; spacing: 18
         Test {
             name: "Temperatur"; kind: "temp"; order: 0
             what: "Acht Stufen, unten " + page.temp.start + " °C, nach oben je 5 °C kühler. Nimm die Stufe mit sauberer Brücke, wenig Fäden und fester Schichthaftung."
             art: Row {
                 anchors.centerIn: parent; spacing: 5
-                Repeater { model: 8; Rectangle { required property int index; anchors.verticalCenter: parent.verticalCenter; width: 26; height: 62; radius: 8; color: Qt.hsva(0.02 + index * 0.075, 0.75, 1, 1); scale: hover0.hovered ? 1.12 - Math.abs(index - 3.5) * 0.03 : 1; Behavior on scale { enabled: !App.calm; SpringAnimation { spring: 5; damping: 0.15 } } } }
+                Repeater { model: 8; Rectangle { required property int index; anchors.verticalCenter: parent.verticalCenter; width: Math.min(26, (page.width - 150) / 4 / 8 - 10); height: Math.min(62, parent.parent.height * 0.8); radius: 8; color: Qt.hsva(0.02 + index * 0.075, 0.75, 1, 1); scale: hover0.hovered ? 1.12 - Math.abs(index - 3.5) * 0.03 : 1; Behavior on scale { enabled: !App.calm; SpringAnimation { spring: 5; damping: 0.15 } } } }
                 HoverHandler { id: hover0 }
             }
-            Label { strong: true; text: "Beste Stufe, von unten gezählt" }
+            Label { strong: true; text: "Beste Stufe, von unten" }
             Flow {
                 width: parent.width; spacing: 6
-                Repeater { model: 8; Pill { required property int index; readonly property int t: page.temp.start - 5 * index; width: 56; height: 36; fill: page.temp.current === t ? Theme.ink : Theme.wash; text: t; Accessible.name: t + " Grad übernehmen"; onClicked: App.saveTuning("nozzle", t) } }
+                Repeater { model: 8; Pill { required property int index; readonly property int t: page.temp.start - 5 * index; width: 46; height: 36; fill: page.temp.current === t ? Theme.ink : Theme.wash; text: t; Accessible.name: t + " Grad übernehmen"; onClicked: App.saveTuning("nozzle", t) } }
             }
         }
         Test {
@@ -80,7 +81,7 @@ Item {
             Label { strong: true; text: "Höhe mit den besten Ecken" }
             Row {
                 spacing: 8; enabled: page.pa.possible
-                Field { id: height_; width: 110; placeholderText: "in mm"; validator: RegularExpressionValidator { regularExpression: /\d{1,2}([.,]\d)?/ } }
+                Field { id: height_; width: parent.parent.width - 126; placeholderText: "in mm"; validator: RegularExpressionValidator { regularExpression: /\d{1,2}([.,]\d)?/ } }
                 Pill { text: "Übernehmen"; enabled: page.num(height_.text) > 0 && page.num(height_.text) <= 50; onClicked: App.saveTuning("pa", Math.round((page.pa.start + page.pa.step * Math.min(9, Math.floor((page.num(height_.text) - 0.001) / page.pa.band))) * 10000) / 10000) }
             }
             Label { color: Theme.soft; text: "Aktuell " + Theme.de(page.pa.current, 3) }
@@ -103,13 +104,24 @@ Item {
                 }
                 HoverHandler { id: caliper }
             }
-            Label { strong: true; text: "Gemessene Wandstärke, Ziel " + Theme.de(page.flow.width, 2) + " mm" }
+            Label { strong: true; text: "Wandstärke, Ziel " + Theme.de(page.flow.width, 2) + " mm" }
             Row {
                 spacing: 8
-                Field { id: wall; width: 110; placeholderText: "in mm"; validator: RegularExpressionValidator { regularExpression: /[01]([.,]\d{1,3})?/ } }
+                Field { id: wall; width: parent.parent.width - 126; placeholderText: "in mm"; validator: RegularExpressionValidator { regularExpression: /[01]([.,]\d{1,3})?/ } }
                 Pill { text: "Übernehmen"; enabled: page.num(wall.text) > 0.25 && page.num(wall.text) < 0.8; onClicked: App.saveTuning("ratio", Math.round(page.flow.current * page.flow.width / page.num(wall.text) * 1000) / 1000) }
             }
             Label { color: Theme.soft; text: "Aktuell " + Theme.de(page.flow.current, 3) }
+        }
+        Test {
+            name: "Glatte Schräge"; kind: "skin"; order: 3
+            what: "Fünf Rampen, nach rechts mit immer mehr Material. Nimm die glatteste. Bleib beim Druck dabei."
+            art: SlopeArt { anchors.fill: parent; mode: 2; lively: page.enabled }
+            Label { strong: true; text: "Glatteste Rampe, von links" }
+            Flow {
+                width: parent.width; spacing: 6
+                Repeater { model: 5; Pill { required property int index; readonly property real v: Math.round((page.skin.start + page.skin.step * index) * 10) / 10; width: 34; height: 36; fill: Math.abs(page.skin.current - v) < 0.05 ? Theme.ink : Theme.wash; text: index + 1; Accessible.name: "Rampe " + (index + 1) + " übernehmen"; onClicked: App.saveTuning("skin", v) } }
+            }
+            Label { width: parent.width; color: Theme.soft; text: "Aktuell " + Theme.de(page.skin.current, 1) + "-fach" }
         }
     }
     Pill { anchors { right: parent.right; rightMargin: 48; top: parent.top; topMargin: 30 } visible: Object.keys(page.mat.tuned).length > 0; outline: true; text: "Messwerte verwerfen"; onClicked: App.clearTuning() }

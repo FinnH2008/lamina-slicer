@@ -377,7 +377,7 @@ COMMON = {"wall_sequence": "inner wall/outer wall", "precise_outer_wall": "1", "
 # id, Name, Satz, (Tempo, Schoenheit, Festigkeit), Schichthoehe, feste Werte
 RECIPES = [
     ("alltag", "Alltag", "Der ausgewogene Start für fast alles.", (.4, .4, .2), .20, {}),
-    ("schnell", "Schneller Entwurf", "Passt es? In kurzer Zeit wissen.", (1, 0, 0), .28, {}),
+    ("schnell", "Schneller Entwurf", "Passt es? In kurzer Zeit wissen.", (1, 0, 0), .28, {"lamina_slopes": "0"}),
     ("flott", "Flott und ordentlich", "Tempo, ohne dass man es sofort sieht.", (.75, .25, 0), .24, {}),
     ("schaustueck", "Schaustück", "Ruhige Flächen, unauffällige Naht.", (0, 1, 0), .16,
      {"seam_slope_type": "external", "seam_slope_conditional": "1", "slowdown_for_curled_perimeters": "1"}),
@@ -391,12 +391,12 @@ RECIPES = [
     ("passgenau", "Passgenau", "Gewinde, Deckel und Steckverbindungen.", (0, .6, .4), .16, {"xy_hole_compensation": "0.05"}),
     ("vase", "Vase", "Eine einzige Spirale ohne Naht.", (.1, .9, 0), .20,
      {"spiral_mode": "1", "wall_loops": "1", "top_shell_layers": "0", "sparse_infill_density": "0%",
-      "enable_support": "0", "detect_thin_wall": "0", "timelapse_type": "0"}),
+      "enable_support": "0", "detect_thin_wall": "0", "timelapse_type": "0", "lamina_slopes": "0"}),
     ("gross", "Großes Teil", "Breiter Rand gegen hochziehende Ecken.", (.5, .2, .3), .24,
      {"brim_type": "outer_only", "brim_width": "8", "initial_layer_speed": "30"}),
     ("leise", "Leise", "Sanfte Bewegungen für nachts nebenan.", (.1, .7, .2), .20, {"_quiet": "1"}),
     ("lithophanie", "Lithophanie", "Voll gefüllt, damit Licht das Bild macht.", (0, 1, 0), .12,
-     {"sparse_infill_density": "100%", "wall_loops": "8"}),
+     {"sparse_infill_density": "100%", "wall_loops": "8", "lamina_slopes": "0"}),
     ("mehrfarbig", "Mehrfarbig", "Saubere Übergänge mit Reinigungsturm.", (.3, .6, .1), .20,
      {"enable_prime_tower": "1", "_printers": ["kobra-s1"]}),
 ]

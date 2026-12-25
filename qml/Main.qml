@@ -17,7 +17,7 @@ Window {
 
     function go(p: string): void {
         if (p === page) return
-        guideSheet.open = false
+        guideSheet.open = newsSheet.open = hardwareSheet.open = false
         page = p
         setMood(p === "willkommen" ? "start" : p)
     }
@@ -31,6 +31,8 @@ Window {
         else wipe.start()
     }
     function advise(): void { if (App.scene.count) guideSheet.show() }
+    function equip(): void { hardwareSheet.show() }
+    function news(): void { newsSheet.show() }
     function pick(): void { fileDialog.open() }
     function keep(): void { if (App.scene.count) saveDialog.open() }
 
@@ -139,6 +141,9 @@ Window {
     }
 
     GuideSheet { id: guideSheet; parent: stage }
+    HardwareSheet { id: hardwareSheet; parent: stage; onGo: p => win.go(p) }
+    NewsSheet { id: newsSheet; parent: stage; onGo: p => win.go(p) }
+    Timer { interval: 900; running: App.newsWaiting; onTriggered: newsSheet.show() }
 
     StrandNav {
         id: nav
@@ -148,6 +153,7 @@ Window {
         steps: win.steps
         tone: win.world.on
         onPicked: p => win.go(p)
+        onEquip: win.equip()
     }
 
     DropArea {

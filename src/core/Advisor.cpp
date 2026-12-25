@@ -120,17 +120,19 @@ Advice Advisor::advise(const Insight &in, const Facts &f, const Library::Printer
         recipe("alltag", QStringLiteral("Der ausgewogene Weg passt hier am besten."));
 
     // 2. Schichthoehe an Form und Zeit anpassen.
+    const double bore = p.info["nozzle"].toDouble(.4) / .4; // Schichten wachsen mit der Duese
     const auto layer = [&](double mm, const QString &why) {
+        mm = qRound(mm * bore * 100) / 100.;
         if (qAbs(mm - a.layer) < .001)
             return;
         a.layer = mm;
         because(de(mm, 2) + QStringLiteral(" mm Schichten"), why);
     };
-    if (tall > 160 && a.layer < .16)
+    if (tall > 160 && a.layer < .16 * bore)
         layer(.16, QStringLiteral("Bei %1 mm Höhe wären feinere Schichten sehr langsam und kaum zu sehen.").arg(de(tall)));
     else if (tall > 0 && tall < 1.2)
         layer(.12, QStringLiteral("Das Teil ist nur %1 mm hoch. So bleiben genug Schichten übrig.").arg(de(tall, 1)));
-    else if (in.fine && in.load < 2 && in.priority != "speed" && a.layer > .16)
+    else if (in.fine && in.load < 2 && in.priority != "speed" && a.layer > .16 * bore)
         layer(.16, QStringLiteral("Es hat feine Details, die in dicken Schichten verschwinden."));
 
     // 3. Was die Messung hergibt.

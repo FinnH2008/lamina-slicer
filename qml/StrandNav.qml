@@ -12,6 +12,7 @@ Item {
     readonly property var names: ({ platte: "Platte", material: "Material", rezept: "Rezept", vorschau: "Vorschau", drucken: "Drucken" })
     readonly property int at: steps.indexOf(page)
     readonly property color filament: App.slotList[0].color
+    signal equip()
     signal picked(string page)
 
     Behavior on tone { ColorAnimation { duration: Theme.ms(400) } }
@@ -130,10 +131,10 @@ Item {
             Pill { required property var modelData; anchors.verticalCenter: parent.verticalCenter; text: modelData[1]; fill: root.tone; ink: Theme.contrast(root.tone); outline: root.page !== modelData[0]; onClicked: root.picked(modelData[0]) }
         }
         Pill {
-            text: App.printer.short
+            text: App.printer.short + ", " + Theme.de(App.hardware.nozzle, App.hardware.nozzle === 0.25 ? 2 : 1)
             fill: root.tone; outline: true
-            onClicked: root.picked("start")
-            Accessible.description: "Drucker wechseln"
+            onClicked: root.equip()
+            Accessible.description: "Düse, Druckplatte und Drucker wechseln"
         }
     }
 }

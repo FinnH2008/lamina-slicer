@@ -1,5 +1,6 @@
 #pragma once
 #include "GCode.h"
+#include "Glide.h"
 #include "Mesh.h"
 #include "Recipe.h"
 #include <QObject>
@@ -55,6 +56,9 @@ private:
     std::unique_ptr<QTemporaryDir> m_dir;
     std::unique_ptr<QProcess> m_proc;
     SliceJob m_job;
+    QVector<Mesh> m_world;    // Teile an ihrem Platz, fuer das Ueberziehen der Schraegen
+    Glide::Options m_glide;
+    int m_run = 0;            // zaehlt mit, damit Abgebrochenes nicht spaeter ankommt
     QStringList m_notes; // was wir selbst weglassen mussten
     bool m_cancelled = false;
 };

@@ -8,16 +8,17 @@ Item {
     property int step: 0
     property int next: 0
     readonly property bool low: height < 700
-    readonly property int last: 5
-    readonly property var moods: ["start", "rezept", "material", "feinschliff", "vorschau", "start"]
+    readonly property int last: 6
+    readonly property var moods: ["start", "rezept", "werkstatt", "material", "feinschliff", "vorschau", "start"]
     readonly property color tone: Theme.pages[moods[step]].on
     readonly property var guide: App.guide
     readonly property var mat: App.slotList[0]
     property var win: Window.window
-    readonly property var titles: ["Hallo,\nich bin Lamina", "Welcher\nDrucker?", "Was ist\neingelegt?", "Wie viel willst\ndu sehen?", "Soll ich\nmitdenken?", "Fertig\neingerichtet"]
+    readonly property var titles: ["Hallo,\nich bin Lamina", "Welcher\nDrucker?", "Was ist\nmontiert?", "Was ist\neingelegt?", "Wie viel willst\ndu sehen?", "Soll ich\nmitdenken?", "Fertig\neingerichtet"]
     readonly property var lines: [
         "Dein Slicer für den Kobra S1 und den MINI+. Ein paar Fragen, dann kennt Lamina deine Werkstatt.",
         "Bett, Tempo und alle Profile richten sich danach. Du kannst jederzeit wechseln.",
+        "Düse und Platte ab Werk sind schon gewählt. Hast du etwas getauscht, stell es hier um.",
         "Filament und Farbe reichen. Temperaturen und Fluss bringt Lamina mit.",
         "Beides druckt gleich gut. Umschalten geht später oben rechts.",
         "Eine kleine KI sieht sich dein Modell von allen Seiten an, liest, was du damit vorhast, und Lamina stellt danach die Druckwerte ein.",
@@ -81,9 +82,11 @@ Item {
                     }
                 }
             }
+            // Duese und Platte
+            HardwarePicker { visible: page.step === 2; width: parent.width; tight: page.height < 760; tone: page.tone }
             // Filament
             Column {
-                visible: page.step === 2; spacing: page.low ? 8 : 14; width: parent.width
+                visible: page.step === 3; spacing: page.low ? 8 : 14; width: parent.width
                 Label { strong: true; text: "Marke" }
                 Flow {
                     width: parent.width; spacing: 8
@@ -122,7 +125,7 @@ Item {
             }
             // Umfang
             Column {
-                visible: page.step === 3; spacing: 22
+                visible: page.step === 4; spacing: 22
                 Row {
                     spacing: 20
                     Repeater {
@@ -161,7 +164,7 @@ Item {
             }
             // KI
             Column {
-                visible: page.step === 4; spacing: page.low ? 10 : 16; width: Math.min(580, parent.width)
+                visible: page.step === 5; spacing: page.low ? 10 : 16; width: Math.min(580, parent.width)
                 Repeater {
                     model: ["Sie läuft auf deinem PC. Deine Modelle verlassen ihn nicht, ein Konto brauchst du nicht.",
                             "Einmal " + Theme.de(page.guide.gigabytes, 1) + " GB laden, im Hintergrund. Du kannst sofort loslegen und sie später wieder löschen.",
@@ -181,7 +184,7 @@ Item {
             }
             // Los geht's
             Column {
-                visible: page.step === 5; spacing: 22
+                visible: page.step === 6; spacing: 22
                 Row {
                     spacing: 14
                     Pill { big: true; text: "Modell öffnen"; onClicked: page.win.pick() }
@@ -199,8 +202,8 @@ Item {
         goal: (page.next + 1) / (page.last + 1)
         filament: page.mat.color
         tone: page.tone
-        scan: page.step === 4
-        done: page.step === 5
+        scan: page.step === 5
+        done: page.step === 6
     }
 
     Item {
@@ -219,11 +222,11 @@ Item {
                 }
             }
         }
-        Pill { visible: page.step < 4; x: page.step > 0 ? 330 : 0; big: true; fill: page.tone; text: page.step === 0 ? "Los geht’s" : "Weiter"; onClicked: page.go(page.next + 1) }
+        Pill { visible: page.step < 5; x: page.step > 0 ? 330 : 0; big: true; fill: page.tone; text: page.step === 0 ? "Los geht’s" : "Weiter"; onClicked: page.go(page.next + 1) }
         Row {
-            visible: page.step === 4; x: 330; spacing: 14
-            Pill { big: true; fill: "#FFC83D"; visible: page.guide.aiState === "none" && page.guide.possible; text: "Ja, KI dazuholen"; onClicked: { page.guide.installAi(); if (page.guide.aiState !== "none") page.go(5) } }
-            Pill { big: true; fill: "white"; outline: true; text: page.guide.aiState === "none" ? "Erst mal ohne" : "Weiter"; onClicked: page.go(5) }
+            visible: page.step === 5; x: 330; spacing: 14
+            Pill { big: true; fill: "#FFC83D"; visible: page.guide.aiState === "none" && page.guide.possible; text: "Ja, KI dazuholen"; onClicked: { page.guide.installAi(); if (page.guide.aiState !== "none") page.go(6) } }
+            Pill { big: true; fill: "white"; outline: true; text: page.guide.aiState === "none" ? "Erst mal ohne" : "Weiter"; onClicked: page.go(6) }
         }
         Pill { visible: page.step === 0; x: 190; anchors.verticalCenter: parent.verticalCenter; fill: page.tone; outline: true; text: "Überspringen"; onClicked: page.leave("start") }
     }

@@ -44,8 +44,17 @@ Item {
         }
     }
 
+    Pill {
+        readonly property var hw: App.hardware
+        anchors { horizontalCenter: figures.horizontalCenter; top: figures.bottom; topMargin: 30 }
+        height: 36; outline: true
+        text: "Düse " + Theme.de(hw.nozzle, hw.nozzle === 0.25 ? 2 : 1) + " mm, " + hw.plates.find(k => k.id === hw.plate).name
+        Accessible.description: "Düse und Druckplatte ändern"
+        onClicked: page.Window.window.equip()
+    }
     Row {
-        anchors { right: parent.right; rightMargin: 64; verticalCenter: parent.verticalCenter }
+        id: figures
+        anchors { right: parent.right; rightMargin: 64; verticalCenter: parent.verticalCenter; verticalCenterOffset: -16 }
         spacing: 22
         Repeater {
             model: App.printers
@@ -89,14 +98,15 @@ Item {
 
     Row {
         anchors { left: parent.left; leftMargin: 64; bottom: parent.bottom; bottomMargin: 30 }
-        spacing: 34
-        Toggle { text: "Ruhige Oberfläche ohne Animationen"; checked: App.calm; onToggled: App.calm = checked }
-        Pill { height: 32; outline: true; text: "Einrichtung wiederholen"; onClicked: page.Window.window.go("willkommen") }
-        Toggle { visible: App.canUpdate; text: "Updates automatisch installieren"; checked: App.autoUpdate; onToggled: App.autoUpdate = checked }
+        spacing: 26
+        Toggle { text: "Ohne Animationen"; checked: App.calm; onToggled: App.calm = checked }
+        Pill { height: 32; outline: true; text: "Einrichtung"; Accessible.description: "Einrichtung wiederholen"; onClicked: page.Window.window.go("willkommen") }
+        Toggle { visible: App.canUpdate; text: "Automatische Updates"; checked: App.autoUpdate; onToggled: App.autoUpdate = checked }
     }
     Row {
         anchors { right: parent.right; rightMargin: 64; bottom: parent.bottom; bottomMargin: 24 }
         spacing: 16
+        Pill { height: 32; anchors.verticalCenter: parent.verticalCenter; outline: true; text: "Was ist neu?"; onClicked: page.Window.window.news() }
         Label { anchors.verticalCenter: parent.verticalCenter; text: App.updateReady ? "Lamina " + App.updateReady + " ist bereit" : "Version " + App.version }
         Pill { visible: App.updateReady !== ""; text: "Jetzt neu starten"; onClicked: App.restartForUpdate() }
     }

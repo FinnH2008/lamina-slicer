@@ -88,7 +88,11 @@ QJsonObject Recipe::process(const Library::Printer &p, const RecipeState &s, con
     QJsonObject o = p.process;
     const auto v = blend(p, s);
     for (auto it = v.begin(); it != v.end(); ++it)
-        o[it.key()] = it.value();
+        if (!it.key().startsWith("lamina_"))
+            o[it.key()] = it.value();
+    if (v.value("lamina_slopes", "1") == "1" && v.value("spiral_mode") != "1" && s.layer > .075)
+        // Bei ganz duennen Schichten bricht die Engine ab, und die Stufen sieht dort ohnehin niemand.
+        o["zaa_enabled"] = "1"; // die Duese folgt auf Deckflaechen der echten Form
     o["enable_arc_fitting"] = "0"; // Vorschau und Nachbearbeitung lesen gerade Wege
     QJsonArray matrix;
     for (const auto &a : slots_)

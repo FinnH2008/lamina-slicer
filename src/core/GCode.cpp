@@ -22,7 +22,7 @@ GCodeDoc::Role roleOf(std::string_view n)
         {"Outer wall", GCodeDoc::OuterWall}, {"Overhang wall", GCodeDoc::OuterWall},
         {"Inner wall", GCodeDoc::InnerWall}, {"Sparse infill", GCodeDoc::Sparse},
         {"Internal solid infill", GCodeDoc::Solid}, {"Gap infill", GCodeDoc::Solid},
-        {"Top surface", GCodeDoc::Top}, {"Ironing", GCodeDoc::Top},
+        {"Top surface", GCodeDoc::Top}, {"Ironing", GCodeDoc::Ironed},
         {"Bottom surface", GCodeDoc::Bottom}, {"Bridge", GCodeDoc::Bridge},
         {"Internal Bridge", GCodeDoc::Bridge}, {"Support", GCodeDoc::Support},
         {"Support interface", GCodeDoc::Support}, {"Support transition", GCodeDoc::Support},
@@ -194,7 +194,7 @@ QByteArray PostProcess::run(const QByteArray &in, const QString &printerId, cons
                 out += "; thumbnail end\n";
             }
             out += "; THUMBNAIL_BLOCK_END\n";
-        } else if (!tower.kind.isEmpty() && starts(l, ";Z:")) {
+        } else if ((tower.kind == "pa" || tower.kind == "temp") && starts(l, ";Z:")) {
             const double v = tower.start + tower.step * qFloor((number(l.substr(3)) - 1e-3) / tower.band);
             if (qAbs(v - lastValue) > 1e-9) {
                 out += (tower.kind == "pa" ? pa(v) : "M104 S" + QByteArray::number(qRound(v))) + " ; Lamina Testturm\n";

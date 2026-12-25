@@ -13,6 +13,9 @@ struct Analysis {
     static Analysis of(const Mesh &m, const QMatrix4x4 &rotScale);
     // Typische duennste Wand in mm, 0 wenn nichts Duennes gefunden wurde.
     static double thinnest(const Mesh &m, const QMatrix4x4 &t);
+    // Schichthoehen als Paare aus z und Hoehe: duenn, wo Stufen auffallen, sonst voll.
+    // Flacher als easy (Grad) kuemmern sich andere Verfahren um die Stufen. Leer, wenn sich nichts lohnt.
+    static QVector<double> layerHeights(const Mesh &m, double first, double layer, double least, double easy);
     // Lage mit wenig Ueberhang, guter Auflage und geringer Hoehe.
     static QQuaternion bestPose(const Mesh &m);
 };

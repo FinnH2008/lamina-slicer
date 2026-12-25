@@ -14,7 +14,7 @@ struct Segment {
 };
 
 struct GCodeDoc {
-    enum Role : quint8 { OuterWall, InnerWall, Sparse, Solid, Top, Bottom, Bridge, Support, Tower, Other, RoleCount };
+    enum Role : quint8 { OuterWall, InnerWall, Sparse, Solid, Top, Bottom, Bridge, Support, Tower, Ironed, Other, RoleCount };
 
     QVector<Segment> segments;
     QVector<int> layerStart; // erster Segmentindex je Schicht
@@ -38,7 +38,7 @@ struct Pause { double z; bool color; };
 QByteArray withPauses(const QByteArray &in, const QString &printerId, const QVector<Pause> &pauses);
 
 struct Tower {            // Kalibrierturm: Wert steigt stufenweise mit der Hoehe
-    QString kind;         // "", "pa" oder "temp"
+    QString kind;         // "", "pa", "temp" oder "skin"
     double start = 0, step = 0, band = 5; // band = mm je Stufe
 };
 // Korrigiert druckerspezifische Fehler der Engine und setzt Vorschaubilder ein.

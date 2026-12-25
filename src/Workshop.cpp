@@ -540,19 +540,21 @@ void App::applyRemedy(const QString &symptom)
     const auto list = remedy(symptom);
     if (list.isEmpty())
         return;
-    const QString id = m_slots[0].materialId, path = "tuning/" + m_printerId + "/" + id;
-    auto tuned = m_settings.value(path).toMap();
+    const QString id = m_slots[0].materialId;
+    auto tuned = tuning(id);
+    bool bed = false;
     for (const auto &v : list) {
         const auto m = v.toMap();
-        if (m["kind"] == "material")
+        if (m["kind"] == "material") {
             tuned[m["key"].toString()] = m["new"].toDouble();
-        else
+            bed = bed || m["key"] == "bed";
+        } else
             setManual(m["key"].toString(), m.contains("value") ? m["value"].toString() : m["new"].toString());
     }
     if (symptom == "stuetzen" || symptom == "haengen")
         setSupports(true);
     if (!tuned.isEmpty()) {
-        m_settings.setValue(path, tuned);
+        storeTuning(id, tuned, bed);
         for (auto &s : m_slots)
             if (s.materialId == id)
                 s.tuned = tuned;
