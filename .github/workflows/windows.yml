@@ -25,6 +25,8 @@ jobs:
           version: 6.12.1
           arch: win64_msvc2022_64
           modules: qtquick3d qtshadertools
+          # Qt 6.12 liegt in neuen Ordnern, die kennt aqtinstall 3.3.0 noch nicht. Ab 3.4 kann die Zeile weg.
+          aqtsource: git+https://github.com/miurahr/aqtinstall.git@4c759852b1108cc801d8e24979136b895b5155d4
           cache: true
 
       - name: Bauen
