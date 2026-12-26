@@ -1,9 +1,11 @@
 #include "Thermo.h"
 #include "GCode.h"
 
+#include <QVarLengthArray>
 #include <QtMath>
 #include <algorithm>
 #include <charconv>
+#include <cstring>
 #include <string_view>
 
 namespace {

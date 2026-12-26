@@ -419,7 +419,7 @@ QByteArray num(double v, int digits)
         s.chop(1);
     if (s.endsWith('.'))
         s.chop(1);
-    return s == "-0" ? "0" : s;
+    return s == "-0" ? QByteArray("0") : s;
 }
 
 }
