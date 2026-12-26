@@ -16,7 +16,10 @@ Ein 3D-Druck-Slicer für Windows, vorerst für zwei Drucker: **Anycubic Kobra S1
 - **Werkstatt:** Spulenlager mit Restmenge und Preis, Kosten je Druck und ein Druckbuch.
 - **Live-Anzeige:** Fortschritt, Temperaturen, Pause und Abbruch über PrusaLink oder Moonraker.
 - **Projekte:** Alles zusammen in einer `.lamina`-Datei.
-- **Feinschliff:** Drei Testdrucke machen aus einem Profil dein eigenes.
+- **Rechenkern:** Lamina rechnet je Schicht aus, wie heiß die Düse sein muss, wie viel Luft das Teil braucht und ob die Schicht langsamer werden muss. Die Vorschau zeigt die Kurven unter „Wärme“. Gilt für einfarbige Drucke.
+- **Schrägen ohne Stufen:** Die Düse folgt flachen Schrägen in der Höhe oder überzieht sie nach dem Drucken schräg mit einer glatten Haut.
+- **Düse und Platte:** 0,1 bis 1,2 mm, Messing, gehärteter Stahl oder Kupfer, fünf Druckplatten. Bahnen, Schichten, Durchfluss und Betttemperatur richten sich danach.
+- **Feinschliff:** Vier Testdrucke machen aus einem Profil dein eigenes.
 - **Ohne Cloud und ohne Konto.**
 
 ![Einrichtung](docs/bilder/willkommen.png)
@@ -25,13 +28,15 @@ Ein 3D-Druck-Slicer für Windows, vorerst für zwei Drucker: **Anycubic Kobra S1
 
 ![Vorschau](docs/bilder/vorschau.png)
 
+![Rechenkern](docs/bilder/waerme.png)
+
 ![Druckdoktor](docs/bilder/doktor.png)
 
 ![Rezept-Rennen](docs/bilder/rennen.png)
 
 ## Stand
 
-Version 0.4. Alle Profile sind aus Herstellerdaten abgeleitet und durch die Engine gelaufen, aber **noch auf keinem echten Drucker getestet**. Das gilt auch für die Vorschläge des Beraters und des Druckdoktors, für Pausen, bemalte Modelle und für die Live-Anzeige. Bleib beim ersten Druck jedes Materials in der Nähe.
+Version 0.5. Alle Profile sind aus Herstellerdaten abgeleitet und durch die Engine gelaufen, aber **noch auf keinem echten Drucker getestet**. Das gilt auch für die Vorschläge des Beraters und des Druckdoktors, für Pausen, bemalte Modelle und für die Live-Anzeige. Der Rechenkern und die geglätteten Schrägen beruhen auf Rechenmodellen, nicht auf Messungen am Drucker. Bleib beim ersten Druck jedes Materials in der Nähe.
 
 ## Installieren
 
@@ -41,7 +46,7 @@ Den Installer `Lamina-Setup.exe` baut GitHub Actions bei jedem Push auf `main`. 
 
 Die installierte Version fragt kurz nach dem Start und dann alle sechs Stunden bei GitHub nach einem neuen Release, prüft die SHA-256-Summe und installiert beim Beenden. Der Schalter dafür ist auf der Startseite. Das klappt nur, solange die Releases öffentlich sind.
 
-Neue Version: `VERSION` in `CMakeLists.txt` erhöhen und den passenden Tag pushen, zum Beispiel `v0.4.0`.
+Neue Version: `VERSION` in `CMakeLists.txt` erhöhen und den passenden Tag pushen, zum Beispiel `v0.5.0`.
 
 ## KI
 
@@ -62,7 +67,7 @@ Das PrusaLink-Passwort bleibt nur im Arbeitsspeicher.
 
 ## Aufbau
 
-Lamina ist in C++20 mit Qt Quick geschrieben. Das Slicen übernimmt [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) 2.5.4 als eigener Prozess ohne Fenster.
+Lamina ist in C++20 mit Qt Quick geschrieben. Das Slicen übernimmt [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) 2.5.4 als eigener Prozess ohne Fenster. Danach bearbeitet Lamina den G-Code selbst: `Glide.cpp` legt die glatte Haut auf Schrägen, `Thermo.cpp` rechnet Temperatur, Luft und Tempo.
 
 | Ordner | Inhalt |
 |---|---|

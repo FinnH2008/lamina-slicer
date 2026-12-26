@@ -125,6 +125,24 @@ void Engine::start(const SliceJob &job)
         }
     }
     ok = ok && writeJson(d + "/process.json", process);
+    m_heat = {};
+    m_think = wish.value("lamina_thermo", "1") == "1" && colours.size() == 1 && job.tower.kind.isEmpty();
+    if (m_think) {
+        const auto &slot = job.slots_[*colours.begin()];
+        auto material = job.printer->material(slot.materialId);
+        auto values = material["values"].toObject();
+        for (auto it = slot.tuned.begin(); it != slot.tuned.end(); ++it)
+            values[it.key()] = QJsonValue::fromVariant(it.value());
+        material["values"] = values;
+        const auto base = Recipe::filament(*job.printer, slot);
+        const auto one = [](const QJsonValue &v) { return (v.isArray() ? v.toArray().first() : v).toString(); };
+        m_thermo = {};
+        m_thermo.stuff = Thermo::stuffOf(material, base);
+        m_thermo.stuff.first = one(base["nozzle_temperature_initial_layer"]).toDouble();
+        m_thermo.hottest = job.printer->info["maxNozzle"].toDouble(280);
+        m_thermo.enclosed = job.printer->info["enclosed"].toBool();
+        m_thermo.slowest = qMin(qMax(8., one(base["slow_down_min_speed"]).toDouble()), 20.);
+    }
     // Wechselnde Schichthoehen kennt nur das 3MF-Format, und das braucht ein geschlossenes Netz.
     bool adaptive = wish.value("lamina_adaptive") == "1" && !spiral;
     if (adaptive && colours.size() > 1) {
@@ -309,19 +327,29 @@ void Engine::done(int code, QProcess::ExitStatus status)
         if (run == m_run)
             emit finished(PostProcess::run(g, m_job.printer->id, m_job.tower, m_job.pngs, m_job.pngSizes), w);
     };
-    if (m_world.isEmpty()) {
+    if (m_world.isEmpty() && !m_think) {
         finish(gf.readAll(), warnings);
         return;
     }
-    QtConcurrent::run([g = gf.readAll(), world = m_world, o = m_glide] {
-        Glide::Report r;
-        return std::pair(Glide::run(g, world, o, &r), r);
-    }).then(this, [finish, warnings](const std::pair<QByteArray, Glide::Report> &r) {
+    struct Out { QByteArray gcode; Glide::Report glide; Thermo::Report heat; };
+    QtConcurrent::run([g = gf.readAll(), world = m_world, o = m_glide, think = m_think, thermo = m_thermo] {
+        Out r{g, {}, {}};
+        if (!world.isEmpty())
+            r.gcode = Glide::run(r.gcode, world, o, &r.glide);
+        if (think)
+            r.gcode = Thermo::run(r.gcode, thermo, &r.heat);
+        return r;
+    }).then(this, [this, run = m_run, finish, warnings, skin = !m_world.isEmpty()](const Out &r) {
+        if (run != m_run)
+            return;
+        m_heat = r.heat;
         auto w = warnings;
-        if (r.second.strokes == 0)
+        if (r.heat.soft > qMax(10, int(r.heat.layers.size()) / 10))
+            w << QStringLiteral("%1 Schichten bleiben beim Drucken sehr warm. Druck das Teil doppelt oder stell etwas daneben, dann hat jede Schicht mehr Zeit.").arg(r.heat.soft);
+        if (skin && r.glide.strokes == 0)
             w << QStringLiteral("Zum Überziehen gab es keine passende Schräge. Das geht bis etwa 30 Grad.");
-        else if (r.second.blocked > 100)
-            w << QStringLiteral("An %1 cm² Schräge kommt die Düse nicht heran, ohne anzustoßen. Dort bleiben die Stufen.").arg(qRound(r.second.blocked / 100));
-        finish(r.first, w);
+        else if (skin && r.glide.blocked > 100)
+            w << QStringLiteral("An %1 cm² Schräge kommt die Düse nicht heran, ohne anzustoßen. Dort bleiben die Stufen.").arg(qRound(r.glide.blocked / 100));
+        finish(r.gcode, w);
     });
 }

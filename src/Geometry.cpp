@@ -34,7 +34,7 @@ void MeshGeometry::setMesh(const Mesh &mesh, const QVector<quint8> &before)
     update();
 }
 
-ToolpathGeometry::Buffers ToolpathGeometry::build(const GCodeDoc &doc)
+ToolpathGeometry::Buffers ToolpathGeometry::build(const GCodeDoc &doc, const QVector<float> &warmth)
 {
     constexpr qsizetype Budget = 1'200'000;
     // Riesige Drucke: verdeckte Fuellung ausduennen, Aussenflaechen bleiben vollstaendig.
@@ -71,7 +71,7 @@ ToolpathGeometry::Buffers ToolpathGeometry::build(const GCodeDoc &doc)
                 *f++ = p[k].x(); *f++ = p[k].y(); *f++ = p[k].z();
                 *f++ = n[k].x(); *f++ = n[k].y(); *f++ = n[k].z();
                 *f++ = (i + float(end)) / total;
-                *f++ = float(s.role);
+                *f++ = float(s.role) + .9f * qBound(0.f, warmth.value(s.layer, 0.f), 1.f);
                 *f++ = s.feed / doc.maxFeed;
                 *f++ = float(s.slot);
                 b.lo = {qMin(b.lo.x(), p[k].x()), qMin(b.lo.y(), p[k].y()), qMin(b.lo.z(), p[k].z())};

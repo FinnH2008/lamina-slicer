@@ -21,7 +21,7 @@ Item {
     function reveal() { if (App.calm) { progress = 1; return } playing = false; grow.restart() }
     Component.onCompleted: enter()
     Connections { target: App; function onSliceFailed(message, details) { page.failure = message; page.details = details }
-        function onSliceDone() { page.failure = ""; if (page.enabled) page.reveal() } }
+        function onSliceDone() { page.failure = ""; if (page.mode === 3 && !(App.stats.heat ?? []).length) page.mode = 0; if (page.enabled) page.reveal() } }
 
     NumberAnimation { id: grow; target: page; property: "progress"; from: 0; to: 1; duration: 2600; easing.type: Easing.InOutCubic }
     NumberAnimation {
@@ -140,7 +140,7 @@ Item {
     }
 
     Column {
-        visible: view.visible && App.pauses.length > 0
+        visible: view.visible && page.mode !== 3 && App.pauses.length > 0
         anchors { right: parent.right; rightMargin: 170; top: parent.top; topMargin: 24 }
         spacing: 8
         Repeater {
@@ -179,6 +179,16 @@ Item {
                 }
             }
         }
+        Label {
+            visible: page.mode === 3; width: 330; color: "white"
+            text: "Die Farbe zeigt, wie warm eine Schicht noch ist, wenn die nächste kommt. " + (App.stats.heatHigh - App.stats.heatLow > 1.5 ? "Die Düse regelt beim Drucken zwischen " + Math.round(App.stats.heatLow) + " und " + Math.round(App.stats.heatHigh) + " °C." : "Die Düse bleibt bei " + Math.round(App.stats.heatHigh ?? 0) + " °C.") + (App.stats.cooling > 20 ? " Fürs Kühlen kommen " + Theme.duration(Math.max(60, App.stats.cooling)) + " dazu." : "")
+        }
+        Row {
+            visible: page.mode === 3; spacing: 10
+            Label { color: "white"; text: "25" }
+            Rectangle { y: 5; width: 200; height: 10; radius: 5; gradient: Gradient { orientation: Gradient.Horizontal; GradientStop { position: 0; color: "#294DBF" } GradientStop { position: 0.5; color: "#FAB840" } GradientStop { position: 1; color: "#FF291A" } } }
+            Label { color: "white"; text: Math.round((App.stats.firm ?? 60) + 10) + " °C" }
+        }
         Row {
             visible: page.mode === 2; spacing: 10
             Label { color: "white"; text: "0" }
@@ -188,13 +198,20 @@ Item {
         Row {
             spacing: 8
             Repeater {
-                model: ["Material", "Bauteil", "Tempo"]
+                model: (App.stats.heat ?? []).length ? ["Material", "Bauteil", "Tempo", "Wärme"] : ["Material", "Bauteil", "Tempo"]
                 Pill { required property string modelData; required property int index; fill: "white"; outline: page.mode !== index; text: modelData; onClicked: page.mode = index }
             }
         }
         Toggle { tone: "white"; textColor: "white"; text: "Nur diese Schicht"; checked: page.solo; onToggled: page.solo = checked }
     }
 
+    HeatCurves {
+        visible: view.visible && page.mode === 3 && rows.length > 0
+        anchors { right: parent.right; rightMargin: 176; top: parent.top; topMargin: 24; bottom: parent.bottom; bottomMargin: 110 }
+        rows: App.stats.heat ?? []
+        firm: App.stats.firm ?? 60
+        at: page.shownLayer
+    }
     // Schichtregler: so hoch wie das Werkstueck gedacht
     Item {
         visible: view.visible

@@ -41,6 +41,8 @@ struct Tower {            // Kalibrierturm: Wert steigt stufenweise mit der Hoeh
     QString kind;         // "", "pa", "temp" oder "skin"
     double start = 0, step = 0, band = 5; // band = mm je Stufe
 };
+// Zaehlt Sekunden zu allen Zeitangaben im Kopf und Fuss dazu.
+void addTime(QByteArray *gcode, double seconds);
 // Korrigiert druckerspezifische Fehler der Engine und setzt Vorschaubilder ein.
 QByteArray run(const QByteArray &in, const QString &printerId, const Tower &tower,
                const QVector<QByteArray> &pngs, const QVector<QSize> &sizes);

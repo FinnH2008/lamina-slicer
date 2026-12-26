@@ -157,6 +157,44 @@ SliceStats SliceStats::parse(const QByteArray &data)
     return s;
 }
 
+namespace {
+QByteArray duration(double t)
+{
+    qint64 s = qRound64(t);
+    QByteArray out;
+    if (s >= 86400)
+        out += QByteArray::number(s / 86400) + "d ";
+    if (s >= 3600)
+        out += QByteArray::number(s / 3600 % 24) + "h ";
+    if (s >= 60)
+        out += QByteArray::number(s / 60 % 60) + "m ";
+    return out + QByteArray::number(s % 60) + "s";
+}
+}
+
+void PostProcess::addTime(QByteArray *gcode, double seconds)
+{
+    auto &out = *gcode;
+    if (seconds <= 0)
+        return;
+    for (const QByteArray key : {QByteArray("; estimated printing time (normal mode) = "), QByteArray("; estimated printing time (silent mode) = "),
+                                 QByteArray("; total estimated time: "), QByteArray("; model printing time: ")}) {
+        const auto k = out.indexOf(key);
+        if (k < 0)
+            continue;
+        const auto from = k + key.size();
+        auto to = out.indexOf('\n', from);
+        if (const auto semi = out.indexOf(';', from); semi >= 0 && semi < to)
+            to = semi;
+        double t = 0;
+        for (const auto &w : out.mid(from, to - from).simplified().split(' ')) {
+            const char u = w.isEmpty() ? 's' : w.back();
+            t += w.chopped(w.isEmpty() ? 0 : 1).toDouble() * (u == 'd' ? 86400 : u == 'h' ? 3600 : u == 'm' ? 60 : 1);
+        }
+        out.replace(from, to - from, duration(t + seconds));
+    }
+}
+
 QByteArray PostProcess::run(const QByteArray &in, const QString &printerId, const Tower &tower,
                             const QVector<QByteArray> &pngs, const QVector<QSize> &sizes)
 {

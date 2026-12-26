@@ -70,10 +70,14 @@ App::App(QObject *parent) : QObject(parent), m_engine(this), m_uploader(this),
         // Vorschau im Hintergrund bauen, damit die Oberflaeche fluessig bleibt.
         struct Result { GCodeDoc doc; ToolpathGeometry::Buffers buffers; SliceStats stats; QVector<double> roles; };
         const int generation = m_generation;
-        QtConcurrent::run([g] {
+        const auto heat = m_engine.heat();
+        QVector<float> warmth; // 0 = Raumluft, 1 = so weich, dass die Schicht verlaeuft
+        for (const auto &l : heat.layers)
+            warmth << float((l.surface - 25) / (heat.firm + 10 - 25));
+        QtConcurrent::run([g, warmth] {
             Result r;
             r.doc = GCodeDoc::parse(g);
-            r.buffers = ToolpathGeometry::build(r.doc);
+            r.buffers = ToolpathGeometry::build(r.doc, warmth);
             r.stats = SliceStats::parse(g);
             r.roles.fill(0, GCodeDoc::RoleCount);
             double all = 0;
@@ -85,7 +89,7 @@ App::App(QObject *parent) : QObject(parent), m_engine(this), m_uploader(this),
             for (auto &v : r.roles)
                 v /= qMax(1e-9, all);
             return r;
-        }).then(this, [this, g, warnings, generation](const Result &r) {
+        }).then(this, [this, g, warnings, generation, heat](const Result &r) {
             if (!m_slicing || generation != m_generation)
                 return;
             m_slicing = false;
@@ -108,6 +112,15 @@ App::App(QObject *parent) : QObject(parent), m_engine(this), m_uploader(this),
                        {"title", m_title}, {"warnings", warnings}, {"roles", QVariant::fromValue(r.roles)},
                        {"changeSeconds", r.stats.changes * lib().machine["machine_load_filament_time"].toString().toDouble()},
                        {"changeMeasured", m_printerId == "kobra-s1"}};
+            // Fuer die Kurven neben dem Schichtregler: [Duese, Luft, Schicht, Sekunden, Fluss] je Schicht
+            QVariantList rows;
+            for (const auto &l : heat.layers)
+                rows << QVariant(QVariantList{l.nozzle, l.fan, l.surface, l.seconds, l.flow});
+            m_stats["heat"] = rows;
+            m_stats["firm"] = heat.firm;
+            m_stats["heatLow"] = heat.coolest;
+            m_stats["heatHigh"] = heat.hottest;
+            m_stats["cooling"] = heat.added;
             emit sliceChanged();
             emit sliceDone();
         });
@@ -797,6 +810,7 @@ void App::sliceCalibration(const QString &kind)
     QMatrix4x4 m;
     m.translate(float(bed[0].toDouble() / 2) - hi.x() / 2, float(bed[1].toDouble() / 2) - hi.y() / 2, 0);
     j.objects.append({&mesh, m, 0, {}, {}});
+    j.recipe.manual["lamina_thermo"] = "0"; // Messungen brauchen feste Werte
     run(j, title);
 }
 

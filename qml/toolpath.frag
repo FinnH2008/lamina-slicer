@@ -31,8 +31,11 @@ void MAIN()
     if (mode < 0.5)
         c = slotColor(int(vS.y + 0.5));
     else if (mode < 1.5)
-        c = roleColor(int(vT.y + 0.5));
-    else
+        c = roleColor(int(vT.y + 0.02));
+    else if (mode > 2.5) {
+        float w = fract(vT.y + 0.02) / 0.9; // Waerme der Schicht
+        c = w < 0.5 ? mix(vec3(0.16, 0.30, 0.75), vec3(0.98, 0.72, 0.25), w * 2.0) : mix(vec3(0.98, 0.72, 0.25), vec3(1.0, 0.16, 0.10), w * 2.0 - 1.0);
+    } else
         c = mix(cSlow.rgb, mix(cMid.rgb, cFast.rgb, clamp(vS.x * 2.0 - 1.0, 0.0, 1.0)), clamp(vS.x * 2.0, 0.0, 1.0));
     BASE_COLOR = vec4(c, 1.0);
     ROUGHNESS = 0.55;

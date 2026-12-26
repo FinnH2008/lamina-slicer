@@ -16,7 +16,7 @@ else()
 endif()
 
 add_library(lamina_core STATIC
-  src/core/Library.cpp src/core/Recipe.cpp src/core/Rig.cpp src/core/Mesh.cpp src/core/Paint.cpp src/core/Plate3mf.cpp src/core/GCode.cpp src/core/Glide.cpp
+  src/core/Library.cpp src/core/Recipe.cpp src/core/Rig.cpp src/core/Mesh.cpp src/core/Paint.cpp src/core/Plate3mf.cpp src/core/GCode.cpp src/core/Glide.cpp src/core/Thermo.cpp
   src/core/Engine.cpp src/core/Engine.h src/core/Uploader.cpp src/core/Uploader.h
   src/core/Updater.cpp src/core/Updater.h src/core/Monitor.cpp src/core/Monitor.h
   src/core/Settings.cpp src/core/Thumbnail.cpp src/core/Advisor.cpp src/core/Brain.cpp src/core/Brain.h

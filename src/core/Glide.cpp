@@ -1,4 +1,5 @@
 #include "Glide.h"
+#include "GCode.h"
 
 #include <QHash>
 #include <QtMath>
@@ -421,18 +422,6 @@ QByteArray num(double v, int digits)
     return s == "-0" ? "0" : s;
 }
 
-QByteArray duration(double t)
-{
-    qint64 s = qRound64(t);
-    QByteArray out;
-    if (s >= 86400)
-        out += QByteArray::number(s / 86400) + "d ";
-    if (s >= 3600)
-        out += QByteArray::number(s / 3600 % 24) + "h ";
-    if (s >= 60)
-        out += QByteArray::number(s / 60 % 60) + "m ";
-    return out + QByteArray::number(s % 60) + "s";
-}
 }
 
 QByteArray Glide::run(const QByteArray &in, const QVector<Mesh> &meshes, const Options &o, Report *report)
@@ -633,22 +622,7 @@ QByteArray Glide::run(const QByteArray &in, const QVector<Mesh> &meshes, const O
         out.replace(it->at + k + 2, line.size() - k - 2,
                     QByteArray::number(int(number({line.constData() + k + 2, size_t(line.size() - k - 2)}) + (r.seconds - it->done) / 60)));
     }
-    for (const QByteArray key : {QByteArray("; estimated printing time (normal mode) = "), QByteArray("; estimated printing time (silent mode) = "),
-                                 QByteArray("; total estimated time: "), QByteArray("; model printing time: ")}) {
-        const auto k = out.indexOf(key);
-        if (k < 0)
-            continue;
-        const auto from = k + key.size();
-        auto to = out.indexOf('\n', from);
-        if (const auto semi = out.indexOf(';', from); semi >= 0 && semi < to)
-            to = semi;
-        double t = 0;
-        for (const auto &w : out.mid(from, to - from).simplified().split(' ')) {
-            const char u = w.isEmpty() ? 's' : w.back();
-            t += w.chopped(w.isEmpty() ? 0 : 1).toDouble() * (u == 'd' ? 86400 : u == 'h' ? 3600 : u == 'm' ? 60 : 1);
-        }
-        out.replace(from, to - from, duration(t + r.seconds));
-    }
+    PostProcess::addTime(&out, r.seconds);
     r.area = work.area;
     r.blocked = work.blocked;
     if (report)

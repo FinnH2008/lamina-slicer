@@ -17,6 +17,7 @@ constexpr Setting Table[] = {
     {"ironing_type", "Glätten", "", "Oberfläche", 0, 0, "no ironing", "no ironing=Aus|top=Alle Deckflächen|topmost=Nur ganz oben", "Die Düse bügelt die Decke nach. Dauert länger."},
     // Mit lamina_ beginnt, was Lamina selbst macht. Die Engine bekommt davon nichts zu sehen.
     {"lamina_slopes", "Schrägen", "", "Oberfläche", 0, 0, "1", "0=Stufen lassen|1=Düse folgt der Form|2=Glatt überziehen", "Glatt überziehen druckt eine dünne, schräge Haut über die Stufen."},
+    {"lamina_thermo", "Rechenkern", "", "Temperatur und Luft", 0, 0, "1", YesNo, "Rechnet je Schicht Düsentemperatur, Lüfter und Kühlzeit aus."},
     {"lamina_skin_speed", "Tempo beim Überziehen", "mm/s", "Oberfläche", 5, 100, "30", "", ""},
     {"lamina_adaptive", "Feinere Schichten an Schrägen", "", "Oberfläche", 0, 0, "0", YesNo, "Druckt dünner, wo Stufen auffallen, und sonst mit voller Höhe."},
     {"fuzzy_skin", "Raue Haut", "", "Oberfläche", 0, 0, "none", "none=Aus|external=Außen|all=Außen und Löcher", ""},

@@ -1,6 +1,7 @@
 #pragma once
 #include "GCode.h"
 #include "Glide.h"
+#include "Thermo.h"
 #include "Mesh.h"
 #include "Recipe.h"
 #include <QObject>
@@ -46,6 +47,9 @@ public:
     void cancel();
     bool running() const { return m_proc && m_proc->state() != QProcess::NotRunning; }
 
+    // Ergebnis des Rechenkerns zum letzten Lauf, leer, wenn er aus war.
+    const Thermo::Report &heat() const { return m_heat; }
+
 signals:
     void finished(const QByteArray &gcode, const QStringList &warnings);
     void failed(const QString &message, const QString &details);
@@ -58,6 +62,9 @@ private:
     SliceJob m_job;
     QVector<Mesh> m_world;    // Teile an ihrem Platz, fuer das Ueberziehen der Schraegen
     Glide::Options m_glide;
+    bool m_think = false;    // Rechenkern fuer Temperatur und Luft
+    Thermo::Options m_thermo;
+    Thermo::Report m_heat;
     int m_run = 0;            // zaehlt mit, damit Abgebrochenes nicht spaeter ankommt
     QStringList m_notes; // was wir selbst weglassen mussten
     bool m_cancelled = false;

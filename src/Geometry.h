@@ -24,6 +24,7 @@ class ToolpathGeometry : public QQuick3DGeometry
     QML_UNCREATABLE("Kommt aus der Vorschau")
 public:
     struct Buffers { QByteArray vertex, index; QVector3D lo, hi; };
-    static Buffers build(const GCodeDoc &doc);
+    // warmth: je Schicht 0..1, landet im Nachkommateil der Rolle.
+    static Buffers build(const GCodeDoc &doc, const QVector<float> &warmth = {});
     void setBuffers(const Buffers &b);
 };

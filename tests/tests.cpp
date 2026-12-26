@@ -1054,6 +1054,123 @@ private slots:
     }
 
     // Jedes Rezept mit einem Teil, das Rundungen, Ueberhaenge und Schraegen hat.
+    void heatModel()
+    {
+        const auto &p = *lib.printer("kobra-s1");
+        Thermo::Options o;
+        o.stuff = Thermo::stuffOf(p.material("anycubic-pla"), p.bases["PLA"].toObject());
+        QCOMPARE(o.stuff.firm, 65.);
+        double last = -1;
+        for (double q = .5; q <= o.stuff.maxFlow; q += .5) { // mehr Durchfluss, kaelterer Kern, heissere Duese
+            QVERIFY(Thermo::unmelted(o.stuff, q) > last);
+            QVERIFY(Thermo::nozzleFor(o, q) <= Thermo::nozzleFor(o, q + .5) + 1e-9);
+            last = Thermo::unmelted(o.stuff, q);
+        }
+        QVERIFY(qAbs(Thermo::nozzleFor(o, o.stuff.maxFlow * .7) - o.stuff.nozzle) < .01);
+        for (const auto &r : lib.printers()) // nie ausserhalb dessen, was Material und Drucker erlauben
+            for (const auto &m : r.materials) {
+                Thermo::Options a;
+                a.stuff = Thermo::stuffOf(m.toObject(), {});
+                a.hottest = r.info["maxNozzle"].toDouble();
+                for (const double q : {0., 1., 5., 50.}) {
+                    const double t = Thermo::nozzleFor(a, q);
+                    QVERIFY(t >= qMin(a.stuff.low, a.stuff.nozzle) - .01 && t <= qMax(qMin(a.stuff.high, a.hottest), a.stuff.nozzle) + .01);
+                    QVERIFY(qAbs(t - a.stuff.nozzle) <= 12.01);
+                }
+            }
+    }
+    // Der Rechenkern darf nur Tempo, Luft und Temperatur aendern, niemals Wege oder Material.
+    void heatKeepsThePath_data()
+    {
+        QTest::addColumn<QString>("printer");
+        QTest::addColumn<QString>("material");
+        QTest::addColumn<double>("width");
+        QTest::newRow("S1 PLA schmal") << "kobra-s1" << "anycubic-pla" << 5.;
+        QTest::newRow("S1 PLA breit") << "kobra-s1" << "anycubic-pla" << 40.;
+        QTest::newRow("S1 ABS schmal") << "kobra-s1" << "anycubic-abs" << 8.;
+        QTest::newRow("MINI PLA schmal") << "prusa-mini" << "prusament-pla" << 5.;
+        QTest::newRow("MINI PETG") << "prusa-mini" << "prusament-petg" << 14.;
+    }
+    void heatKeepsThePath()
+    {
+        if (Engine::find().isEmpty())
+            QSKIP("Keine Engine");
+        QFETCH(QString, printer);
+        QFETCH(QString, material);
+        QFETCH(double, width);
+        const auto &p = *lib.printer(printer);
+        QVERIFY(!p.material(material).isEmpty());
+        const Mesh box = Mesh::box("Turm", float(width), float(width), 15);
+        RecipeState s;
+        s.manual["lamina_thermo"] = "0";
+        const auto plain = slice({&p, s, {{material, QColor("#ff5a36"), {}}}, {{&box, at(90, 90), 0}}, {}, {}, {}});
+        QVERIFY2(plain.error.isEmpty(), qPrintable(plain.error));
+        QVERIFY(!plain.gcode.contains("Lamina Rechenkern"));
+        const auto base = Recipe::filament(p, {material, {}, {}});
+        for (const bool hard : {false, true}) {
+            Thermo::Options o;
+            o.stuff = Thermo::stuffOf(p.material(material), base);
+            if (hard) { // schlechte Kuehlung: Jetzt muss er bremsen
+                o.stuff.fanMin = 0;
+                o.stuff.fanMax = 10;
+            }
+            o.enclosed = p.info["enclosed"].toBool();
+            Thermo::Report r;
+            const auto g = Thermo::run(plain.gcode, o, &r);
+            const auto words = [](const QByteArray &code, QByteArrayList *path, double *fastest) {
+                bool custom = true;
+                double feed = 0;
+                int layer = 0;
+                for (const auto &l : code.split('\n')) {
+                    if (l.startsWith(";TYPE:"))
+                        custom = l == ";TYPE:Custom";
+                    layer += l == ";LAYER_CHANGE";
+                    if (!l.startsWith("G1 ")) {
+                        if (!l.startsWith("M106 S") && !l.startsWith("M107") && !l.startsWith("M104 ") && !l.startsWith("M73 ") && !l.startsWith("; ") && !l.isEmpty())
+                            *path << l;
+                        continue;
+                    }
+                    QByteArrayList keep;
+                    bool lays = false, xy = false;
+                    for (const auto &w : l.split(' ')) {
+                        if (w.startsWith('F')) { feed = w.mid(1).toDouble() / 60; continue; }
+                        lays |= w.startsWith('E') && w.mid(1).toDouble() > 0;
+                        xy |= w.startsWith('X') || w.startsWith('Y');
+                        keep << w;
+                    }
+                    if (keep.size() > 1)
+                        *path << keep.join(' ');
+                    if (lays && xy && !custom && layer > 8)
+                        *fastest = qMax(*fastest, feed);
+                }
+            };
+            // Auch ohne den Kommentar der Engine vor dem Endcode muss die Heizung ausgehen.
+            for (const auto &code : {g, Thermo::run(QByteArray(plain.gcode).replace("; filament end gcode", ";"), o)})
+                QVERIFY(code.mid(code.lastIndexOf("\nM104 S")).startsWith("\nM104 S0"));
+            QByteArrayList a, b;
+            double fast = 0, slow = 0;
+            words(plain.gcode, &a, &fast);
+            words(g, &b, &slow);
+            QCOMPARE(b.size(), a.size());
+            for (int i = 0; i < a.size(); ++i)
+                QCOMPARE(b[i], a[i]);
+            QVERIFY(slow <= fast + .01);
+            QVERIFY(r.layers.size() > 50);
+            for (int i = 1; i < r.layers.size(); ++i) {
+                const auto &l = r.layers[i];
+                QVERIFY(l.nozzle >= qMin(o.stuff.low, o.stuff.nozzle) - .6 && l.nozzle <= qMax(o.stuff.high, o.stuff.nozzle) + .6);
+                QVERIFY(l.slowed <= 1.0001 && l.slowed > .05);
+                if (i > o.stuff.fanOff + 12)
+                    QVERIFY(l.fan >= o.stuff.fanMin - .01 && l.fan <= o.stuff.fanMax + .01);
+                if (i > 2)
+                    QVERIFY(qAbs(l.nozzle - r.layers[i - 1].nozzle) <= .51);
+            }
+            QVERIFY(qAbs(SliceStats::parse(g).seconds - SliceStats::parse(plain.gcode).seconds - r.added) < 2);
+            if (hard && printer == "kobra-s1") // der MINI+ druckt den schmalen Turm schon mit kleinstem Tempo
+                QVERIFY2(r.added > 30 && slow < fast, qPrintable(QString::number(r.added)));
+            qInfo().noquote() << QTest::currentDataTag() << (hard ? "ohne Luft" : "") << qRound(r.added) << "s dazu," << r.coolest << "bis" << r.hottest << "Grad";
+        }
+    }
     void hardwareFits()
     {
         for (const auto &p : lib.printers()) {
@@ -1132,7 +1249,9 @@ private slots:
         const auto id = printer == "kobra-s1" ? "bambu-lab-pla-basic" : "prusament-pla";
         const auto r = slice({&p, s, {{id, QColor("#2ec4d6"), {}}}, {{&ball, at(90, 90), 0}}, {}, {}, {}});
         QVERIFY2(r.error.isEmpty(), qPrintable(r.error));
-        QVERIFY2(r.warnings.isEmpty(), qPrintable(r.warnings.join('\n')));
+        // Kleine Kugeln koennen wirklich zu warm bleiben, das darf der Rechenkern sagen.
+        for (const auto &w : r.warnings)
+            QVERIFY2(w.contains("sehr warm"), qPrintable(w));
         const double limit = p.material(id)["values"].toObject()["maxFlow"].toDouble();
         double x = 0, y = 0, z = 0, f = 0, most = 0;
         bool custom = true;
@@ -1242,7 +1361,18 @@ private slots:
             top = qMax(top, double(t));
         }
         QVERIFY2(top <= p.info["maxNozzle"].toDouble(), qPrintable(QString::number(top)));
-        QVERIFY2(seen.contains(qRound(v["nozzle"].toDouble())), "Drucktemperatur fehlt in der Datei");
+        // Die Profiltemperatur kommt genau bei der Engine an, der Rechenkern bleibt danach in den Grenzen des Materials.
+        static const QRegularExpression asked("^; nozzle_temperature = (\\d+)", QRegularExpression::MultilineOption);
+        QCOMPARE(asked.match(QString::fromLatin1(r.gcode)).captured(1).toInt(), qRound(v["nozzle"].toDouble()));
+        static const QRegularExpression ours("^M104 S(\\d+) ; Lamina Rechenkern", QRegularExpression::MultilineOption);
+        int set = 0;
+        for (auto o = ours.globalMatch(QString::fromLatin1(r.gcode)); o.hasNext(); ++set) {
+            const double t = o.next().captured(1).toDouble(), n = v["nozzle"].toDouble();
+            QVERIFY2(t >= qMin(n, v["low"].toDouble(n)) - .5 && t <= qMax(n, v["high"].toDouble(n)) + .5 && qAbs(t - n) <= 12.5, qPrintable(QString::number(t)));
+        }
+        QVERIFY(set > 0);
+        // Am Ende muss die Heizung aus sein.
+        QVERIFY(r.gcode.mid(r.gcode.lastIndexOf("\nM104 S")).startsWith("\nM104 S0"));
 
         // Durchfluss und Lage pruefen an echten Bahnen.
         double flow = 0;
